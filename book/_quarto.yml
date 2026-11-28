@@ -16,6 +16,7 @@ book:
   site-url: https://www.foo.be/the-art-of-pivoting/
   repo-url: https://github.com/adulau/the-art-of-pivoting
   repo-branch: main
+  repo-subdir: book
   repo-actions: [edit, issue]
   search: true
   sidebar:

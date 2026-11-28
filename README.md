@@ -34,6 +34,8 @@ quarto preview book --to html
 
 The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivoting.epub` to `book/_book/`. Use `quarto render book --to html`, `--to typst` or `--to epub` to build one format. Edit the chapter files listed in [book/_quarto.yml](book/_quarto.yml).
 
+To prepare a release, run `./tools/build.sh` from the repository root. It renders the book and refreshes the PDF and EPUB under `output/`. Commit those two files to update the public download links when the release reaches `main`. Use the complete `book/_book/` directory for the website.
+
 The web theme and PDF cover draw on the [MISP User Guide](https://github.com/MISP/misp-book/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.
 
 ## Hardcopy - printed version
