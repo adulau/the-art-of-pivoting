@@ -1,0 +1,31 @@
+# Where to Find Your First Data Points {#where-to-find-your-first-data-points}
+
+A colleague sends you a screenshot of an email with an attachment called `statement.pdf`. The filename gives you something to look for in other reports. To answer a different question, “Did anyone else receive this exact file?”, ask for the original message. Its attachment contains bytes you can compare. The question determines which evidence is worth collecting.
+
+## What can you read from the evidence you have?
+
+| Evidence in the case file | Where to look and what to record |
+|---------------|------------------------------------------------------|
+| Original email | In the message headers, record the `Message-ID` if you want to find other copies of the message. Save the attachment and record its filename. Hash the saved file so the digest covers the decoded bytes. |
+| Saved web page | Take the hostname from the recorded page URL. In the saved HTML, look at the target of a link or the source of an image. Keep the page URL alongside any relative paths so another analyst can resolve them. |
+| Captured HTTP response | Read cookie names from the `Set-Cookie` headers. For an HTTP header structure hash (HHHash), use a capture that preserves the order of the header names. A viewer that alphabetizes them can change the result. |
+| DNS log | Look for a query and its response. Record the name and type requested, the answer returned, and the observation time. A query-only log can tell you that a client asked about a name. You need the answer to say which address the resolver returned. |
+| Screenshot | Transcribe the visible text and note its location in the image. A screenshot of a link can preserve its label even when its destination is missing. Keep the image so a second reader can check the transcription. |
+
+Keep a reference to the source record alongside the value you extract. For a time-sensitive observation such as a DNS answer, include the timestamp and time zone from the log. For a derived value such as a hash, record the algorithm and what you hashed. Someone repeating the comparison on the whole email would get a different result from someone hashing its attachment.
+
+## Did the same attachment appear twice?
+
+Suppose a help desk has saved three original messages. Each has one attachment. The analyst decodes each attachment and calculates its SHA-256 digest. In this fictional case, A and B stand for two distinct full digests. Repeated letters mean that all 64 hexadecimal characters matched.
+
+| Report | Attachment filename | SHA-256 result |
+|---|---|---|
+| 17 | `statement.pdf` | A |
+| 23 | `statement.pdf` | B |
+| 31 | `notice.pdf` | A |
+
+Starting from report 17, which other report belongs in the answer? A filename search returns report 23 and misses report 31. Comparing the digests finds the same file contents in reports 17 and 31 despite the rename. Report 23 remains a possible lead for a question about similar documents. Even a small edit to a PDF will change its digest.
+
+> **Case note.** Reports 17 and 31 contain attachments with matching SHA-256 digests. Report 23 shares the filename from report 17 and has a different digest.
+
+In an actual case, include the full digests and the references to the saved messages. At this point the file question is answered. A claim about who sent the messages would need other evidence, since two senders can distribute copies of the same document.

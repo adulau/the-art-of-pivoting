@@ -29,6 +29,7 @@ book:
   chapters:
     - index.qmd
     - definitions.qmd
+    - data-sources.qmd
     - practice.qmd
     - rethinking-pivoting.qmd
     - uncommon-data-points.qmd
