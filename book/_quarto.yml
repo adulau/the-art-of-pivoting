@@ -1,0 +1,64 @@
+project:
+  type: book
+  output-dir: _book
+
+quarto-required: ">=1.9.38"
+lang: en
+
+book:
+  title: "The Art of Pivoting"
+  subtitle: "Techniques for Intelligence Analysts to Discover New Relationships in a Complex World"
+  author: Alexandre Dulaunoy
+  date: "2026-04-11"
+  output-file: the-art-of-pivoting
+  favicon: img/verdier.jpg
+  cover-image: img/verdier.jpg
+  site-url: https://www.foo.be/the-art-of-pivoting/
+  repo-url: https://github.com/adulau/the-art-of-pivoting
+  repo-branch: main
+  repo-actions: [edit, issue]
+  search: true
+  sidebar:
+    logo: img/verdier.jpg
+    style: docked
+  page-footer:
+    left: "The Art of Pivoting · CC BY-SA 4.0"
+    right: "Built with [Quarto](https://quarto.org)"
+  downloads: [pdf, epub]
+  chapters:
+    - index.qmd
+    - definitions.qmd
+    - practice.qmd
+    - rethinking-pivoting.qmd
+    - uncommon-data-points.qmd
+    - inventory.qmd
+    - validating-correlation.qmd
+    - origin.qmd
+    - license.qmd
+
+execute:
+  enabled: false
+
+format:
+  html:
+    grid:
+      sidebar-width: 260px
+      body-width: 850px
+      margin-width: 220px
+    theme:
+      light: [cosmo, assets/book.scss]
+      dark: [darkly, assets/book.scss]
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-copy: true
+    code-overflow: wrap
+  typst:
+    papersize: a4
+    toc: true
+    toc-depth: 1
+    number-sections: false
+    template-partials: [assets/typst-show.typ]
+  epub:
+    toc: true
+    number-sections: false
