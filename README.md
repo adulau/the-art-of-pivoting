@@ -36,7 +36,7 @@ The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivotin
 
 To prepare a release, run `./tools/build.sh` from the repository root. It renders the book and refreshes the PDF and EPUB under `output/`. Commit those two files to update the public download links when the release reaches `main`. Use the complete `book/_book/` directory for the website.
 
-The web theme and PDF cover draw on the [MISP User Guide](https://github.com/MISP/misp-book/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.
+The web and PDF typesetting adapt the [MISP User Guide](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7) styles under CC BY-SA 4.0. The web edition uses the same system font stacks. The PDF embeds Source Sans 3 for prose and Source Code Pro for code. Both fonts are bundled under the SIL Open Font License with their license texts and source checksums in [book/assets/fonts](book/assets/fonts/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.
 
 ### GitHub Pages
 

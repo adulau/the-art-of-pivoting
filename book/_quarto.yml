@@ -54,11 +54,16 @@ format:
     number-sections: false
     code-copy: true
     code-overflow: wrap
+    code-block-bg: true
   typst:
     papersize: a4
     toc: true
     toc-depth: 1
     number-sections: false
+    fontsize: 10.5pt
+    mainfont: Source Sans 3
+    codefont: Source Code Pro
+    font-paths: [assets/fonts]
     template-partials: [assets/typst-show.typ]
   epub:
     toc: true

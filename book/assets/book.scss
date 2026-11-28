@@ -1,25 +1,41 @@
-// Inspired by the docked navigation and teal palette of the MISP User Guide.
+// Typography adapted from MISP/misp-book, assets/misp.scss (CC BY-SA 4.0).
 /*-- scss:defaults --*/
 $primary: #007f99;
 $link-color: #00758d;
-$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+$headings-font-family: $font-family-sans-serif;
 $headings-font-weight: 650;
 $line-height-base: 1.65;
 
 /*-- scss:rules --*/
 body {
+  --book-ink: #203344;
+  --book-muted: #576978;
   --book-accent: #00758d;
   --book-surface: #f4f8fa;
   --book-border: #dce5eb;
   --book-active: #e3f2f5;
+  color: var(--book-ink);
 }
 
 body.quarto-dark {
+  --book-ink: #e4edf3;
+  --book-muted: #a9bbc8;
   --book-accent: #71d3e5;
   --book-surface: #25343f;
   --book-border: #43535e;
   --book-active: #264852;
+  --bs-link-color: var(--book-accent);
+  --bs-link-hover-color: #a7e8f3;
   --bs-link-color-rgb: 113, 211, 229;
+  --bs-link-hover-color-rgb: 167, 232, 243;
+}
+
+a { text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--book-accent);
+  outline-offset: 3px;
 }
 
 #quarto-sidebar {
@@ -31,12 +47,21 @@ body.quarto-dark {
     width: 100px;
     border-radius: 0.4rem;
   }
-
-  .sidebar-item-text {
-    border-radius: 0.3rem;
-    padding: 0.25rem 0.5rem;
+  .sidebar-title {
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--book-ink);
   }
-
+  .sidebar-tools { margin-top: 0.5rem; }
+  .sidebar-item-container { margin-block: 0.15rem; }
+  .sidebar-item-text {
+    padding: 0.35rem 0.55rem;
+    border-radius: 0.3rem;
+    line-height: 1.4;
+    color: var(--book-muted);
+  }
+  .sidebar-item-text:hover { color: var(--book-accent); }
   .sidebar-item-text.active {
     background: var(--book-active);
     color: var(--book-accent);
@@ -44,13 +69,56 @@ body.quarto-dark {
   }
 }
 
-#title-block-header,
-.nav-footer {
+#quarto-search .aa-Autocomplete {
+  border-radius: 0.35rem;
   border-color: var(--book-border);
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--book-accent);
-  outline-offset: 3px;
+#title-block-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--book-border);
+
+  h1 { letter-spacing: -0.035em; line-height: 1.15; }
+  .subtitle { color: var(--book-muted); font-size: 1.15rem; }
+  .quarto-title-meta { color: var(--book-muted); font-size: 0.85rem; }
+}
+
+main.content {
+  h2 {
+    margin-top: 2.5rem;
+    padding-bottom: 0.5rem;
+    border-color: var(--book-border);
+    letter-spacing: -0.025em;
+  }
+  h3 { letter-spacing: -0.015em; }
+  :not(pre) > code { color: var(--book-accent); }
+  div.sourceCode {
+    border: 1px solid var(--book-border);
+    border-radius: 0.4rem;
+  }
+}
+
+#TOC {
+  color: var(--book-muted);
+  #toc-title { font-weight: 650; }
+  .nav-link.active {
+    // Quarto marks its active TOC color important in the base theme.
+    color: var(--book-accent) !important;
+    border-left-color: var(--book-accent);
+  }
+}
+
+#quarto-header .quarto-secondary-nav {
+  background: var(--book-surface);
+  color: var(--book-ink);
+  border-bottom: 1px solid var(--book-border);
+  .quarto-btn-toggle, .quarto-search-button { color: inherit; }
+}
+
+div.callout-note { border-left-color: var(--book-accent); }
+.nav-footer { border-top: 1px solid var(--book-border); color: var(--book-muted); }
+
+@media (max-width: 767.98px) {
+  #title-block-header h1 { font-size: 2rem; }
 }
