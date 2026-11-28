@@ -38,6 +38,10 @@ To prepare a release, run `./tools/build.sh` from the repository root. It render
 
 The web theme and PDF cover draw on the [MISP User Guide](https://github.com/MISP/misp-book/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.
 
+### GitHub Pages
+
+Set **Settings → Pages → Source** to **GitHub Actions** before merging the publishing workflow. It builds the book on pull requests and publishes the website with its PDF and EPUB downloads after pushes to `main`. To publish again, run **Build and publish Quarto book** from the Actions tab on `main`. [GitHub Pages site](https://adulau.github.io/the-art-of-pivoting/).
+
 ## Hardcopy - printed version
 
 - [Printed version](https://www.lulu.com/shop/alexandre-dulaunoy/the-art-of-pivoting-techniques-for-intelligence-analysts-to-discover-new-relationships-in-a-complex-world/paperback/product-q6wyrgq.html?page=1&pageSize=4) - I was curious, so I decided to self-publish on Lulu after a few people asked for a physical copy. I have no idea about the print quality or the final result, this is just a test. Any revenue from the book (if there is any) will be redistributed to support open-source projects.
