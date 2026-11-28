@@ -1,0 +1,170 @@
+# Definition and the So-Claimed “Theory”
+
+Before diving into practical techniques and real-world investigations, it is useful to clarify the language and concepts that form the backbone of pivot-based analysis. In threat intelligence, many terms are borrowed from other disciplines — statistics, social networks, cryptography, digital forensics — and are sometimes used informally or inconsistently. This chapter provides supporting definitions tailored for operational analysts, not academic theorists.
+
+The goal is not to impose a rigid theoretical model, but to build a common vocabulary that helps explain how we move from isolated observations to connected intelligence. Terms such as *data points*, *correlation*, and *pivoting* are defined in a way that reflects how analysts actually use them in the field. We also introduce the “Six Degrees” perspective to illustrate why small signals can lead to surprising discoveries.
+
+This section therefore acts as a lightweight theory chapter — just enough structure to explain the logic behind the techniques, without restricting the creativity or intuition that make pivoting effective in practice.
+
+![Visual Overview of the Terminology](./img/pivoting-glossary.png)
+
+## Data Points
+
+In this book, we use the term **data points** to describe any discrete element that can support correlation or pivoting during threat intelligence analysis. A data point may be a traditional indicator such as an IP address, domain, or file hash, observables at large but it can also include less conventional digital artifacts like cookie names, QR codes, favicon hashes, HTTP header sequences (HHHash), DOM structure, or Marketing Analytics tracking codes. Treating all of these elements uniformly as data points is useful because it avoids assuming that only strong or traditional indicators are relevant. Even weak or unexpected data points can become valuable when combined through composite correlation. In practice, pivoting is the act of moving from one data point to another through inferred or observed relationships, while correlation is the process of identifying those relationships.
+
+This terminology provides a neutral and flexible way to reason about diverse signals extracted from tooling (such as AIL and MISP) during infrastructure and threat actor analysis.
+
+### Data Points in MISP: Attributes and Actionability
+
+In the MISP standard data model[^misp-standard], what this book calls a *data point* is represented as an **[attribute](https://www.misp-standard.org/rfc/misp-standard-core.html#section-2.3)**.
+
+An attribute in MISP is a typed value (e.g. domain, IP address, filename, hash, cookie name) that may serve different purposes depending on context. Crucially, MISP attributes include an **actionable flag**, commonly referred to as the **IDS flag**[^history-ids-flag].
+
+- When the IDS flag is **not set**, the attribute is informational or contextual.  It may support correlation, enrichment, analyst reasoning, or historical analysis.
+- When the IDS flag **is set**, the attribute is considered suitable for detection or prevention and can be exported to intrusion detection systems, firewalls, or security controls.
+
+In practice, this means that the *same data point* can evolve over time: a contextual attribute may later become actionable once its relevance, reliability, or detection logic is established.
+
+This distinction allows MISP to support both **analysis** and **operations** without forcing analysts to prematurely label every data point as an Indicator of Compromise (IoC).
+
+### Indicators and IoCs: A Subset of Data Points
+
+In many security contexts, the term **Indicator of Compromise (IoC)** is used to describe data that can be used directly for detection or response. Within the conceptual model of this book:
+
+> An IoC is a **data point that has become actionable**.
+
+In MISP terms, this typically corresponds to an attribute with the IDS flag enabled. Not all data points are IoCs, but many IoCs originate as ordinary data points before being validated, contextualized, and operationalized.
+
+### Data Points in STIX: Indicators and Observables
+
+In the [STIX standard](https://docs.oasis-open.org/cti/stix/v2.1/errata01/stix-v2.1-errata01.html), the terminology differs, but the underlying concept is similar.
+
+- **STIX Indicator** objects represent actionable detection logic and therefore align closely with the concept of an IoC.
+- Many elements that would be represented as MISP attributes *without* the IDS flag are modeled in STIX as **observed data**, **observables**, or supporting objects rather than indicators.
+
+As a result, what MISP treats as a single concept (an attribute with optional actionability) is split across multiple object types in STIX, depending on intended use. This difference reflects design philosophy rather than analytical disagreement.
+
+### Why This Distinction Matters for Pivoting
+
+For pivot-based analysis, it is important not to conflate *existence* with *actionability*.
+
+- Treating every data point as an IoC leads to noise, false positives, and fragile detection.
+- Treating data points as neutral building blocks enables broader correlation, exploration, and hypothesis generation.
+
+By using **data point** as the primary conceptual unit, this book emphasizes that pivoting starts with observation and relationship discovery—not detection. Actionability is an outcome of analysis, not a prerequisite.
+
+This perspective allows analysts to incorporate unconventional, weak, or contextual elements into their investigations while still supporting a clear path toward operationalization when appropriate.
+
+### Selectors: A Term from the Intelligence Community
+
+In the intelligence community (IC), the term **selector** has a specific and well-established meaning. A selector is a **data point used to identify, filter, task, or retrieve information** related to a target, entity, or activity. Selectors are not intelligence in themselves; rather, they are *handles* that allow analysts and systems to access relevant data streams.
+
+In practice, the term *selector* emphasizes **operational use** rather than analytical interpretation. A selector is something you can act upon: query, monitor, task against, or pivot from.
+
+Selectors are often informally categorized based on their **specificity and reliability**:
+
+- **Strong selectors** uniquely and consistently identify a single entity or activity. They tend to have low false-positive rates and high confidence.
+  - Examples: cryptographic file hashes, unique account identifiers, specific email addresses.
+- **Soft selectors** are less specific and may refer to multiple entities or contexts. They are more prone to noise but are often easier to collect and more flexible for discovery.
+  - Examples: common usernames, IP addresses from shared hosting, generic filenames, language patterns.
+
+This distinction mirrors the weak-versus-strong data point concept discussed throughout this book. Strong selectors are useful for confirmation and precise tracking, while soft selectors excel at **exploration, clustering, and hypothesis generation**.
+
+In pivot-based analysis, selectors function as **entry points into a graph of relationships**. A single selector may lead to multiple related data points, which then become selectors themselves in subsequent pivots.
+
+Importantly, selectors do not need to be strong to be useful. Many of the uncommon data points described in this book—such as cookie names, DOM structure hashes, favicon hashes, or image-derived text—can be understood as *soft selectors*. Their value lies not in uniqueness, but in their ability to reveal connections when combined with other signals.
+
+For the purposes of this book, **selectors can be viewed as a subset of data points with an explicitly operational role**. All selectors are data points, but not all data points are selectors until they are used to drive collection, correlation, or pivoting.
+
+This distinction helps bridge intelligence-community terminology with threat intelligence practice: whether one speaks of selectors, indicators, observables, or data points, the underlying challenge remains the same—determining which elements are actionable, how reliable they are, and how they can be combined to uncover meaningful relationships.
+
+## Correlation
+
+**Correlation** is the analytical process of identifying relationships between two or more data points. In threat intelligence, correlation helps determine whether separate observations — such as domains, certificates, HTTP headers, file hashes, or behavioral artifacts — may belong to the same actor, campaign, or infrastructure cluster. A single correlation does not always imply attribution, but it provides evidence that two elements share a meaningful connection, such as technical similarity, shared metadata, deployment patterns, or operational reuse. Correlation is often iterative and multi-layered: weak signals can become valuable when combined, and composite correlations frequently reveal links that are not visible through traditional indicators alone.
+
+**Correlation** can be *automatic*, *manual*, or a combination of both.
+
+### Automatic Correlation
+
+**Automatic correlation** is performed by tools and platforms using predefined rules, heuristics, or algorithms. Systems such as MISP automatically correlate data points by comparing attributes across datasets, events, or objects. This may rely on:
+
+- Exact matches (e.g. identical hashes, domains, IPs, certificates fingerprints)
+- Similarity or fuzzy matching (e.g. SSDEEP, TLSH, DOM structure, favicon hashes)
+- Group-based logic (e.g. shared CIDR ranges, ASNs, hosting providers)
+- Behavioral or structural fingerprints (e.g. HTTP header hashes, cookie names)
+
+Automatic correlation can occur at different moments in the lifecycle of data:
+
+- At ingestion time, when new data points are first introduced into a system and immediately compared against existing knowledge.
+- Continuously or periodically, when correlation engines are re-run as datasets grow, algorithms improve, or historical context changes.
+
+This continuous nature is important: correlation is not a one-time action. A data point that appeared insignificant at ingestion may become meaningful weeks or months later when additional context emerges.
+
+![A screenshot of the MISP automatic correlation feature, which allows analysts to quickly identify correlating data points.](./img/misp-correlation.png)
+
+Automatic correlation excels at scale and speed. It ensures consistency, repeatability, and broad coverage across large volumes of data. However, it operates strictly within the boundaries of what is encoded in rules and algorithms and can therefore generate false positives or noisy correlations, especially when weak or high-entropy data points are involved. This analytical noise can become a burden for analysts, requiring manual validation, contextual filtering, and prioritization to separate meaningful relationships from coincidental ones.
+
+> :brain: Automatic inference–based pivoting extends traditional correlation by introducing probabilistic or heuristic reasoning into the analysis process. While correlation identifies observable relationships between data points, inference attempts to draw conclusions about unseen or implicit relationships.  This distinction is critical. Inference can easily drift from evidence into assumption if not handled carefully. A simple illustration highlights the risk: *“The cat drinks water. I drink water. Therefore, I am a cat.”* The shared attribute (drinking water) is real, but the conclusion is clearly invalid. This is a classic example of how correlation, even when factually correct, does not imply equivalence or causation.  In threat analysis, similar logical shortcuts can occur when multiple weak signals are treated as confirmation of a shared actor or campaign. Automatic inference systems may amplify such errors if their outputs are not contextualized or validated by analysts.  For this reason, inference-based pivoting should be treated as hypothesis generation rather than evidence. It can highlight areas worth exploring, but it must always be followed by validation using stronger indicators, contextual understanding, and analyst judgment. Used responsibly, inference enhances exploratory analysis. Used uncritically, it risks creating convincing but false narratives—an outcome far more dangerous than missing a single correlation.
+
+
+### Manual and Human-Driven Correlation
+
+Not all correlation can—or should—be automated. **Manual correlation** is performed by analysts who interpret data points using experience, intuition, and contextual understanding that may not be formally captured in systems.
+
+This includes:
+
+- Analytical reasoning based on investigative context
+- Pattern recognition across disparate sources
+- Hypothesis-driven linking of weak or unconventional signals
+- Correlation derived from **HUMINT**, open-source research, linguistic cues, or cultural knowledge
+- Insights gained without reliance on external tooling, or by combining outputs from multiple tools mentally rather than mechanically
+
+![A screenshot showing a manual correlation added within a MISP event, linking it to an external data point.](./img/misp-correlation-manual.png)
+
+Manual correlation often explains *why* two data points are related, not just *that* they are related. It is also a key mechanism for improving the overall quality of correlation by validating, refuting, or refining relationships produced by automated systems. By applying contextual understanding, investigative judgment, and external knowledge, analysts can filter out false positives and analytical noise generated by large-scale automatic correlation. In doing so, manual correlation frequently introduces new and more precise pivot paths that automated systems cannot anticipate or model.
+
+![A screenshot showing a manual correlation (referred to as a relationship in MISP) where an analyst added a pivot between multiple data points collected through HUMINT.](./img/misp-analyst.png)
+
+
+### Correlation as an Iterative Process
+
+Correlation is not binary and not definitive. A single correlation does not imply attribution, ownership, or intent. Instead, it represents **a hypothesis supported by evidence**, whose strength increases as additional, independent correlations accumulate.
+
+In practice, effective pivoting relies on the interplay between:
+
+- Automated correlation to surface candidate relationships at scale
+- Human analysis to interpret, contextualize, and validate those relationships
+
+Correlation therefore sits at the core of pivoting: it is both a computational process and a cognitive one. Without correlation, pivoting is blind exploration. With correlation—especially when automated and human-driven approaches reinforce each other—pivoting becomes a structured, explainable, and repeatable analytical method.
+
+> :brain: If you design a threat intelligence platform or system that supports correlation, it is essential to support both automatic and manual correlation. Equally important is the ability to clearly distinguish between these two types and to allow analysts to trace back how a correlation was established. Being able to identify whether a relationship was generated by an algorithm, a rule, or human analysis helps analysts assess confidence, understand potential bias or noise, and make informed decisions when pivoting. In MISP, this distinction is implemented explicitly: automatic correlation and analyst-driven data relationships are handled as separate concepts. Correlations are generated by the system based on matching or similarity algorithms, while data analyst relationships represent intentional, contextual links created and validated by humans.
+
+## Pivoting
+
+**Pivoting** is the investigative action of moving from one known data point to another in order to expand knowledge about a threat actor, infrastructure, or campaign. After correlation reveals that two elements are linked, pivoting uses that link as a new starting point, allowing analysts to continue exploring outward in successive steps. For example, an analyst may begin with a domain, pivot to an IP address that hosts it, then pivot again to other domains hosted on the same server, or even to additional services that share a specific favicon hash, certificate, or cookie name. Pivoting is therefore an exploratory process: it transforms isolated observations into a growing graph of related data points and can uncover infrastructure or behavior that would remain hidden if indicators were examined in isolation.
+
+The term *pivoting* can be confusing because it is used in two different contexts. In cyber defence and threat intelligence, pivoting refers to the analyst’s process of moving from one data point to another to uncover related infrastructure, identities, or activity. This is entirely separate from the attacker’s use of “pivoting,” which typically means lateral movement inside a compromised network. This book focuses exclusively on the defender’s perspective: pivoting as an investigative method for expanding knowledge, not as an adversarial technique for gaining additional access. However, the techniques used by attackers to pivot inside a compromised network can themselves become valuable data points for defenders. Traces of lateral movement — such as reused credentials, tunneling tools, shared SOCKS proxies, or staging servers — often leave forensic or network artifacts that can be extracted, correlated, and used as data points.
+
+## Pivot
+
+A pivot itself is **not** a data point. A data point is a discrete element — such as a domain, certificate, cookie name, or hash — that can be compared, correlated, or stored. A pivot, on the other hand, is the investigative action of moving from one data point to another after discovering a relationship. The pivot is the step in the process, not the object being analyzed.
+
+In practice:
+
+- The **domain** is a data point.
+- The **shared TLS certificate** is another data point.
+- Moving from the domain to the certificate and then to other domains using the same certificate is the **pivot**.
+
+So, a pivot is the *movement across relationships*, whereas a data point is the *thing being related*. Without data points, pivoting is not possible — but a pivot cannot be seen as a data point itself.
+
+## Six Degrees of Separation (Kevin Bacon Concept)
+
+The concept or perception of **Six Degrees of Separation**[^six-degrees] suggests that any two individuals in the world are connected through a short chain of relationships — typically no more than six steps. Popularized in social network theory and later known through the “Kevin Bacon game,” it demonstrates how large, complex networks can still produce surprisingly short paths between seemingly unrelated actors. Similar concepts exists in academic contexts as the ”Erdos number,” which measures how many co-authorship links separate a researcher from the mathematician Paul Erdos.
+
+In cyber threat intelligence, the same idea applies to infrastructure and data points. A single indicator — such as a domain, cookie name, or TLS certificate — may appear isolated. However, when connected through successive correlations, it may lead to a different server, a shared service provider, a reused attack toolkit, or a specific actor’s operational mistake. Although each step may seem small, multiple pivots can reveal links that are not obvious when indicators are viewed alone.
+
+This is why pivoting matters: it transforms a flat list of IOCs into a graph of relationships. Once correlations accumulate, even distant nodes may become connected within only a few steps, showing that many threat infrastructures are not as independent or hidden as they appear. The Six Degrees concept provides a useful mental model for understanding how hidden relationships emerge in large-scale intelligence data.
+
+[^misp-standard]: MISP published standards are described [https://www.misp-standard.org/standards/](https://www.misp-standard.org/standards/).
+[^history-ids-flag]: In MISP, the term *IDS flag* is historical. It originates from the platform’s early focus on selecting data points suitable for network-based intrusion detection systems (IDS). The name was retained for practical and backward-compatibility reasons. Today, the flag should be understood more broadly: it indicates whether a data point is considered **automatable and suitable for detection or prevention workflows**. When the flag is not set, the data point is treated as **contextual or analytical information only**, rather than as an actionable detection element.
+[^six-degrees]: The “Six Degrees of Separation” concept is best understood as an empirical observation rather than a proven universal rule. Its limitations and methodological issues are discussed in depth in [Kleinfeld’s critique of the small-world hypothesis](https://web.archive.org/web/20160423162512/http://www.stat.cmu.edu/~fienberg/Stat36-835/Kleinfeld_SWP.pdf), which highlights how anecdotal interpretations and sampling bias can overstate the universality of short path lengths in real-world networks.

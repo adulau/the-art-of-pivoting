@@ -1,0 +1,609 @@
+# An Inventory of Uncommon Data Points
+
+## DOM Hash (`dom-hash`): Structural Fingerprinting of HTML Content
+
+HTML content is an abundant but often underutilized source of correlation in threat intelligence. While much prior work has focused on visual similarity, content hashing, or full document classification, many operational use cases do not require that level of complexity. During discussions with CERT-PL and empirical testing against large-scale web capture datasets (notably LookyLoo), we observed that a remarkably simple strategy yields excellent results for infrastructure pivoting: hashing the structure of the HTML document rather than its content.
+
+This observation led to the development of the **dom-hash** algorithm.
+
+![Screenshot from the AIL framework showing the correlation of multiple Tor onion addresses using dom-hash.](./img/dom-hash.png)
+
+### Core Idea
+
+The central idea behind dom-hash is to treat the **Document Object Model (DOM) structure** of an HTML page as a fingerprint. Instead of hashing text, scripts, or resources—which are frequently modified or localized—dom-hash focuses exclusively on the **sequence of HTML tag names** present in the document.
+
+By ignoring content and attributes and retaining only structural information, dom-hash captures layout and template reuse while remaining resilient to superficial changes.
+
+In practice, many phishing kits, scam pages, ransomware leak sites, and underground storefronts reuse the same HTML templates across multiple deployments. Even when branding, language, or embedded resources change, the underlying DOM structure often remains untouched.
+
+### Algorithm Description
+
+At a high level, the dom-hash algorithm follows these steps:
+
+1. Parse the HTML document into a DOM tree.
+2. Extract the ordered list of all HTML tag names.
+3. Concatenate the tag names into a single string, preserving order.
+4. Compute a cryptographic hash over that string.
+5. Truncate the result to a fixed length for storage and correlation.
+
+A reference implementation in Python is shown below using the [BeautifulSoup library](https://beautiful-soup-4.readthedocs.io/en/latest/):
+
+```python
+def _compute_dom_hash(html_content):
+    soup = BeautifulSoup(html_content, "lxml")
+    to_hash = "|".join(t.name for t in soup.findAll()).encode()
+    return sha256(to_hash).hexdigest()[:32]
+```
+
+This simplicity is intentional. The algorithm is fast, deterministic, and easy to reproduce across tooling and datasets.
+
+### Why `dom-hash` Works in Practice
+
+The strength of dom-hash lies not in theoretical uniqueness, but in **operational neglect**. Threat actors frequently copy and redeploy HTML templates without altering their structural composition. While they may change text, images, JavaScript, or styling, the DOM skeleton remains identical across campaigns or infrastructures.
+
+Because dom-hash ignores volatile elements, it is resistant to:
+
+- Language changes
+- Branding modifications
+- Variable content such as dates or victim identifiers
+- Minor cosmetic edits
+
+At the same time, it is sensitive enough to distinguish between fundamentally different templates.
+
+### Use Cases for Pivoting
+
+dom-hash is particularly effective for:
+
+- Linking phishing pages derived from the same kit as implemented in [LookyLoo](https://github.com/Lookyloo/lookyloo)
+- Correlating ransomware leak sites with similar layouts
+- Identifying cloned underground marketplaces or scam portals
+- Pivoting between Tor hidden services and clear-web infrastructure using shared templates
+
+As with other uncommon data points, dom-hash is rarely sufficient on its own for attribution. Its value emerges when used as a **pivot primitive** and combined with other indicators such as favicon hashes, TLS certificates, cookie names, or hosting patterns.
+
+### Limitations and Noise Considerations
+
+dom-hash is intentionally coarse and therefore has limitations:
+
+- Very common frameworks or boilerplate templates may produce high-cardinality correlations.
+- Minor structural changes (e.g. adding or removing wrapper elements) will alter the hash.
+- Dynamic, heavily JavaScript-driven applications may yield unstable DOMs depending on rendering context.
+
+For these reasons, dom-hash should be interpreted like other structural or weak indicators: as a way to surface candidate relationships that require analyst validation rather than as definitive proof of common ownership.
+
+### Positioning dom-hash Among Uncommon Data Points
+
+dom-hash exemplifies a broader category of uncommon data points: indicators that are easy to compute, inexpensive to store, and often ignored by adversaries. Its effectiveness does not come from cryptographic strength or semantic understanding, but from exploiting operational reuse and oversight.
+
+Used correctly, dom-hash enables analysts to pivot across infrastructure that would otherwise appear unrelated, reinforcing the central theme of this book: meaningful intelligence often emerges not from perfect indicators, but from simple signals applied creatively and in combination.
+
+## Favicons: Visual Artifacts as Infrastructure Fingerprints
+
+Favicons are small icons associated with websites, typically served as part of a site’s static assets. They are designed purely for user experience and branding, not for security or identification. Precisely because of this, favicons have become a surprisingly effective and durable data point for infrastructure correlation in threat intelligence.
+
+In many malicious ecosystems—phishing kits, scam portals, ransomware leak sites, underground marketplaces—favicons are copied verbatim across deployments. While operators frequently rotate domains, IP addresses, certificates, and even page content, favicons are often reused without modification, making them a reliable pivot point across otherwise fragmented infrastructure.
+
+### Why Favicons Matter
+
+Favicons occupy a unique position among web artifacts:
+
+- They are rarely customized per deployment.
+- They are usually embedded early in development and forgotten.
+- They persist across clear-web and Tor or I2P deployments.
+- They are commonly reused across campaigns and time.
+
+Threat actors tend to focus their evasion efforts on elements they perceive as indicators—domains, IPs, certificates, or payloads—while treating favicons as benign design assets. This operational blind spot turns favicons into durable fingerprints.
+
+### Favicon Hashing as a Correlation Primitive
+
+The most common way to operationalize favicons is by hashing their binary content and using that hash as a correlation key. In practice, non-cryptographic hashes such as MurmurHash3 (MMH3) are frequently used because they are fast, widely implemented, and sufficient for clustering purposes.
+
+While MMH3 is not collision-resistant and is unsuitable for security guarantees, this is largely irrelevant in the context of pivoting. The goal is not uniqueness, but **repeatability**: the same favicon reused across infrastructures will reliably produce the same hash.
+
+This makes favicon hashes particularly effective for:
+
+- Linking phishing sites derived from the same kit
+- Correlating Tor hidden services with clear-web infrastructure
+- Identifying cloned scam or fraud portals
+- Discovering reused administrative panels or staging servers
+
+### Composite Correlation with Favicons
+
+Favicons are rarely used in isolation. Their true value emerges when combined with other data points:
+
+- A shared favicon hash and identical DOM structure
+- A favicon hash combined with similar HTTP headers
+- A reused favicon across domains sharing analytics identifiers
+- A favicon hash linking infrastructure across different hosting providers
+
+In composite correlation, favicons often act as the initial pivot that reveals a broader cluster, which can then be refined using stronger or more contextual indicators.
+
+### Noise, Collisions, and Interpretation
+
+Like all uncommon data points, favicon correlation is not immune to noise.
+
+- Popular frameworks or widely used templates may share default favicons.
+- Collision-prone hashing algorithms can group unrelated icons.
+- High-cardinality favicon hashes may indicate generic assets rather than operator reuse.
+
+However, these limitations are manageable. High-volume correlations are themselves a signal that a favicon is likely generic and should be deprioritized. Conversely, low-volume or thematically consistent reuse significantly increases investigative value.
+
+Importantly, even deliberate attempts to evade favicon-based correlation—such as modifying or randomizing icons—can introduce new patterns worth tracking, especially when changes are inconsistent across deployments.
+
+### Beyond Favicons: Related Visual and Static Assets
+
+Favicons illustrate a broader class of **static visual and resource-based data points** that are often overlooked:
+
+- Logos and embedded images
+- CSS files, layout assets and properties
+- JavaScript bundles reused across deployments
+- Icon fonts and UI components
+
+These artifacts share similar properties: they are operationally neglected, inexpensive to reuse, and rarely treated as indicators by adversaries. When extracted, hashed, and correlated, they provide additional pivot opportunities that complement favicons and DOM-based techniques.
+
+### Positioning Favicons Among Uncommon Data Points
+
+Favicons are a textbook example of how low-entropy, non-obvious artifacts can outperform traditional indicators in real investigations. Their strength lies not in cryptographic assurance, but in adversarial oversight and operational reuse.
+
+When used as part of a broader pivoting strategy—combined with structural, temporal, and contextual data—favicons remain one of the most effective and accessible uncommon data points available to analysts. They reinforce a recurring lesson of pivot-based analysis: intelligence value often comes from what attackers ignore, not from what they try to protect.
+
+## Graphically Encoded Information: QR Codes, Barcodes, and Visual Payloads
+
+Graphically encoded information—such as QR codes, barcodes, and similar visual symbologies—is increasingly present in threat actor ecosystems. Once limited to logistics and retail, these encodings now appear regularly across social networks, Tor hidden services, phishing pages, scam portals, and even ransomware negotiation sites. Their growing adoption makes them an important and often overlooked source of correlation.
+
+Unlike traditional indicators, these data points are not expressed as text or network artifacts. They are embedded visually within images, screenshots, banners, or scanned documents. As a result, they are frequently ignored by automated collection pipelines and underestimated by analysts—precisely the conditions that make them valuable for pivoting.
+
+![Illustration of how a barcode reused across social network chat messages can be correlated using the AIL framework.](./img/barcode-cashout-correlation.png)
+
+### Why Graphically Encoded Data Matters
+
+QR codes and barcodes serve a practical function for threat actors:
+
+- Redirecting victims to payment pages or wallets
+- Linking to messaging platforms or support channels
+- Encoding identifiers, order numbers, or tracking references
+- Facilitating cash-out, delivery, or coordination processes
+
+Because these codes are meant to be scanned, not read, threat actors often reuse them verbatim across posts, platforms, and campaigns. This reuse creates durable correlation points that survive changes in text, language, or surrounding context.
+
+### QR Codes as Correlation Primitives
+
+QR codes are especially prevalent in modern threat activity. They are observed in:
+
+- Social media scams and fraud campaigns
+- Tor hidden services and underground forums
+- Ransomware leak sites and negotiation portals
+- Phishing pages designed for mobile users
+
+![Screenshot in AIL Framework showing the correlation of a QR code value containing a Tox address observed across multiple chat groups.](./img/qrcode.png)
+
+From an analytical perspective, a QR code is not just an image—it is a container for structured data. Once decoded, it often reveals:
+
+- URLs or deep links
+- Cryptocurrency addresses
+- Messaging identifiers
+- Embedded metadata or parameters
+
+When the same decoded payload appears across multiple images or platforms, it becomes a strong pivot point. Even when QR codes are visually modified (resized, recolored, embedded in different layouts), their encoded content often remains identical.
+
+### Barcode Extraction Beyond Retail Contexts
+
+Barcodes—such as Code 128, Code 39, Code 93, and similar formats—have also proven valuable in threat intelligence contexts. Initially implemented in response to law enforcement requests, barcode extraction quickly demonstrated broader utility.
+
+Barcodes appear in:
+
+- Large-scale data leaks and document dumps
+- Screenshots of financial transactions or receipts
+- Social media posts related to cash-out operations
+- Internal references shared between threat actors
+
+In many cases, barcodes encode identifiers that are reused across communications or platforms. When extracted and normalized, these identifiers can link seemingly unrelated datasets or interactions.
+
+### Operational Extraction and Correlation
+
+The primary challenge with graphically encoded data points is not correlation, but **extraction**. Unlike text-based indicators, they require image processing and decoding before they become usable.
+
+The [AIL project](https://ail-project.org/blog/2024/10/03/AIL-v5.8.released/) implemented a multi-layered detection strategy for QR code extraction to handle cases where multiple QR codes are present, partially visible, or embedded within a single image, illustrating how challenging efficient and reliable extraction can be.
+
+Once extracted, however, they behave like any other data point:
+
+- They can be stored as normalized values
+- They can be correlated across events and datasets
+- They can serve as pivot points for further investigation
+
+In practice, QR codes and barcodes often complement other uncommon indicators. A single QR code may connect a phishing page to a Telegram channel, a ransomware negotiation page, and a social media account—three environments that rarely share traditional indicators.
+
+### Noise, Reuse, and Analyst Validation
+
+As with all uncommon data points, context matters.
+
+- Widely reused payment QR codes may indicate shared services rather than shared operators.
+- Some barcodes encode generic or transactional data with limited intelligence value.
+- High-volume reuse may signal infrastructural or service-level commonality rather than campaign-level linkage.
+
+Analyst validation is therefore essential. The investigative value of a graphically encoded data point increases significantly when combined with temporal patterns, platform overlap, or supporting indicators such as DOM structure, favicon reuse, or hosting characteristics.
+
+### Beyond QR Codes and Barcodes
+
+QR codes and barcodes are representative of a broader class of **visual payloads**:
+
+- Embedded links in images
+- Steganographic markers
+- Watermarks or visual identifiers
+- Machine-readable symbols not intended for human interpretation
+
+As vision and image-processing capabilities improve, these artifacts become increasingly accessible for large-scale analysis. Their intelligence value does not come from complexity, but from neglect: they exist outside the traditional mental model of “indicators,” and are therefore rarely protected or rotated by adversaries.
+
+### Positioning Graphically Encoded Data Points in Pivoting
+
+Graphically encoded information reinforces a recurring theme in pivot-based analysis: meaningful correlations often originate from places analysts are not trained to look. QR codes and barcodes bridge digital and physical workflows, automate interaction, and silently carry identifiers across platforms.
+
+When treated as first-class data points—extracted, normalized, and correlated—they enable pivots that bypass many of the defensive measures designed to evade traditional indicator-based analysis. Used in combination with other uncommon data points, they significantly expand the analyst’s investigative surface without increasing reliance on brittle or easily rotated indicators.
+
+## HTTP Header Structure Hashing (HHHash): Fingerprinting Server Behavior
+
+HTTP response headers are one of the most consistently overlooked sources of correlation in infrastructure analysis. While analysts often focus on domains, IP addresses, certificates, or web content, the structure and composition of HTTP headers—particularly in HTTP version 1—can act as subtle yet stable fingerprints of server behavior.
+
+This observation led to the development of **HTTP Header Hashing (HHHash)**[^hhhash-inventory]: a lightweight technique that captures and hashes the *structure* of HTTP response headers rather than their dynamic values. The approach is intentionally simple and designed for pivoting, clustering, and exploratory analysis rather than precise identification or attribution.
+
+> :brain: When searching for new types of data points, focusing exclusively on values can distract from equally valuable structural characteristics. In many cases, analyzing the structure of a data point—rather than its dynamic or volatile values—yields more stable and actionable correlation opportunities, especially when those values are difficult to collect, store, or correlate reliably.
+
+### Core Idea
+
+The core idea behind HHHash is that many servers expose a characteristic pattern in how they construct HTTP response headers:
+
+- Which headers are present
+- The order in which they appear
+- The casing and formatting conventions
+- The combination of default and custom headers
+
+These characteristics often remain stable across deployments because they are tied to:
+
+- Specific web server software or versions
+- Reverse proxies and load balancers
+- Framework defaults
+- Custom middleware or deployment templates
+
+By hashing the normalized structure of HTTP/1 response headers, HHHash produces a compact representation that can be used as a correlation key.
+
+### Why HTTP/1 Headers Are Still Relevant
+
+HHHash explicitly targets **HTTP version 1**, where headers are transmitted in clear text and retain ordering and formatting information. Later protocol versions (HTTP/2 and HTTP/3) change header semantics significantly through compression and binary framing, making this approach unsuitable or far less informative.
+
+Despite the age of HTTP/1, it remains widely deployed across:
+
+- Phishing and scam infrastructure
+- Command-and-control panels
+- Underground services
+- Legacy or misconfigured servers
+- Transitional infrastructure exposed briefly during deployment
+
+As a result, HTTP/1 header fingerprints continue to offer real-world investigative value.
+
+### HHHash as a Correlation Primitive
+
+HHHash is particularly effective when used to:
+
+- Cluster infrastructure deployed using the same server templates
+- Link short-lived or rotating hosts operated by the same actor
+- Identify reused reverse-proxy or backend configurations
+- Pivot between domains or IPs that otherwise share no obvious indicators
+
+Because HHHash abstracts away volatile values (timestamps, cookies, dynamic identifiers), it focuses on structural similarity rather than content equality.
+
+In practice, HHHash often reveals relationships between servers that appear unrelated at the network or domain level but share the same operational setup.
+
+### Composite Correlation with HTTP Headers
+
+Like other uncommon data points, HHHash is most effective when combined with additional signals:
+
+- Shared HHHash and identical DOM structure
+- HHHash combined with favicon reuse
+- HHHash reinforced by hosting patterns or deployment timing
+- HHHash aligned with similar TLS configurations
+
+In composite correlation, HTTP header fingerprints often act as a *secondary* confirmation signal, strengthening hypotheses formed through other pivots.
+
+### Noise and Interpretation Challenges
+
+HTTP header correlation must be interpreted carefully.
+
+- Common web servers and default configurations can produce high-cardinality hashes.
+- Content delivery networks and managed hosting providers may normalize headers across many unrelated customers.
+- Security appliances can inject or reorder headers, obscuring origin behavior.
+
+High-volume HHHash correlations often indicate generic infrastructure and should be deprioritized. Conversely, low-volume or thematically consistent reuse—especially across short timeframes or unusual hosting environments—can be highly informative.
+
+As with other weak or structural indicators, HHHash should guide investigation, not conclude it.
+
+### Positioning HHHash Among Uncommon Data Points
+
+HHHash belongs to a broader class of **behavioral and structural fingerprints**: indicators that do not identify *what* a server hosts, but *how* it behaves. Its value lies in exploiting operational reuse and default configurations that adversaries rarely consider intelligence-relevant.
+
+Because HTTP headers sit at the intersection of application logic, middleware, and infrastructure, they often encode subtle but persistent characteristics of deployment practices. When extracted and correlated systematically, these characteristics enable pivots that bypass many of the evasion strategies aimed at traditional indicators.
+
+Used alongside dom-hash, favicon hashing, and other uncommon data points, HHHash reinforces a central theme of pivot-based analysis: meaningful relationships are often hidden in plain sight, embedded in technical details that attackers assume are insignificant.
+
+## Cookie Names: Application-Level Fingerprints Beyond Volatile Values
+
+HTTP cookies are traditionally viewed as transient state containers whose values change frequently and are therefore difficult to use for correlation. However, when the focus shifts from **cookie values** to **cookie names**, cookies become a surprisingly stable and low-noise data point for pivoting and infrastructure analysis.
+
+Custom or reused cookie names often reflect application logic, framework defaults, or developer choices. Unlike values, which are typically randomized, time-bound, or user-specific, cookie names are rarely rotated and are commonly reused across deployments. This makes them well suited for correlation.
+
+### Why Cookie Names Matter
+
+From an operational perspective, cookie names have several properties that make them valuable:
+
+- They are usually hard-coded in application logic.
+- They persist across redeployments and campaigns.
+- They are rarely considered intelligence-relevant by threat actors.
+- They often survive changes in hosting, domains, or certificates.
+
+Threat actors may rotate infrastructure aggressively, but they rarely refactor application-level identifiers such as cookie names unless forced to do so. This operational inertia turns cookie names into durable fingerprints.
+
+### Cookie Names as Correlation Primitives
+
+Cookie name correlation works by extracting the names of cookies set by a server (e.g. via `Set-Cookie` headers) and treating those names as data points. Correlating on names rather than values avoids most of the noise associated with session identifiers, tokens, or user-specific data. Cookie names can be extracted when crawling websites using standard browser capabilities (as performed in AIL using the [Lacus framework](https://github.com/ail-project/lacus)), and they correspond to the same cookie names that a user would normally see during a regular browsing session.
+
+Cookie names are particularly effective for:
+
+- Linking phishing sites using the same kit or backend
+- Correlating administrative panels or dashboards or similar software stack
+- Identifying reused web shells or lightweight control interfaces
+- Pivoting between staging, testing, and production deployments
+
+Because cookie names operate at the application layer, they often reveal reuse that is invisible at the network or infrastructure level.
+
+### Cookie Values: Fragile but Occasionally Useful
+
+While cookie values are generally too volatile for direct correlation, they should not be dismissed entirely. In some cases, values may encode:
+
+- Static identifiers or flags
+- Poorly randomized tokens
+- Environment or campaign markers
+- Developer mistakes or debugging artifacts
+
+However, correlating cookie values safely usually requires additional normalization, decoding, or contextual validation. Without such processing, direct value-based correlation is prone to false positives and analytical noise. For this reason, cookie names should be treated as the primary indicator, with values used selectively and cautiously.
+
+### Composite Correlation with Cookie Names
+
+Cookie names rarely act alone. Their true value emerges in combination with other uncommon data points:
+
+- Cookie name reuse combined with identical DOM structure
+- Cookie names reinforcing favicon or HHHash correlations
+- Shared cookie naming patterns across Tor and clear-web services
+- Cookie names aligned with similar response headers or paths
+
+In composite correlation, cookie names often function as a reinforcing signal—strengthening hypotheses generated through other pivots.
+
+### Noise, Defaults, and Interpretation
+
+Not all cookie names are meaningful in the context of an investigation, although some may still be useful for network reconnaissance or for identifying similar software and frameworks in use.
+
+- Common framework defaults (e.g. `PHPSESSID`, `JSESSIONID`) generate high-volume, low-value correlations.
+- Third-party services and analytics may introduce generic cookie names.
+- Security appliances or proxies may inject their own cookies.
+
+High-cardinality cookie name correlations usually indicate generic or framework-level behavior and should be deprioritized. In contrast, **unusual, custom, or semantically specific cookie names**—especially when observed across multiple deployments—are strong candidates for investigation.
+
+### Positioning Cookie Names Among Uncommon Data Points
+
+Cookie names exemplify a broader class of **application-layer structural indicators**: data points that reflect developer decisions rather than runtime state. Their effectiveness stems from being overlooked, stable, and inexpensive to extract.
+
+When used thoughtfully, cookie name correlation provides a low-effort, high-return pivot that complements other structural techniques such as DOM hashing and HTTP header fingerprinting. They reinforce a central lesson of pivot-based analysis: durable intelligence often resides not in high-entropy values, but in the quiet, persistent details that attackers rarely bother to change.
+
+## Filenames: Weak Indicators with Contextual Intelligence Value
+
+In threat intelligence, filenames are often dismissed as unreliable or noisy indicators. They are easy to change, frequently generic, and prone to false positives. In many technical contexts—such as malware delivery or file hosting—filenames alone rarely provide strong evidence of shared ownership or coordinated activity.
+
+However, dismissing filenames entirely overlooks an important reality: in certain environments, filenames carry **contextual and semantic meaning** that can reveal key aspects of a threat actor’s activity. When treated as contextual data points rather than definitive indicators, filenames can become valuable tools for pivoting and investigative enrichment.
+
+### Why Filenames Are Usually Considered Weak
+
+Filenames are generally weak indicators because:
+
+- Common names (`invoice.pdf`, `update.exe`, `document.zip`) are reused widely
+- They are trivial to modify or randomize
+- Automated tooling often generates generic or meaningless names
+- High-cardinality reuse produces substantial analytical noise
+
+In isolation, filename correlation rarely supports attribution or infrastructure linkage. High-volume matches typically indicate coincidence rather than coordination.
+
+### Where Filenames Become Interesting
+
+The investigative value of filenames increases significantly in **human-facing contexts**, where filenames are chosen deliberately rather than generated automatically. These include:
+
+- Social networks and messaging platforms
+- Data leak dumps and archive releases
+- Shared folders, paste sites, or cloud storage links
+- Screenshots, photos, or documents shared publicly
+
+In these environments, filenames may encode:
+
+- Language preferences or regional spelling
+- Operational themes or campaign narratives
+- Internal project names or tooling references
+- Timestamps, versioning schemes, or sequencing
+- Humor, aliases, or stylistic quirks unique to an actor
+
+Such details often persist across platforms and time, making filenames useful for correlation when combined with other signals.
+
+![An AIL framework screenshot showing the reuse of an explicit filename across different social networks. The identification of the associated criminal activity is left as an exercise for the reader.](./img/filename.png)
+
+### Filenames as Pivot and Enrichment Data Points
+
+Rather than serving as primary indicators, filenames are best used as **pivot aids and enrichment signals**. They can help analysts:
+
+- Group related documents within a leak
+- Identify recurring naming conventions across releases
+- Pivot between social media posts and leaked material
+- Correlate content shared by the same actor under different identities
+
+In practice, filenames often function as a *narrative glue*, connecting technical artifacts to human behavior and communication patterns.
+
+### Composite Correlation with Filenames
+
+Filenames gain strength when used in composite correlation:
+
+- Similar filenames appearing alongside shared metadata
+- Filename patterns aligned with specific platforms or communities
+- Filenames reinforcing language or cultural indicators
+- Filenames recurring in conjunction with specific file formats or content types
+
+When combined with timestamps, platform context, or author identifiers, filenames can help reconstruct activity timelines or reveal operational consistency.
+
+### Noise, Ambiguity, and Analyst Judgment
+
+Filenames are inherently ambiguous and must be interpreted cautiously.
+
+- Generic filenames should be deprioritized quickly
+- Automated renaming by platforms can obscure original intent
+- Translations or reuploads may alter filenames
+
+Analyst judgment is essential. The question is not whether a filename is unique, but whether it is **informative in context**. In many cases, the filename’s value lies not in correlation volume, but in the insight it provides into how and why content was shared.
+
+### Positioning Filenames Among Uncommon Data Points
+
+Filenames occupy a unique position among uncommon data points: they sit at the intersection of technical artifacts and human expression. While weak from a purely technical standpoint, they can reveal intent, habits, and operational patterns that stronger indicators cannot.
+
+Used thoughtfully, filenames complement structural and behavioral indicators by adding semantic and contextual depth. They reinforce a key principle of pivot-based analysis: even fragile data points can yield meaningful intelligence when interpreted within the right context and combined with other signals.
+
+## Image-Derived Text and Visual Semantics: Turning Images into Correlatable Data Points
+
+Images are often treated as opaque artifacts in threat intelligence: difficult to parse, expensive to analyze, and primarily useful for human interpretation. In practice, however, images frequently contain **structured textual and semantic information** that can be extracted automatically and transformed into actionable data points for correlation and pivoting.
+
+With modern OCR techniques and vision-language models, large-scale image analysis has become both feasible and operationally valuable. When images are treated as data sources rather than static evidence, they unlock an additional layer of intelligence that often escapes traditional collection pipelines.
+
+### Textual Information Embedded in Images
+
+Many images circulating in threat actor ecosystems contain text that is not available elsewhere. This includes:
+
+- Device or account identifiers
+- Transaction references and order numbers
+- Usernames, aliases, or contact details
+- Embedded messages or operational notes
+- Screenshots of tools, dashboards, or communications
+
+CRNN-based OCR models are particularly effective at extracting such information from screenshots and photographed displays. These models perform well even on low-quality images and can be deployed efficiently on modern hardware, enabling large-scale, automated text extraction from image collections.
+
+Once extracted, textual content from images behaves like any other data point: it can be indexed, searched, correlated, and used as a pivot for further investigation.
+
+### Automatic Image Description and Semantic Analysis
+
+Beyond explicit text, images also convey **semantic information**: objects, scenes, interfaces, and contextual clues that are difficult to capture through OCR alone. Vision-language models and other multimodal AI systems can automatically generate structured textual descriptions of images, identifying:
+
+- Objects (e.g. devices, weapons, logos, UI elements)
+- Environments (e.g. office settings, server rooms, vehicles)
+- Activities (e.g. transactions, configuration steps, negotiations)
+- Visual patterns or recurring elements
+
+In AIL, [this capability](https://ail-project.org/blog/2025/09/29/v6.5.released/) is implemented as a **local-only vision analysis**, ensuring that sensitive images—such as those collected from social networks, underground forums, or incident-related screenshots—are processed without external data sharing.
+
+The resulting descriptions transform visual content into searchable and correlatable text, enabling analysts to pivot on keywords, objects, or inferred context rather than raw pixels.
+
+![A screenshot from the AIL framework illustrating vision-based analysis of an image, highlighting how extracted features and descriptions can be transformed into data points for indexing and correlation.](./img/vision.png)
+
+### Pivoting with Image-Derived Data
+
+Image-derived data points enable pivoting scenarios that are otherwise difficult or impossible:
+
+- Linking social media accounts through shared visual elements
+- Correlating screenshots of tools or dashboards across platforms
+- Identifying repeated device identifiers or interface layouts
+- Connecting visual branding or symbols across campaigns
+
+In many cases, image-derived correlations bridge gaps between technical infrastructure, human communication, and operational behavior.
+
+### Reducing Analyst Exposure and Cognitive Load
+
+An important operational benefit of automated image analysis is **analyst protection**. Sensitive, disturbing, or harmful images do not need to be viewed directly by investigators. Instead, analysis and correlation can be performed on extracted text and descriptions.
+
+This reduces cognitive strain, minimizes exposure to harmful content, and allows analysts to focus on investigation rather than content moderation.
+
+### Noise, Ambiguity, and Validation
+
+Image-derived data points are not immune to noise.
+
+- OCR may misinterpret stylized or low-quality text
+- Vision models may generate incomplete or ambiguous descriptions
+- Common objects or scenes may produce high-cardinality correlations
+
+As with other uncommon data points, analyst validation remains essential. Image-derived indicators should be treated as **hypothesis generators** or **automatic classification**, whose value increases when reinforced by other signals such as filenames, metadata, hosting context, or temporal patterns.
+
+### Positioning Image Analysis Among Uncommon Data Points
+
+Image-derived text and semantics represent a shift in how analysts interact with visual data. Rather than relying solely on manual inspection, images become structured inputs to correlation engines and pivoting workflows.
+
+Their strength lies not in precision, but in coverage: they surface relationships that would otherwise remain hidden because they exist only visually. When combined with other uncommon data points, image analysis extends the investigative surface beyond traditional text-based intelligence and reinforces a central theme of this book: valuable signals often reside in formats that were never designed to be analyzed at scale.
+
+## Analytics Tracking Identifiers: Google Analytics and Similar Embedded IDs
+
+Third-party analytics and tracking identifiers—such as Google Analytics (GA) tracking IDs and similar statistics or telemetry identifiers—are often overlooked in threat intelligence. They are typically viewed as benign, generic, or irrelevant to adversarial activity. In practice, however, these identifiers can become highly effective correlation points when used as part of composite pivoting.
+
+Many malicious websites, phishing kits, scam portals, and even ransomware-related infrastructure embed analytics code without fully considering its traceability. This creates durable links across deployments that otherwise appear fragmented or intentionally isolated.
+
+![A screenshot from the AIL framework illustrating the relationship between three onion addresses through a shared embedded identifier along with additional weak data points.](./img/gtracker-2.png)
+
+### Why Analytics Tracking IDs Matter
+
+Analytics tracking identifiers have several properties that make them interesting from an investigative perspective:
+
+- They are usually configured once and reused across multiple sites
+- They persist across domain, hosting, and infrastructure changes
+- They are rarely rotated or removed during redeployment
+- They are often copied verbatim when templates or kits are reused
+
+Threat actors frequently focus on hiding network- or payload-level indicators while underestimating the intelligence value of third-party services embedded in their infrastructure. As a result, analytics IDs often survive operational changes that break more traditional indicators.
+
+### Google Analytics IDs as Correlation Primitives
+
+Google Analytics tracking IDs (e.g., `UA-XXXXXX-X`, `G-XXXXXXXXXX`) can be extracted directly from HTML or JavaScript content. Once normalized, they function as stable, low-noise data points that can be correlated across large datasets.
+
+They are particularly effective for:
+
+- Linking phishing domains derived from the same kit
+- Correlating cloned scam or fraud websites
+- Identifying reused templates across clear web and Tor services
+- Clustering short-lived or fast-flux infrastructure
+
+While a single analytics ID does not prove attribution, repeated reuse across multiple malicious sites strongly suggests shared ownership, shared tooling, or shared operational control.
+
+### Composite Correlation and Infrastructure Clustering
+
+Analytics tracking identifiers are most valuable when combined with other data points:
+
+- A shared GA ID combined with the same favicon hash
+- Analytics reuse reinforced by identical DOM structure (`dom-hash`)
+- GA IDs aligned with similar TLS certificates or hosting patterns
+- Analytics correlation supporting findings from HHHash or cookie name reuse
+
+In composite correlation, analytics IDs often act as **high-confidence glue** between otherwise weak signals, enabling analysts to cluster infrastructure more reliably.
+
+### Noise, False Positives, and Interpretation
+
+Not all analytics IDs are meaningful.
+
+- Some identifiers may belong to shared services, resellers, or compromised accounts
+- Legitimate tracking IDs may appear on benign sites and later on malicious clones
+- Free or trial analytics accounts may be reused opportunistically
+
+High-cardinality analytics correlations should therefore be treated with caution. As with other uncommon data points, analyst validation is essential. Context, timing, and supporting indicators determine whether an analytics ID represents meaningful operational reuse or incidental overlap.
+
+### Beyond Google Analytics
+
+Google Analytics is only one example of a broader class of **embedded telemetry identifiers**, which may include:
+
+- Alternative analytics platforms
+- Advertising or tracking pixels
+- Marketing or affiliate identifiers
+- Custom statistics endpoints
+
+These identifiers share similar properties: they are embedded deep in application templates, rarely scrutinized by adversaries, and persist across deployments.
+
+### Positioning Analytics IDs Among Uncommon Data Points
+
+Analytics tracking identifiers exemplify how seemingly weak, third-party artifacts can become powerful intelligence signals when combined with other data points. Their value lies not in uniqueness or secrecy, but in **operational oversight and reuse**.
+
+Used thoughtfully, analytics IDs extend pivoting beyond traditional infrastructure indicators and expose relationships that attackers often assume are invisible. They reinforce a central theme of this book: intelligence advantage often comes from observing what adversaries forget to hide.
+
+[^hhhash-inventory]: [HTTP Headers Hashing (HHHash) or improving correlation of crawled content](https://www.foo.be/2023/07/HTTP-Headers-Hashing_HHHash) which facilitates the hashing of similar returned HTTP headers.

@@ -1,0 +1,56 @@
+// Inspired by the docked navigation and teal palette of the MISP User Guide.
+/*-- scss:defaults --*/
+$primary: #007f99;
+$link-color: #00758d;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-weight: 650;
+$line-height-base: 1.65;
+
+/*-- scss:rules --*/
+body {
+  --book-accent: #00758d;
+  --book-surface: #f4f8fa;
+  --book-border: #dce5eb;
+  --book-active: #e3f2f5;
+}
+
+body.quarto-dark {
+  --book-accent: #71d3e5;
+  --book-surface: #25343f;
+  --book-border: #43535e;
+  --book-active: #264852;
+  --bs-link-color-rgb: 113, 211, 229;
+}
+
+#quarto-sidebar {
+  background: var(--book-surface);
+  border-inline-end: 1px solid var(--book-border);
+  padding-inline: 1.25rem;
+
+  .sidebar-logo {
+    width: 100px;
+    border-radius: 0.4rem;
+  }
+
+  .sidebar-item-text {
+    border-radius: 0.3rem;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .sidebar-item-text.active {
+    background: var(--book-active);
+    color: var(--book-accent);
+    font-weight: 650;
+  }
+}
+
+#title-block-header,
+.nav-footer {
+  border-color: var(--book-border);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--book-accent);
+  outline-offset: 3px;
+}

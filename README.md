@@ -5,7 +5,7 @@ Techniques for Intelligence Analysts to Discover New Relationships in a Complex 
 - [PDF](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/refs/heads/main/output/the-art-of-pivoting.pdf)
 - [HTML](https://www.foo.be/the-art-of-pivoting/)
 - [EPUB](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/refs/heads/main/output/the-art-of-pivoting.epub)
-- [Markdown](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/refs/heads/main/book/README.md)
+- [Quarto source](book/index.qmd)
 
 ![Poétique de la ligne, exposition de Fabienne Verdier au Domaine de Chaumont-sur-Loire, 2025](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/refs/heads/main/book/img/verdier.jpg)
 
@@ -22,6 +22,25 @@ The approach presented throughout this book is intentionally built upon open-sou
 - [PDF - The Art of Pivoting - Techniques for Intelligence Analysts to Discover New Relationships in a Complex World](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/refs/heads/main/output/the-art-of-pivoting.pdf)
 - [Markdown - The Art of Pivoting - Techniques for Intelligence Analysts to Discover New Relationships in a Complex World](https://github.com/adulau/the-art-of-pivoting/tree/main/book)
 - [EPUB - The Art of Pivoting - Techniques for Intelligence Analysts to Discover New Relationships in a Complex World](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/refs/heads/main/output/the-art-of-pivoting.epub)
+
+## Build the book
+
+Install [Quarto 1.9.38 or later](https://quarto.org/docs/download/). The book uses Quarto’s bundled Typst compiler for PDF output.
+
+```sh
+quarto render book
+quarto preview book --to html
+```
+
+The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivoting.epub` to `book/_book/`. Use `quarto render book --to html`, `--to typst` or `--to epub` to build one format. Edit the chapter files listed in [book/_quarto.yml](book/_quarto.yml).
+
+To prepare a release, run `./tools/build.sh` from the repository root. It renders the book and refreshes the PDF and EPUB under `output/`. Commit those two files to update the public download links when the release reaches `main`. Use the complete `book/_book/` directory for the website.
+
+The web theme and PDF cover draw on the [MISP User Guide](https://github.com/MISP/misp-book/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.
+
+### GitHub Pages
+
+Set **Settings → Pages → Source** to **GitHub Actions** before merging the publishing workflow. It builds the book on pull requests and publishes the website with its PDF and EPUB downloads after pushes to `main`. To publish again, run **Build and publish Quarto book** from the Actions tab on `main`. [GitHub Pages site](https://adulau.github.io/the-art-of-pivoting/).
 
 ## Hardcopy - printed version
 
