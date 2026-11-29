@@ -1,5 +1,7 @@
 # An Inventory of Uncommon Data Points
 
+Start with the artifact you have. For a web capture, follow the saved-page example below. For a program or symbol file, use the [build traces](#build-traces). For a wire report or circulated attachment, compare [publication records](#publication-traces). For a recording, scan or satellite product, check the [media and collection records](#media-traces).
+
 ## Reconstruct a saved page {#reconstruct-a-saved-page}
 
 Two case files contain a page titled “Service notice”. One is an English capture of `/en/notice`; the other is a French capture of `/fr/avis`. Could they be editions of one bulletin? Compare the locator, the page as captured, and the resources it used.
@@ -498,7 +500,9 @@ Many images circulating in threat actor ecosystems contain text that is not avai
 - Embedded messages or operational notes
 - Screenshots of tools, dashboards, or communications
 
-CRNN-based OCR models are particularly effective at extracting such information from screenshots and photographed displays. These models perform well even on low-quality images and can be deployed efficiently on modern hardware, enabling large-scale, automated text extraction from image collections.
+A convolutional recurrent neural network can read a sequence of characters from a cropped image of text.[^inv-ocr] When a search joins two records on an OCR result, read the characters in both original crops. A misread zero in a transaction reference can lead to a different record.
+
+[^inv-ocr]: Baoguang Shi, Xiang Bai and Cong Yao evaluated sequence recognition on scene text in *An End-to-End Trainable Neural Network for Image-Based Sequence Recognition and Its Application to Scene Text Recognition* (2015 preprint, later published in IEEE Transactions on Pattern Analysis and Machine Intelligence). The task is reading the characters in a text image. The meaning of an extracted identifier still needs to be checked against the source. [Paper](https://arxiv.org/abs/1507.05717).
 
 Once extracted, textual content from images behaves like any other data point: it can be indexed, searched, correlated, and used as a pivot for further investigation.
 
@@ -619,6 +623,81 @@ These identifiers share similar properties: they are embedded deep in applicatio
 Analytics tracking identifiers exemplify how seemingly weak, third-party artifacts can become powerful intelligence signals when combined with other data points. Their value lies not in uniqueness or secrecy, but in **operational oversight and reuse**.
 
 Used thoughtfully, analytics IDs extend pivoting beyond traditional infrastructure indicators and expose relationships that attackers often assume are invisible. They reinforce a central theme of this book: intelligence advantage often comes from observing what adversaries forget to hide.
+
+## Uncommon fields in builds, publications and media {#uncommon-fields}
+
+### Which build produced this file? {#build-traces}
+
+A release name can stay the same across builds, and a file digest can change when a distributor strips debugging information. The fields below let you ask narrower questions of a saved file. A **symbol file** holds debugging information for a program. Its identifiers can lead you back to the build even when you have only the distributed executable.
+
+| Data point | Where to find it | First comparison and its limit |
+|---|---|---|
+| Debug symbol path | The CodeView debug record in a saved Windows executable can retain a path ending in `.pdb`.[^inv-pdb] | Compare the project directory and filename across samples and ordinary releases. A distinctive path can surface a related project. A shared build server can stamp that path into many products. |
+| Symbol GUID and age | The RSDS CodeView record in the executable and the information stream in a candidate program database (PDB).[^inv-symbol-pair] | Age counts writes to that PDB. Match **both** the GUID and the age to the executable’s CodeView record to select its symbol file. |
+| Import hash (`imphash`) | The ordered library and function imports in a saved Windows Portable Executable (PE). Record which implementation computed the hash.[^inv-imports] | Find files with the same import hash, then compare their actual import lists. A small utility importing a few common functions can match unrelated programs. |
+| GNU build ID | The build-ID note, often named `.note.gnu.build-id`, in a Linux ELF executable and its separate debug file.[^inv-elf] | Look up the matching debug file by build ID. To establish that two delivered files are byte-for-byte identical, hash each file as received. A later edit can leave the build ID intact. |
+| Software Heritage object ID (SWHID) | The persistent identifier on an archived source object's record. Keep its type, such as `cnt` for a file's content or `dir` for a directory.[^inv-swh] | A content match can lead to the same file in several revision trees. Inspect its path and enclosing revision before linking a release. Projects often carry identical copies of a dependency. |
+
+**When two build clues disagree.** Suppose two case files name the same PDB path. One records symbol GUID G and age 2, the other G and age 3. Keep the path as evidence of a shared build convention. For the second executable, select the PDB with GUID G and age 3. To date either build, check the timestamp in its build log. The [release-to-deployment example](rethinking-pivoting.qmd#which-build-ran) shows how to check whether that build reached a particular system.
+
+### Did two publications come from one source? {#publication-traces}
+
+A syndicated correction, a mailing-list copy and a newly exported attachment can each look like a second report. Start with the field assigned by the system that published or transformed the item.
+
+| Data point | Where to find it | First comparison and its limit |
+|---|---|---|
+| Mailing-list identifier | The value inside angle brackets in the `List-Id` header of a retained message.[^inv-list-id] | Find other messages that carry the list identifier even if its display name changed. Check the list archive for the particular posting. Anyone able to construct a message can copy the header. |
+| Atom entry ID | The entry's own `atom:id` in a saved Atom feed. The enclosing feed has a separate ID.[^inv-atom] | Compare the complete ID across feeds, then inspect the text and update time. A syndicated or revised entry can retain the original ID. |
+| NewsML-G2 item GUID and version | The `guid` and `version` attributes on the news item supplied by a wire service.[^inv-newsml] | Retrieve earlier versions under the same GUID. Compare the sentence in question across versions. Two newsrooms publishing the same wire update still supply one reporting source for that sentence. |
+| XMP original and instance IDs | The `xmpMM:OriginalDocumentID` and `xmpMM:InstanceID` properties in the embedded XMP packet of a retained document or image.[^inv-xmp] | A shared original ID and different instance IDs can guide you to two exports of one source. Inspect the actual changes. An editor can copy, omit or rewrite the metadata. |
+| Text shingles | Overlapping sequences of a fixed number of words from two saved texts. Keep the originals, word count per shingle and normalization choices.[^inv-shingles] | Find a passage carried from a short bulletin into a longer report. Read it in both places and compare an unrelated bulletin using the same template. Repeated boilerplate can dominate a short item. |
+
+For example, a monitor receives versions 1 and 2 of a wire item and a third clipping with no wire metadata. Version 2 changes the announced reopening from Monday to Tuesday. The clipping repeats the corrected sentence. A passage match gives you a reason to look for the wire credit or a dated earlier copy. Until you find it, record the clipping's source as unresolved. The distinction matters when [counting witnesses to a public claim](validating-correlation.qmd#trace-a-public-claim).
+
+### Did we acquire new evidence or another rendition? {#media-traces}
+
+Two files can have different hashes because one was cropped, re-encoded or processed again. A soundtrack comparison can establish reuse of recorded sound. A catalogue record can tell you which page or satellite acquisition a publisher chose.
+
+| Data point | Where to find it | First comparison and its limit |
+|---|---|---|
+| JPEG quantization tables | The Define Quantization Table (DQT) segments of the retained JPEG. Compare the full-size image and any embedded thumbnail separately.[^inv-jpeg] | Compare table values with known exports from candidate encoders. Common quality presets yield identical tables. A social site's encoder may explain a match between uploads from different cameras. |
+| Audio landmark hashes and offsets | Pairs of spectral peaks derived from an audio segment. Preserve the original track, segment boundaries and method.[^inv-audio] | Check whether many matching landmarks align at one time offset. Listen to that interval. If only a station jingle aligns, the two recordings share the jingle. The interviews that follow still need comparison. |
+| IIIF Canvas ID | The Canvas `id` inside a digitized collection's IIIF Presentation manifest. Read the painting annotation to find the image presented on that canvas.[^inv-iiif] | Use the canvas to find the same page when viewers label it differently. To compare the scans, inspect the referenced image resources. The institution can present a replacement image on the same canvas. |
+| C2PA ingredient relationship | An ingredient assertion in the asset's Content Credentials manifest, including its `relationship` and a reference to an ingredient manifest when present.[^inv-c2pa] | Follow a declared `componentOf` ingredient to see which material was incorporated. Record the validation result. A valid signature can document the signer's claim about an edit while the depicted event still needs independent evidence. |
+| Satellite acquisition and processing dates | The separate date fields in a USGS Landsat Level-1 product identifier, alongside satellite, path, row and processing level.[^inv-landsat] | Look up the acquisition in the catalogue and compare product histories. Reprocessing can generate a new product for an earlier observation. Two processing dates alone cannot establish change on the ground. |
+
+The USGS illustrates the last row with `LC08_L1GT_029030_20151209_20160131_01_RT`, a Collection 1 product. Landsat 8 acquired the scene on path 029, row 030 on **9 December 2015**. **31 January 2016** is the processing date. If a report cites those dates as before-and-after imagery, ask for the product ID of the second acquisition. This one record supports only the December observation.[^inv-landsat]
+
+[^inv-pdb]: Steve Miller, *Definitive Dossier of Devilish Debug Details, Part One* (FireEye, 2019), reports an intelligence team's observations of PDB paths in malware. Its examples also show common directory terms across multiple groups and families. [Mandiant research](https://cloud.google.com/blog/topics/threat-intelligence/definitive-dossier-of-devilish-debug-details-part-one-pdb-paths-malware).
+
+[^inv-symbol-pair]: LLVM documents how the linker records the GUID and age in both files. An incremental link can reuse the GUID and advance the age. A non-incremental link generates a new GUID. [Matching a PDB to its executable](https://llvm.org/docs/PDB/PdbStream.html#matching-a-pdb-to-its-executable).
+
+[^inv-imports]: Mandiant, *Tracking Malware with Import Hashing* (2014), demonstrates how import ordering affects the result and describes using the hash to find related samples during incident response. The method hashes a normalized import list. [Mandiant research](https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing).
+
+[^inv-elf]: GDB describes finding separate debugging information by build ID. The GNU linker manual explains why this value can survive a subsequent change to the file. [GDB, Separate Debug Files](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Separate-Debug-Files.html) · [GNU ld, build-ID option](https://sourceware.org/binutils/docs/ld/Options.html#index-_002d_002dbuild_002did).
+
+[^inv-swh]: Roberto Di Cosmo, *Archiving and Referencing Source Code with Software Heritage* (ICMS, 2020), §4, uses the Parmap library to show how to cite a revision and a fragment of a particular source file. The SWHID specification defines the object-type codes. [Paper](https://doi.org/10.1007/978-3-030-52200-1_36) · [Identifier syntax](https://www.swhid.org/specification/v1.2/4.Syntax/).
+
+[^inv-list-id]: RFC 2919 (2001), §§3–4 and 8, defines the `List-Id` header, distinguishes its descriptive phrase from the identifier and discusses forgery. [RFC 2919](https://www.rfc-editor.org/rfc/rfc2919.html).
+
+[^inv-atom]: RFC 4287 (2005), §4.2.6, requires preservation of the Atom ID across migration and syndication and specifies character-by-character comparison. [The Atom Syndication Format](https://www.rfc-editor.org/rfc/rfc4287.html#section-4.2.6).
+
+[^inv-newsml]: The International Press Telecommunications Council explains how a provider can issue a correction using the same GUID and a new version, and how a recipient should interpret its publication status. [NewsML-G2 Guidelines, Processing Updates and Corrections](https://www.iptc.org/std/NewsML-G2/guidelines/#processing-updates-and-corrections).
+
+[^inv-xmp]: Adobe's XMP Media Management namespace defines an original-resource ID across conversions and an instance ID for an individual save. It also defines `DerivedFrom` for a reference to a source document. [XMP Media Management properties](https://developer.adobe.com/xmp/docs/xmp-namespaces/xmp-mm/).
+
+[^inv-shingles]: Andrei Z. Broder, *On the Resemblance and Containment of Documents* (1997), distinguishes overlap between two documents from the fraction of one found in the other. The latter is useful when comparing an excerpt with a much longer text. [Paper](https://www.cs.princeton.edu/courses/archive/spr05/cos598E/bib/broder97resemblance.pdf).
+
+[^inv-jpeg]: Eric Kee, Micah K. Johnson and Hany Farid, *Digital Image Authentication from JPEG Headers* (IEEE Transactions on Information Forensics and Security, 2011), §II, compare quantization tables alongside other header and thumbnail features. Their results concern combinations of features. One shared table offers a weaker comparison. [Paper](https://hfarid.org/downloads/publications/tifs11a.pdf).
+
+[^inv-audio]: Avery Wang, *An Industrial-Strength Audio Search Algorithm* (ISMIR, 2003), describes pairing peaks in a time-frequency representation and finding consistent time offsets among the matches. Its experiments address recognition of recorded music. [Paper](https://www.ee.columbia.edu/~dpwe/papers/Wang03-shazam.pdf).
+
+[^inv-iiif]: The IIIF Presentation API 3.0 defines a Canvas as a presentation space and describes how a painting annotation associates content with it. An image of a page and the canvas presenting it have distinct identifiers. [Presentation API, §5.3](https://iiif.io/api/presentation/3.0/#53-canvas).
+
+[^inv-c2pa]: The C2PA Technical Specification 2.2 defines ingredient relationships and the validation of ingredient manifests. Its trust model describes what the signature establishes about the signer and the provenance information. [Ingredient assertions](https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html#ingredient_assertion) · [Trust model](https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html#_trust_model).
+
+[^inv-landsat]: The USGS decodes the Collection 1 example field by field, including its two dates, processing correction level and real-time collection category. [USGS Landsat product naming convention](https://www.usgs.gov/faqs/what-naming-convention-landsat-collections-level-1-scenes).
+
 
 [^hhhash-inventory]: [HTTP Headers Hashing (HHHash) or improving correlation of crawled content](https://www.foo.be/2023/07/HTTP-Headers-Hashing_HHHash) which facilitates the hashing of similar returned HTTP headers.
 
