@@ -123,13 +123,15 @@ Consider a saved resolver response at 08:03 UTC. Its question is for an A record
 
 Three nearby records answer different questions. The MX and NS records identify the designated mail exchanger and delegated name servers. An address registration identifies the network allocation, while a BGP collector records the announcing ASN visible from its vantage point. A domain registration event describes the domain at the registry. Keep the record type, source, and observation date for each. A match on a shared provider is a reason to check the original question before following more domains.[^rdap-entities]
 
-A missing address also deserves an entry in the case notes. A recorded NXDOMAIN response means the resolver reported that the queried name did not exist. A successful response can instead indicate that the requested record type has no data. A missing response in a capture leaves both possibilities open. Preserve the name, query type, response code, and relevant answer and authority sections.[^dns-negative]
+A missing address also deserves an entry in the case notes. For an NXDOMAIN response, start at the name in the question and follow each CNAME in the answer. Suppose an A query for `notice.example.` returns `notice.example. CNAME old.example.` and NXDOMAIN. Record that the resolver returned an alias for `notice.example.` and reported `old.example.`, the final target, as nonexistent. With no CNAME in the answer, NXDOMAIN applies to the name in the question.
+
+A NODATA response means the name exists but has no records of the requested type. It carries the NOERROR response code, which referrals can also carry. Preserve the original question, response code, and answer and authority sections so another analyst can check the distinction. If the capture contains only the query, leave its outcome unknown.[^dns-negative]
 
 [^shared-addresses]: RFC 6302 §3 recommends logging the source port as well as the address, protocol and an accurate timestamp when addresses may be shared. The organization operating the translator still needs its corresponding translation records. [RFC 6302](https://www.rfc-editor.org/rfc/rfc6302#section-3).
 
 [^rdap-entities]: RFC 9083 distinguishes the JSON records for domains, nameservers, IP networks, and autonomous system numbers. A route observation has its own source in a BGP collector. [RFC 9083 §5](https://www.rfc-editor.org/rfc/rfc9083#section-5) · [RIPE Routing Information Service](https://ris.ripe.net/).
 
-[^dns-negative]: RFC 2308 §2 distinguishes name errors (NXDOMAIN) from the absence of records of the requested type (NODATA). It includes examples with aliases and authority records. [RFC 2308](https://www.rfc-editor.org/rfc/rfc2308#section-2).
+[^dns-negative]: RFC 2308 §2.1 illustrates which name an NXDOMAIN response describes with and without a CNAME. Section 2.2 explains how to distinguish NODATA from a referral. [Name errors](https://www.rfc-editor.org/rfc/rfc2308#section-2.1) · [No data](https://www.rfc-editor.org/rfc/rfc2308#section-2.2).
 
 ### Narrow a registration comparison {#a-counter-example-domain-ip-whois-related-domains}
 
