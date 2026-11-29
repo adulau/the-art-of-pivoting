@@ -87,6 +87,22 @@ In **Value Intelligence → Occurrences**, look up the URL from Notice 1. Which 
 
 A case note can record that the bulletin and its translation direct readers to advisory 17. The translation credits the original, so the two occurrences give you one source for the underlying claim. This is a reason to preserve the source of each image when [pivoting on decoded QR values](inventory.qmd#qr-codes-as-correlation-primitives).
 
+## Did two reports observe the same thing independently? {#check-report-lineage}
+
+Use the three training events or their JSON export. A colleague sends a second copy of capture A. In the export, find the `dom-hash` attribute on A. Compare its UUID, value and observation window with the corresponding attribute on B, then with the same row in the second copy of A.[^misp-identity]
+
+| Comparison | Expected finding | Case note |
+|---|---|---|
+| A and the second export of A | Same attribute UUID and same observation window. | Two copies carry the same recorded observation. |
+| A and B | Same DOM hash, distinct attribute UUIDs and different capture records. | Two captures report the same page structure. Consult the capture sources to assess independence. |
+| A and C | Different DOM hashes, matching favicon value. | The choice of field changes which relationship you can report. |
+
+Now suppose a feed publishes an advisory the following day. Its rule cites a CVE, gives an affected version range, and labels the behavior with an ATT&CK technique. What would you add to A's note? The three training captures contain web observations. Check the advisory ID and revision against the vendor notice, the affected version against a deployment inventory, and the rule ID and revision against any local alert and its source event. A technique label can group reports for reading. The feed's publication date gives you a date of reporting. Only a dated observation from the relevant collection can establish its first recorded sighting.[^stix-times]
+
+[^misp-identity]: The MISP core format defines event and attribute UUIDs and attribute observation fields. Copies of the same object can retain its UUID across instances. Different UUIDs alone establish distinct records, and their underlying sources can still coincide. [MISP core format](https://www.misp-standard.org/rfc/misp-standard-core.html).
+
+[^stix-times]: STIX 2.1 §4.14 distinguishes the first and last observation times of Observed Data from object creation and modification times. Its Indicator object (§4.7) describes a detection pattern with a validity interval. [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html).
+
 ## Exercise and screenshot credits
 
 The three web captures and four MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.

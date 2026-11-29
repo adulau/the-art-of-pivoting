@@ -90,9 +90,9 @@ However, high-volume IP-to-hostname correlations are not inherently useless.
 
 > :twisted_rightwards_arrows: **Counter-example:** If a high-cardinality IP is associated with a narrow thematic set of domains (similar naming patterns, shared TLS certificates, common web content), it may represent a shared malicious hosting provider or a coordinated campaign using pooled infrastructure. In such cases, the *pattern* of the domains matters more than the number.
 
-## Domain to IP (Reverse) Correlation
+## Historical Domain-to-IP Correlation {#domain-to-ip-reverse-correlation}
 
-The reverse correlation, pivoting from a domain to all IPs it has resolved to historically. can also generate noise.
+Starting with a domain, examine the address answers recorded for it over time. This reverses the direction of the preceding analytical lookup. A DNS reverse lookup is a separate operation that asks for a PTR record.
 
 - A domain resolving to many IPs over time is often explained by CDNs, load balancing, or defensive hosting practices.
 - This makes individual IP correlations weak in isolation.
@@ -116,6 +116,16 @@ TLS certificate reuse is often a high-confidence indicator.
 - Wildcard or auto-issued certificates can dramatically inflate correlation volume.
 
 > :twisted_rightwards_arrows: **Counter-example:** A certificate reused across low-volume, short-lived domains, especially when paired with other shared artifacts (HTTP headers, favicons, cookie names), can indicate operator-level reuse and poor operational hygiene.
+
+### What did the server present? {#test-a-certificate-match}
+
+Suppose a certificate log lists two DNS names in one entry. Your saved connection to the first name includes a leaf certificate. The second case file contains only a screenshot of the second site's certificate details. Inspect the issuer and serial together and, where the bytes are available, compare SHA-256 fingerprints of the DER-encoded leaf certificates. Record the time and hostname of each connection. A precertificate entry in a transparency log describes a step toward issuance. To support “both sites presented this certificate”, you still need evidence of presentation at the second site.[^cert-observed]
+
+The equivalent question for SSH is “Which host public key did the client see?” A managed client's dated host-key inventory can preserve the algorithm and fingerprint. The same public key in two inventory entries can result from a cloned machine image. Record the key reuse and check provisioning history before attributing either machine to an operator.[^host-keys]
+
+[^cert-observed]: RFC 5280 §4.1.2.2 defines serial numbers within an issuer's scope. RFC 9162 §3 distinguishes certificate and precertificate submissions to transparency logs. [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280#section-4.1.2.2) · [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162#section-3).
+
+[^host-keys]: The SSH transport protocol uses the server host key during key exchange. OpenSSH documents fingerprint display and the hash algorithm used to display it. Compare fingerprints produced with the same algorithm. [RFC 4253 §7](https://www.rfc-editor.org/rfc/rfc4253#section-7) · [OpenSSH ssh-keygen](https://man.openbsd.org/ssh-keygen).
 
 ## Filename and Path Correlation
 
@@ -157,6 +167,26 @@ Rejecting a correlation is not failure, it is an essential part of maintaining a
 Ultimately, effective pivoting depends not on the quantity of correlations, but on the analyst’s ability to evaluate their relevance. Correlation produces possibilities; validation turns them into intelligence.
 
 
+## Trace a public claim back to its record {#trace-a-public-claim}
+
+In a fictional city archive, the 8 June evening edition says the market reopened on 6 June. A later report quotes the paper. Event 214 in a historical catalogue lists 6 June and cites both publications. How many sources establish the reopening date? Start with the issue, edition, and page of the newspaper. If the scan credits a city statement, compare the quotation with the original statement or recording. Follow the event ID to its sources and the report's DOI or series number to the edition that made the claim. If all three quote the same city statement, record one account of the date and three places it was repeated.[^public-derivation]
+
+The same archive can support quite different questions. In each of these fictional comparisons the next record could change the answer.
+
+| Question | Records to compare | Decision |
+|---|---|---|
+| Which entity received the award? | Follow the procedure ID to the award and its supplier registration number. Check the register and jurisdiction, then the LEI reference record if available. Use a regulatory filing's accession number to find the passage that names the contracting entity. | If the award names a subsidiary and the filing describes its parent, keep both roles. A shared trading name leaves the supplier unresolved. |
+| Was the work paid for? | Follow the contracting process identifier through the dated releases for the award, contract and implementation. Compare a payment transaction referencing that contract with the fiscal year and budget line. | A budget allocation documents available funds. An award documents a selection. Record an amount paid only when the transaction evidence supports it.[^contract-releases] |
+| Did a ruling settle a dispute about the market design? | A newspaper cites a docket and a patent publication number. Retrieve the court decision by docket, court and date. Check the kind and jurisdiction of the cited patent publication. | Describe the relief the court actually ordered. An application filing or a party's submission records a claim. Neither supplies the court's finding. |
+| Does imagery corroborate the reopening date? | Resolve the place against the historical boundary or gazetteer. Check a scene's ID, footprint, acquisition time and resolution against that location. | A clear image from July can support a statement about what was visible in July. It leaves the precise June date open. |
+| Did recorded market activity increase? | Find the official series code, geography, units, adjustment method and reference period in each release. Compare the same series across two release vintages. | If both figures describe June, their difference measures a revision. To measure change over time, compare distinct reference periods on a consistent basis.[^series-vintage] |
+
+[^public-derivation]: W3C PROV-DM §5.2 distinguishes quotation, revision and primary-source relationships. Recording those links makes it possible to trace several accounts to one underlying assertion. [PROV-DM](https://www.w3.org/TR/prov-dm/#component2).
+
+[^contract-releases]: The Open Contracting Data Standard describes the contracting process identifier (OCID), release IDs, and identifiers for awards, contracts and transactions. Use the release date and ID to recover the version supporting your comparison. [OCDS identifiers](https://standard.open-contracting.org/latest/en/schema/identifiers/).
+
+[^series-vintage]: The Federal Reserve Bank of St. Louis distinguishes the date an economic observation describes from the real-time period in which the information was known. ALFRED preserves earlier vintages for series it covers. [FRED and ALFRED real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html).
+
 ## A Logical Map of Pivoting Opportunities
 
 The following table provides a condensed, logical map of pivoting opportunities derived from the techniques and data points discussed throughout this book. It does not represent an exhaustive list of indicators, nor does it prescribe a fixed investigative workflow. Instead, it illustrates how diverse data points—strong and weak, technical and contextual—can serve as starting points for correlation and exploration.
@@ -170,9 +200,9 @@ The table should be read as a **navigation aid for the correlation space**, not 
 |-------------------------------|--------------------------|------------------|---------------|-----------------------|
 | Domain name | IP address | Exact match / DNS | Discover hosting, infrastructure reuse | Shared hosting, CDNs |
 | IP address | Hostnames | Exact match / Passive DNS | Identify campaigns or staging infrastructure | Multi-tenant hosting |
-| TLS certificate fingerprint | Domains, IPs | Exact match | Strong infrastructure linkage | Free cert automation |
-| SSH key fingerprint | Servers, onion services | Exact match | High-confidence operator reuse | Legitimate admin reuse |
-| File hash (SHA-256) | Malware samples | Exact match | Binary identity confirmation | None (strong signal) |
+| TLS certificate fingerprint | Dated TLS observations | Exact digest | Identify reuse of the same certificate | Shared certificates at a hosting provider |
+| SSH host-key fingerprint | Managed host-key records | Exact fingerprint | Identify reuse of a server key | Cloned images, shared keys |
+| File hash (SHA-256) | Saved files | Exact digest | Identify identical file contents | Widely distributed software or documents |
 | File hash (MD5) | Malware samples | Exact match (weak) | Initial clustering | Collisions, repacking |
 | Fuzzy hash (SSDEEP, TLSH) | Malware families | Similarity | Variant discovery | Common packers |
 | CIDR / ASN | IPs, domains | Group-based | Infrastructure clustering | Large providers |
@@ -192,6 +222,12 @@ The table should be read as a **navigation aid for the correlation space**, not 
 | Embedded IDs (various) | Services, accounts | Exact match | Infrastructure glue | Shared platforms |
 | High-cardinality values | Correlation graph | Cardinality analysis | Noise identification | Over-correlation |
 | Low-frequency outliers | Correlation graph | Statistical deviation | Discovery of uncommon data points | Data sparsity |
+| Mail delivery ID | Gateway trace and recipient | Scoped identifier | Establish delivery outcome | Several delivery attempts |
+| Trace and span IDs | Service and storage events | Parent/child operation | Locate a failed operation | Retries in the same trace |
+| Image index digest | Platform manifest | Referenced descriptor | Identify the deployed build | Several platforms per release |
+| Report or event identifier | Underlying observation | Source reference | Count independent observations | Syndication and translation |
+| Contracting process identifier | Award, contract, payment | Typed reference | Identify the stage documented | Multiple releases of one process |
+| Statistical series and period | Earlier release | Version comparison | Identify a revision | Changes in units or coverage |
 
 [^warning-list]: [MISP Warning Lists](https://github.com/MISP/misp-warninglists) are used to inform MISP users—and tools relying on the same standards—about data points that may generate false positives or require additional contextual awareness during analysis.
 [^hashlookup]: **[hashlookup.io](https://hashlookup.io)** is an open service that aggregates cryptographic hashes observed across a wide range of public software distributions, package repositories, and datasets. It enables analysts to quickly identify hashes that are commonly associated with benign files or shared components, helping to reduce false positives when validating large-scale hash correlations.

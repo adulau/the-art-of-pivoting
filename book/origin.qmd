@@ -45,6 +45,8 @@ This is precisely what pivoting aims to do in intelligence analysis: to trace me
 
 The image serves as a reminder that analysis is not only about accumulation, but about connection: the art of drawing lines where others see fragments.
 
+The cover offers a small example you can check. Follow the photographer's publication record above and compare the credited photographer, artwork, exhibition and location with the caption in this book. The painting and the photograph of the painting have different creators. If a later clipping reproduces the cover and its caption, the clipping supplies evidence of republication. To corroborate the exhibition details independently, look for the venue's own dated programme. This is the same [source check used for historical press](validating-correlation.qmd#trace-a-public-claim).
+
 ## Acknowledgements
 
 This work would not have been possible without the continuous support and intellectual curiosity of [the entire CIRCL team](https://www.circl.lu/team/). Their openness to experimentation, constant questioning of assumptions, and encouragement to explore unconventional ideas have been instrumental in the discovery and validation of many of the data points described in this book.

@@ -14,6 +14,14 @@ In this book, we use the term **data points** to describe any discrete element t
 
 This terminology provides a neutral and flexible way to reason about diverse signals extracted from tooling (such as AIL and MISP) during infrastructure and threat actor analysis.
 
+### Which object does the identifier name? {#what-an-id-names}
+
+In the [attachment case](data-sources.qmd#did-the-same-attachment-appear-twice), 17 is a help desk's report number. A message ID identifies a message, and the SHA-256 in report 17 describes the bytes of one decoded attachment. If report 31 contains those bytes, you can link two reports to one file. To count deliveries you need a different record, such as a recipient-level trace from the receiving gateway. Write down what one row represents before counting matches.
+
+The same question works with public records. A company's registration number belongs to a register in a particular jurisdiction. An LEI identifies a legal entity. A filing accession number retrieves a submission. To answer “Which filing mentions this entity?”, find the filing and inspect the role in which the entity appears. A filing may mention several subsidiaries.[^entity-and-filing]
+
+[^entity-and-filing]: GLEIF publishes reference data alongside each Legal Entity Identifier, including registration authority information where available. The SEC submissions API distinguishes a filer's Central Index Key from the accession numbers of its filings. [Global LEI Index](https://www.gleif.org/en/lei-data/global-lei-index) · [SEC EDGAR APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces).
+
 ### Data Points in MISP: Attributes and Actionability
 
 In the MISP standard data model[^misp-standard], what this book calls a *data point* is represented as an **[attribute](https://www.misp-standard.org/rfc/misp-standard-core.html#section-2.3)**.
