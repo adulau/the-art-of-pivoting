@@ -1,0 +1,16 @@
+---
+config:
+  themeCSS: ".edgeLabel rect.background { opacity: 1; stroke: white; stroke-width: 4px; }"
+---
+flowchart TB
+    accTitle: Two ways an analyst can pivot between domains
+    accDescr: Start at portal.example. Read the certificate fingerprint in its TLS record, then find a record for files.example with the same fingerprint. That match is a correlation. A separate HTTP response from portal.example also names files.example as its redirect target, giving the analyst a direct pivot.
+    start["portal.example<br/>Domain attribute"]
+    fingerprint["Certificate fingerprint<br/>8a41…d57e<br/>Indicator if validated for detection"]
+    destination["files.example<br/>Domain attribute"]
+
+    start -->|"Pivot 1<br/>Read the fingerprint<br/>in the TLS record"| fingerprint
+    fingerprint -->|"Pivot 2 · use the correlation<br/>Match the full fingerprint<br/>in another TLS record"| destination
+    start -->|"Direct pivot<br/>Read the target in a<br/>saved HTTP redirect"| destination
+
+    class start,fingerprint,destination observed

@@ -6,7 +6,11 @@ The goal is not to impose a rigid theoretical model, but to build a common vocab
 
 This section therefore acts as a lightweight theory chapter — just enough structure to explain the logic behind the techniques, without restricting the creativity or intuition that make pivoting effective in practice.
 
-![Visual Overview of the Terminology](./img/pivoting-glossary.png)
+Two domains presented the same TLS certificate. Matching its SHA-256 fingerprint across their saved TLS records is a **correlation**. Each box holds a **data point**. Each arrow shows a **pivot** the analyst can take. The search uses the full fingerprint, abbreviated here to `8a41…d57e`.
+
+![The shared certificate gives the analyst a two-step route between domains. A recorded redirect gives a direct route.](img/pivoting-glossary.svg){#fig-pivoting-glossary width=400 fig-alt="Start at portal.example. Read the certificate fingerprint in its TLS record, then find a record for files.example with the same fingerprint. That match is a correlation. A separate HTTP response from portal.example also names files.example as its redirect target, giving the analyst a direct pivot."}
+
+In MISP, each domain and the fingerprint can be stored as an **attribute**. The fingerprint acts as a **selector** when the analyst searches for it. Shared hosting can explain the match. Using the fingerprint as an **indicator of compromise** requires independent evidence that it can identify malicious activity.
 
 ## Data Points
 
