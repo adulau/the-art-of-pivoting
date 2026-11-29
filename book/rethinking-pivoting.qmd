@@ -22,6 +22,23 @@ This required a deliberate change in mindset. Rather than treating established i
 
 This shift also changed how analysts think: instead of asking which indicators matter most, we now ask which indicators adversaries fail to hide. This perspective becomes essential as we move into composite correlation and clustering techniques, where weak signals converge into strong intelligence.
 
+## Which build actually ran? {#which-build-ran}
+
+A supplier advisory names a package and an affected version. Your build manifest mentions that version. Before recording an affected deployment, follow the release from the package registry to the running workload. Consider this fictional release bundle.
+
+| Retained evidence | Value or relationship | What it establishes |
+|---|---|---|
+| Vendor advisory and package registry | The notice covers versions before 2.4.1 of the library in a named ecosystem. | The vendor's affected range for that package. A same-named package in another ecosystem needs its own check. |
+| Source lockfile and build record | Commit C resolves version 2.4.0. The build attestation names C as an input and image digest D as its output. | A documented route from the source revision to D. Check the attestation's origin and which dependencies it records.[^build-subject] |
+| Deployment event | The release tag appears in two deployments. One retained manifest names D. The other records only the tag. | You can associate the first deployment with D. The tag-only record leaves the second unresolved because a tag can move. |
+| Runtime inventory | The package inventory for the workload running D lists 2.4.0. | The first workload contains a version in the advisory's range. Whether any reported behavior occurred there requires local observations. |
+
+For a multi-platform image, the recorded digest may identify an index. Read the descriptor for the workload's platform before comparing it with a manifest digest.[^image-index] For a signed executable, record the digest of the actual file, its version metadata, the signature verification result, and the fingerprint of the verifying key. A release can carry the same version string across different builds. A publisher can sign many binaries with one key. Those observations answer different questions about the file.
+
+[^build-subject]: SLSA provenance v1 describes the output artifact in the attestation's subject, the build definition and resolved dependencies, and the run details. The builder and the completeness of its records affect which conclusions a consumer can draw. [SLSA Provenance v1](https://slsa.dev/spec/v1.1/provenance).
+
+[^image-index]: The Open Container Initiative image index lists descriptors that refer to manifests, including platform information where applicable. Distinguish the digest of the index from that of a referenced manifest. [OCI Image Index v1.1.1](https://github.com/opencontainers/image-spec/blob/v1.1.1/image-index.md).
+
 ## Looking at “Broken” Indicators and Still Using Them
 
 Some indicators are known to be imperfect, yet remain surprisingly effective in real investigations. MurmurHash3, for example, is still widely used for favicon correlation. A single MMH3 hash can quickly reveal Tor hidden services that are also exposed on the clear web, allowing analysts to pivot across seemingly unrelated infrastructure with minimal effort.

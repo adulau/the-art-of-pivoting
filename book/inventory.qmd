@@ -1,5 +1,19 @@
 # An Inventory of Uncommon Data Points
 
+## Reconstruct a saved page {#reconstruct-a-saved-page}
+
+Two case files contain a page titled “Service notice”. One is an English capture of `/en/notice`; the other is a French capture of `/fr/avis`. Could they be editions of one bulletin? Compare the locator, the page as captured, and the resources it used.
+
+1. **Trace the URL.** Begin with the recorded request URL. Read any redirect's `Location` and the next recorded request. Resolve links using the document base. If both pages declare the same canonical URL, record the publisher's preferred URL. Check it against the bulletin identifier in the visible text. The language attribute and page title can help find a translation.[^canonical-target]
+2. **Inspect what each response supplied.** Compare the DOM hashes at the same processing stage, and the favicon or script digests on the same representation of the bytes. Suppose the logo and script also occur on the publisher's home page. Their matches identify shared assets. Look for an identifier specific to this bulletin in a link or the text.
+3. **Check what the server or template supplied across many pages.** An ordered header fingerprint and cookie name might reflect a common proxy and application. An analytics ID embedded in both pages might come from their base template. Pick a different bulletin as a control and see which features survive. Record whether the link to the advisory survives that comparison too.
+
+An archived page may reference an asset captured on a different date. In a WARC archive, cite the record ID and capture date for each response you actually used. A revisit record may refer to earlier stored content. Two capture records can therefore refer to one retained payload.[^warc-record] This distinction matters if the question is whether two separately preserved copies agree.
+
+[^canonical-target]: RFC 6596 defines the canonical link relation as a designation of a preferred version of a resource. It can be asserted incorrectly. The HTML standard describes how the document base URL is computed for relative links. [RFC 6596 §3](https://www.rfc-editor.org/rfc/rfc6596#section-3) · [HTML document base URLs](https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-urls).
+
+[^warc-record]: WARC 1.1 distinguishes response, resource and revisit records. `WARC-Record-ID` identifies a record, `WARC-Date` records the start of its capture, and `WARC-Refers-To` can identify a related record. A payload digest describes content within the record. [WARC 1.1 specification](https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/).
+
 ## DOM Hash (`dom-hash`): Structural Fingerprinting of HTML Content
 
 HTML content is an abundant but often underutilized source of correlation in threat intelligence. While much prior work has focused on visual similarity, content hashing, or full document classification, many operational use cases do not require that level of complexity. During discussions with CERT-PL and empirical testing against large-scale web capture datasets (notably LookyLoo), we observed that a remarkably simple strategy yields excellent results for infrastructure pivoting: hashing the structure of the HTML document rather than its content.
@@ -268,7 +282,7 @@ By hashing the normalized structure of HTTP/1 response headers, HHHash produces 
 
 ### Why HTTP/1 Headers Are Still Relevant
 
-HHHash explicitly targets **HTTP version 1**, where headers are transmitted in clear text and retain ordering and formatting information. Later protocol versions (HTTP/2 and HTTP/3) change header semantics significantly through compression and binary framing, making this approach unsuitable or far less informative.
+For the [response-header example](data-sources.qmd#captured-web-content), start with an HTTP/1 response whose header names remain in their received order. For HTTPS, read the response at a point where TLS has been decoded. Record the HTTP version, client and method used to obtain the ordered names. A viewer that sorts them, or a library that merges repetitions, can change the fingerprint. HTTP/2 requires lowercase field names, which also affects comparison across protocol versions.[^hhhash-input]
 
 Despite the age of HTTP/1, it remains widely deployed across:
 
@@ -566,7 +580,7 @@ They are particularly effective for:
 - Identifying reused templates across clear web and Tor services
 - Clustering short-lived or fast-flux infrastructure
 
-While a single analytics ID does not prove attribution, repeated reuse across multiple malicious sites strongly suggests shared ownership, shared tooling, or shared operational control.
+A repeated ID records reuse of a tracking configuration. Check whether the same snippet occurs in an agency template or a copied page before drawing conclusions about who operates the sites.
 
 ### Composite Correlation and Infrastructure Clustering
 
@@ -577,7 +591,7 @@ Analytics tracking identifiers are most valuable when combined with other data p
 - GA IDs aligned with similar TLS certificates or hosting patterns
 - Analytics correlation supporting findings from HHHash or cookie name reuse
 
-In composite correlation, analytics IDs often act as **high-confidence glue** between otherwise weak signals, enabling analysts to cluster infrastructure more reliably.
+Look for a comparison where the features can vary independently. If the favicon, DOM structure and analytics ID travel together in a template, a single copy explains all three matches.
 
 ### Noise, False Positives, and Interpretation
 
@@ -607,3 +621,5 @@ Analytics tracking identifiers exemplify how seemingly weak, third-party artifac
 Used thoughtfully, analytics IDs extend pivoting beyond traditional infrastructure indicators and expose relationships that attackers often assume are invisible. They reinforce a central theme of this book: intelligence advantage often comes from observing what adversaries forget to hide.
 
 [^hhhash-inventory]: [HTTP Headers Hashing (HHHash) or improving correlation of crawled content](https://www.foo.be/2023/07/HTTP-Headers-Hashing_HHHash) which facilitates the hashing of similar returned HTTP headers.
+
+[^hhhash-input]: The reference method joins header names in response order and hashes the resulting string with SHA-256. Its documentation illustrates how the negotiated protocol and HTTP client affect comparability. [HHHash calculation and limitations](https://github.com/adulau/HHHash#calculation-of-the-hhhash) · [HTTP/2 field validity, RFC 9113 §8.2.1](https://www.rfc-editor.org/rfc/rfc9113#section-8.2.1).

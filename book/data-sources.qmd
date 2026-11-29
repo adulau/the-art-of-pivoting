@@ -27,7 +27,10 @@ Distinguish the message as received from the delivery information recorded by th
 | Attachment SHA-256 | Decoded bytes of the attachment saved from the original message. | Search an authorized attachment or endpoint inventory. Hashing the whole message or the encoded MIME body gives a different value. |
 | Message thread reference | `In-Reply-To` and `References` headers in the original message, or a thread ID from the mail platform. | Retrieve the referenced message from the archive. Grouping by subject alone can join unrelated conversations. |
 | Message delivery or quarantine ID | The gateway's original message trace or quarantine event. Retain the gateway, tenant, and event time. | Join delivery, filtering, and quarantine events on the same gateway. A gateway's ID can differ from the email's `Message-ID`. |
+| Delivery status per recipient | The delivery status notification attached to a returned message. Read the recipient, Action and Status fields. | Compare with the gateway trace for that recipient. A delay and a failure can be successive notifications about one delivery attempt. |
 | Platform message, post, or ticket ID | Original message or post permalink, platform export, or the support system's case record. | Search within the same platform and tenant. A forwarded capture may only preserve visible text. |
+
+Follow reports 17 and 31 from a quoted subject to a [recipient-level delivery record](practice.qmd#trace-a-delivery).
 
 ### Network, DNS, and certificates
 
@@ -37,6 +40,7 @@ Tie observations to the relevant time and sensor. A lookup made today answers a 
 |---|---|---|
 | Queried name and record type | Recursive resolver query log, endpoint DNS event, or retained packet capture. | Compare queries from other managed clients. A query records that a client asked about a name. |
 | DNS answer or alias | Response record from the resolver or packet capture. Record the name, type, answer, and time. | Compare against passive DNS observations from the same period. Answers can vary by resolver, client location, and time. |
+| Negative DNS answer | The response code, original question and answer and authority sections of a saved DNS response. | Distinguish a reported nonexistent name from an existing name with no data of the requested type. A query-only log leaves the outcome open. |
 | Source or destination IP and port | Firewall, proxy, flow log, or packet capture. Keep direction, protocol, and the observation timestamp. | Compare adjacent telemetry from the same time window. NAT, VPNs, and shared proxies can put many clients behind one address. |
 | Client behind a translated address | NAT translation log plus the recorded addresses, ports, protocol, and time. | Match the internal address against DHCP lease, VPN session, or asset records for the same time. Lease reuse and clock drift can change the result. |
 | DNS mail or delegation record | An authoritative DNS response or a retained observation of an MX or NS record. Keep type and time. | Compare against service configuration or historical DNS. A hosted provider can service many unrelated domains. |
@@ -46,6 +50,9 @@ Tie observations to the relevant time and sensor. A lookup made today answers a 
 | TLS certificate fingerprint | Leaf certificate retained from the observed connection, or certificate bytes from a service's certificate inventory. Compute SHA-256 over the DER encoding. | Look for the same certificate in retained TLS observations. Shared hosting and managed certificate services can deploy one certificate to several endpoints. |
 | DNS name listed in a certificate | Subject Alternative Name in the saved certificate or a public Certificate Transparency entry. | Compare the listed name with a connection or DNS observation from the same period. A log entry records submission to the log. An observed connection records presentation.[^certificate-observations] |
 | Certificate issuer and serial number | Issuer and serial fields from the saved certificate. Preserve the certificate alongside those fields. | Search certificate records by issuer and serial together. Serial values are assigned within the issuer's scope.[^certificate-identifiers] |
+| SSH host-key fingerprint | Dated host-key record from a managed client or provisioning inventory. Keep the key type, fingerprint algorithm and host label. | Compare with other inventory entries. A cloned image may distribute the same key to several machines. |
+
+Work through the [resolver and gateway records](practice.qmd#read-a-network-observation), then [test what a certificate or host-key match establishes](validating-correlation.qmd#test-a-certificate-match).
 
 ### Captured web content
 
@@ -63,7 +70,10 @@ Preserve the capture date and request context. Historical snapshots and saved re
 | Analytics or tag ID | A tracking snippet in saved HTML or a recorded analytics request. Record the platform and ID. | Compare the same identifier type in earlier captures. Shared agencies, copied templates, and reused snippets can explain matches. |
 | Page title or distinctive text | Saved HTML, rendered page text, or a timestamped archive snapshot. | Compare the same phrase in earlier captures. Shared templates, localization, and archive transformations can affect the result. |
 | Static asset digest | Original response bytes for a saved script, stylesheet, or image, with its asset URL and page URL. | Compare asset digests within retained captures. Vendor libraries and stock imagery can be byte-for-byte identical. |
+| Web archive record ID | The WARC record header in a retained archive. Read the record ID, type and capture date, and any reference to an earlier record. | Retrieve the response or referenced payload. A revisit entry can reuse earlier stored bytes. |
 | Language or declared canonical URL | Saved HTML attributes and link metadata, or corresponding response headers if present. | Compare with the rendered content, redirects, and archived versions. Page metadata reflects what the publisher configured. |
+
+Compare two language editions of a [captured bulletin](inventory.qmd#reconstruct-a-saved-page), then try the [three-capture MISP exercise](misp-lab.qmd#compare-the-favicon-and-the-page-structure).
 
 ### Files, images, and documents
 
@@ -85,6 +95,8 @@ Use the original bytes when the question is about file identity. Preserve the in
 | Spoken phrase or audio segment | Original recording or publication copy, with a timecode and language. Retain the audio alongside the transcript. | Compare against independently recorded footage or published transcripts. Voice-over, edits, and translations can change what appears to match. |
 | Video frame or shot sequence | Original video with its publication record, frame timecode, and any record of re-encoding. | Compare several frames and their order. A short clip can be reused in coverage of a different event. |
 
+Compare [a document, its screenshot and a video quotation](uncommon-data-points.qmd#compare-editions). For signed executables, [follow a release into a deployed workload](rethinking-pivoting.qmd#which-build-ran).
+
 ### Managed systems and software provenance
 
 The system that produced a log defines its event fields and identifier scopes. Consult the producer's schema alongside any normalized event stored in the central log platform.[^telemetry-catalogues]
@@ -97,6 +109,7 @@ The system that produced a log defines its event fields and identifier scopes. C
 | Permission or group change | Identity provider, directory, or cloud control-plane audit event with actor, target, and operation. | Compare against approved changes and later access records. The change event records an authorization change. A separate access event records use. |
 | Device or cloud resource ID | Asset inventory, device enrollment record, or cloud control-plane audit log. Keep the provider and account. | Compare to activity for that asset and time. Names and addresses can be reassigned. |
 | Application request or trace ID | Original application, load balancer, or API gateway log. | Find the same request in adjacent services. Record the service and environment because identifiers can be scoped locally. |
+| Span or parent identifier | Trace context or a recorded span in application telemetry. Preserve the enclosing trace ID. | Locate one child operation in a distributed request. A single trace can include a successful operation and a failed retry. |
 | Service, task, or configuration change | Host management audit record, configuration history, or service and task scheduler event. | Compare with approved deployment and endpoint records. Configuration and execution events describe different actions. |
 | Network share or file access event | File server or object store audit log, with asset, principal, operation, and time. | Compare with identity and endpoint events. Record whether the event describes an attempt or a successful operation. |
 | Removable media identifier | Device arrival or inventory record, host audit log, or metadata captured in a forensic acquisition. | Compare connection and file activity for the same host and time. Hardware can report duplicate or missing serial numbers. |
@@ -106,6 +119,8 @@ The system that produced a log defines its event fields and identifier scopes. C
 | Container image digest | Registry manifest or deployment record that retains the resolved digest. | Compare against images in deployment records. Tags can move, and a multi-platform index has its own digest alongside the platform manifests. |
 | Public signing-key fingerprint | Exported public key or signed artifact with its signing key available. | Compare with the publisher's authenticated key record. A matching fingerprint identifies the key. A verified signature links the artifact to that key. |
 
+Use the application and device records to [trace a failed read](practice.qmd#follow-one-request), or the build records to [check which release ran](rethinking-pivoting.qmd#which-build-ran).
+
 ### Published and shared cyber intelligence
 
 Keep the publisher's assertion, the underlying observation, and your own interpretation in separate fields.[^intel-exchange]
@@ -114,10 +129,13 @@ Keep the publisher's assertion, the underlying observation, and your own interpr
 |---|---|---|
 | Advisory or incident report ID | Original vendor advisory, CERT notice, or investigative report. Record publisher, URL, and version or date. | Compare cited indicators against the underlying observation when available. Syndicated reports may repeat the same evidence. |
 | Shared indicator or MISP attribute | Original shared event, feed entry, or case export. Open the source references and capture the earliest accessible observation. | Search authorized historical records by value and type. The event's publication time can differ from the observation time. |
+| Shared record UUID | Event or attribute UUID in the original MISP export. Keep the publishing source and observation times. | Compare two exports by UUID, then inspect changes in the record and its provenance. A republished attribute may carry the original UUID. |
 | CVE ID and affected version | CVE record from the assigning authority, supported by the vendor's advisory and version ranges. | Compare against your deployed version or build inventory. A vulnerability record and a local observation answer different questions. |
 | Technique or behavior label | Report section describing the observed activity, alongside the original taxonomy entry and version. | Compare the observed behavior in another case. A broad technique can describe many unrelated incidents. |
 | Detection rule ID | Detection system event and the exact revision of the rule that generated it. | Retrieve the underlying telemetry and compare the fields that triggered the rule. A rule match records an alert condition. |
 | First-seen time in a collection | Original event timestamp or collector observation linked by the publisher. Keep the collection and its time range. | Compare with dates from independent collections. First seen is scoped to that collection and its available history. |
+
+Use two copies of a MISP export to [count observations and trace an advisory to its source](misp-lab.qmd#check-report-lineage).
 
 ### Public records, media, and events
 
@@ -129,6 +147,7 @@ For open-source work, save the publishing authority, original record reference, 
 | Legal Entity Identifier (LEI) | Registry entry published by the issuer through the Global LEI System. Retain the entity's status and record date. | Compare against financial disclosures that use the LEI. A parent entity and its subsidiaries may hold distinct identifiers. |
 | Filing accession number | The regulator's filing index or the filed document. In US securities filings, use the SEC EDGAR accession number. | Retrieve the filing and its exhibits. An amendment may have a separate record and a later date. |
 | Procurement procedure, award, or contract ID | Contracting authority's notice, award, or contract register. Identify the record stage and issuing authority. | Follow references across the procedure. An award, a signed contract, and a payment record show different stages. |
+| Contracting release ID | An individual publication in the contracting authority's record, alongside its contracting process ID and release date. | Retrieve the release in force at the time of the claim. Amendments can change the amount or supplier details. |
 | Budget line or expenditure code | Enacted budget, official spending data, or audit report. Keep the fiscal year and reporting unit. | Compare appropriations with executed spending in the same classification. Programs and account codes can change between years. |
 | Docket, decision, or document symbol | Court docket, official gazette, legislative register, or an institutional archive such as the UN Digital Library. | Compare using jurisdiction, issuing body, and identifier. A filing records a party's submission. A decision records what the authority decided. |
 | Patent or trademark publication number | The issuing intellectual property office's gazette or registry. Preserve the jurisdiction and publication kind. | Compare related applications or publications. A filing and a grant may use different identifiers.[^patent-records] |
@@ -141,6 +160,8 @@ For open-source work, save the publishing authority, original record reference, 
 | Official statistical series code | Original statistical agency table or API, including metadata for geographic scope, frequency, and units. | Compare releases using the same definition and vintage. Revisions and methodology changes can explain a discrepancy. |
 
 Look for the issuing registry or catalogue and read its field definitions before comparing public records.[^public-registers][^published-collections]
+
+Start with a newspaper and [check the evidence for an opening date, a contract, and a change in recorded activity](validating-correlation.qmd#trace-a-public-claim).
 
 ## Extend the tables for your own case
 
