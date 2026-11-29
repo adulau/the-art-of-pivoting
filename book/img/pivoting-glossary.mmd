@@ -1,16 +1,22 @@
 ---
 config:
+  flowchart:
+    nodeSpacing: 14
+    padding: 9
+    diagramPadding: 8
   themeCSS: ".edgeLabel rect.background { opacity: 1; stroke: white; stroke-width: 4px; }"
 ---
 flowchart TB
-    accTitle: Two ways an analyst can pivot between domains
-    accDescr: Start at portal.example. Read the certificate fingerprint in its TLS record, then find a record for files.example with the same fingerprint. That match is a correlation. A separate HTTP response from portal.example also names files.example as its redirect target, giving the analyst a direct pivot.
-    start["portal.example<br/>Domain attribute"]
-    fingerprint["Certificate fingerprint<br/>8a41…d57e<br/>Indicator if validated for detection"]
-    destination["files.example<br/>Domain attribute"]
+    accTitle: A tool-generated correlation and an analyst-added pivot
+    accDescr: The TLS records for portal.example and files.example contain the same certificate fingerprint. A dotted line without an arrow shows the tool's automatic exact match. Solid arrows show how an analyst reads the fingerprint and searches for it. A separate solid arrow from portal.example to files.example shows the analyst adding a redirects-to relationship from a saved HTTP response.
+    start["portal.example<br/>Certificate SHA-256<br/>8a41…d57e"]
+    fingerprint["Fingerprint selector<br/>8a41…d57e<br/>Indicator if validated"]
+    destination["files.example<br/>Certificate SHA-256<br/>8a41…d57e"]
 
-    start -->|"Pivot 1<br/>Read the fingerprint<br/>in the TLS record"| fingerprint
-    fingerprint -->|"Pivot 2 · use the correlation<br/>Match the full fingerprint<br/>in another TLS record"| destination
-    start -->|"Direct pivot<br/>Read the target in a<br/>saved HTTP redirect"| destination
+    start -->|"Pivot 1<br/>Read fingerprint"| fingerprint
+    fingerprint -->|"Pivot 2<br/>Look up fingerprint"| destination
+    start -->|"Analyst-added pivot<br/>Log “redirects to”<br/>from HTTP response"| destination
+    destination -.-|"Automatic<br/>correlation<br/>Exact hash match"| start
 
+    linkStyle 3 stroke:#00758d,stroke-width:2px
     class start,fingerprint,destination observed
