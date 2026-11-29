@@ -1,0 +1,11 @@
+flowchart TB
+    accTitle: From a modelled domain name to an observation
+    accDescr: A documented domain generation algorithm and its time or seed inputs yield a candidate name before any DNS observation. Monitor the relevant window. A matching A record confirms that the name resolved to an IPv4 address there and then. Otherwise, document coverage and leave that forecast unconfirmed.
+    model["Domain generation algorithm<br/>Time or seed inputs"]
+    model -.-> name["Future domain name<br/>Computable before registration"]
+    name --> watch["Watch for a DNS answer<br/>in the forecast window"]
+    watch -->|Matching A record| found["Record name, address<br/>and observation time"]
+    watch -->|No matching A record| missing["Document coverage<br/>Forecast unconfirmed"]
+    class name forecast
+    class found observed
+    class missing unresolved

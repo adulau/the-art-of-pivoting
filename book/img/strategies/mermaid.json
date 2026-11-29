@@ -1,0 +1,23 @@
+{
+  "theme": "base",
+  "htmlLabels": false,
+  "deterministicIds": true,
+  "deterministicIDSeed": "pivot-strategies",
+  "themeVariables": {
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontSize": "16px",
+    "primaryColor": "#edf3f6",
+    "primaryTextColor": "#203344",
+    "primaryBorderColor": "#526b7b",
+    "lineColor": "#526b7b",
+    "edgeLabelBackground": "#ffffff"
+  },
+  "flowchart": {
+    "curve": "linear",
+    "htmlLabels": false,
+    "nodeSpacing": 32,
+    "rankSpacing": 48,
+    "padding": 14,
+    "diagramPadding": 16
+  }
+}

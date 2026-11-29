@@ -1,0 +1,25 @@
+/* Evidence roles are also identified by wording and border pattern. */
+#my-svg .node.observed rect.label-container {
+  fill: #e3f2f5;
+  stroke: #00758d;
+  stroke-width: 2px;
+}
+#my-svg .node.forecast rect.label-container {
+  fill: #fff3d9;
+  stroke: #906319;
+  stroke-width: 2px;
+  stroke-dasharray: 6 3;
+}
+#my-svg .node.unresolved rect.label-container {
+  fill: #f2f4f5;
+  stroke: #687784;
+  stroke-dasharray: 2 3;
+}
+#my-svg .node.question rect.label-container {
+  fill: #203344;
+  stroke: #203344;
+}
+#my-svg .node.question text, #my-svg .node.question tspan {
+  fill: #ffffff;
+  font-weight: bold;
+}

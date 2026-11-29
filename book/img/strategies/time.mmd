@@ -1,0 +1,8 @@
+flowchart LR
+    accTitle: Choose a time perspective
+    accDescr: Current pivots examine live infrastructure, communications and operational patterns. Historical pivots examine infrastructure reuse, public records and incident records. Predictive pivots draw on recurring techniques, predictive patterns and forecasting methods.
+    question["What time period<br/>does the question cover?"]
+    question -->|Current| current["Live infrastructure mapping<br/>Communication behavior<br/>Operational patterns"]
+    question -->|Historical| historical["Past infrastructure reuse<br/>Historical public records<br/>Historical incident records"]
+    question -->|Predictive| predictive["Recurring techniques<br/>Predictive patterns<br/>Forecasting methods"]
+    class question question

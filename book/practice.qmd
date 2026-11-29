@@ -77,17 +77,45 @@ Trace IDs sometimes span several services and retries. Keep the child operation 
 
 ## Analytical Strategies of Pivoting
 
-![An overview of pivoting strategies applied across different time perspectives.](./img/overview-pivot.png)
+The same hostname can raise three questions. What is responding now? What was recorded during an earlier incident? What might appear during the next observation window? Each question calls for different evidence. In the figures, solid teal boxes mark observations, dashed amber boxes mark forecasts, and dotted gray boxes mark gaps in the record. The DNS examples are fictional.
 
-Pivoting can also be thought of across different points in time: **current**, **historical**, and **predictive**.
+![Choose a time perspective from the question you need to answer.](img/strategies/time.svg){#fig-pivot-time fig-alt="Current pivots examine live infrastructure, communications and operational patterns. Historical pivots examine infrastructure reuse, public records and incident records. Predictive pivots draw on recurring techniques, predictive patterns and forecasting methods."}
 
-DNS is a good example of how all three can apply.
+### Current pivoting
 
-- **Current pivoting** looks at live DNS records. When an analyst resolves a hostname, the returned IP address represents the state of the infrastructure at the exact moment of analysis.
-- **Historical pivoting** examines how that hostname resolved in the past, using sources such as [Passive DNS](https://www.circl.lu/services/passive-dns/). This can reveal previous hosting providers, older campaigns, sinkholes, or infrastructure that has since been abandoned.
-- **Predictive pivoting** appears in more advanced cases. Domain Generation Algorithms (DGAs) can compute future domains based on time or seed values, meaning some malicious domains exist mathematically before they ever appear in DNS. By generating or monitoring these future domains, analysts can pivot forward in time and anticipate infrastructure before it becomes active.
+![Current pivots can map infrastructure, examine communications, or compare operational patterns.](img/strategies/current.svg){#fig-pivot-current fig-alt="Map live infrastructure with DNS answers and authorized active scans. Check communication behavior through service interactions or active monitoring. Compare operational patterns through public key fingerprints and similar files."}
 
-This time-based perspective highlights that pivoting is not limited to a single snapshot. Infrastructure evolves, and useful intelligence emerges when current, historical, and potential future states are analysed together.
+Suppose the case resolver answers an A query for `updates.example` with `192.0.2.40` at 09:15 UTC on 8 November. Record the name, resolver, address and time. Another resolver may return a different answer, and a cached record can outlive a change at the authoritative server. An authorized active scan of a managed host can establish which service responded from the scanner’s vantage point. A question about a particular client's communication needs a different record, such as that client's connection log or a response captured during a service interaction.
+
+For an operational comparison, two services may present the same public key, or two saved files may contain similar resources. Compare key fingerprints or the relevant parts of the files. Shared provisioning and widely distributed software both offer ordinary explanations for reuse.
+
+### Historical pivoting
+
+![Choose historical records that describe the relationship at the time of interest.](img/strategies/historical.svg){#fig-pivot-historical fig-alt="Investigate past infrastructure reuse through network layouts and default configurations. Consult archived WHOIS or RDAP registration records and passive DNS. Check historical incident records for documented credential leaks and identifier reuse."}
+
+A saved network layout or default configuration can suggest infrastructure reuse. Check it against a dated deployment record because many customers can inherit the same defaults. For the public registration history of a domain, look for a WHOIS or RDAP snapshot from the incident period. For earlier resolutions, use a collector with coverage in that period. A past incident may instead supply the lead, such as a report of exposed credentials referencing an account identifier that recurs in the current case. Carry forward the identifier, its scope and the source reference.
+
+**What can passive DNS reveal?** Suppose the same collector recorded `198.51.100.16` for `updates.example` at 16:20 UTC on 6 November and `192.0.2.40` at 09:10 UTC on 8 November. Both addresses could have been in use between observations. The question you ask determines which historical record to consult next.[^strategies-pdns]
+
+![Each passive DNS lead points to a different corroborating record.](img/strategies/historical-pdns.svg){#fig-pivot-historical-pdns fig-alt="Two dated answers for updates.example can lead to previous hosting providers, older campaigns, sinkholes or abandoned infrastructure. Check allocation history, archived case evidence, a sinkhole operator notice or a retirement record for the corresponding claim."}
+
+For example, a dated notice identifying a sinkhole address can explain why a name in an old campaign report later resolved there. Record that change in context before linking the later address to the campaign. Likewise, a collector’s last sighting leaves the retirement date open until a source such as the operator’s decommissioning record establishes it.
+
+### Predictive pivoting
+
+![Repeated behavior, naming patterns and forecasting methods lead to testable expectations.](img/strategies/predictive.svg){#fig-pivot-predictive fig-alt="Recurring tactics, techniques and procedures suggest behaviors to watch. Reused naming patterns and domain generation algorithms suggest candidate names. Forecasting tools and techniques can use past timing to estimate a window for later comparison."}
+
+Recurring tactics, techniques and procedures (TTPs) can suggest what behavior to watch for next. A repeated naming pattern can suggest a particular value. If a publisher used `release-01.updates.example` and then `release-02.updates.example` in consecutive weekly releases, `release-03.updates.example` is a candidate for the following week. To assess a forecasting tool or technique, record its prediction and time window before comparing them with later observations.
+
+**How can a domain be predicted before it is seen?** A documented domain generation algorithm (DGA) can produce candidate names from time or seed values. The candidate can be computed before registration or resolution. Keep the model, relevant inputs and expected window with the forecast so a later analyst can test it. In this example the forecast is that the candidate will return an IPv4 address during that window.[^strategies-dga]
+
+![Test whether the predicted name resolves to an IPv4 address during the forecast window.](img/strategies/predictive-dga.svg){#fig-pivot-predictive-dga fig-alt="A documented domain generation algorithm and its time or seed inputs yield a candidate name before any DNS observation. Monitor the relevant window. A matching A record confirms that the name resolved to an IPv4 address there and then. Otherwise, document coverage and leave that forecast unconfirmed."}
+
+The dashed arrow marks the inference. Monitoring for a predicted name can help defenders anticipate infrastructure. A query shows that a client asked for the name. A matching A record gives the returned address. Record the address and time as a new observation that a later historical pivot can use. If the collection contains only a query, a negative answer, or no sighting at all, record which occurred and the limits of coverage. The forecast of an IPv4 address remains unconfirmed.
+
+[^strategies-pdns]: CIRCL describes its passive DNS service and the first-seen and last-seen timestamps attached to a record. Each timestamp describes what the collector saw. [CIRCL Passive DNS](https://www.circl.lu/services/passive-dns/).
+
+[^strategies-dga]: Manos Antonakakis and colleagues explain how domain generation algorithms produce candidate rendezvous names and how failed DNS queries can reveal clients looking for those names. See §§1 and 3.1 of *From Throw-Away Traffic to Bots* (USENIX Security, 2012). [Paper and proceedings](https://www.usenix.org/conference/usenixsecurity12/technical-sessions/presentation/antonakakis).
 
 ## Divergence in Pivoting: Recognizing When the Graph Stops Being Useful
 

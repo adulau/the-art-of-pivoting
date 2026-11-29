@@ -1,0 +1,8 @@
+flowchart LR
+    accTitle: Three ways to investigate current activity
+    accDescr: Map live infrastructure with DNS answers and authorized active scans. Check communication behavior through service interactions or active monitoring. Compare operational patterns through public key fingerprints and similar files.
+    mapping["Live infrastructure<br/>mapping"] --> records["DNS answer: 192.0.2.40<br/>Active scan results"]
+    behavior["Communication<br/>behavior"] --> traffic["Service interactions<br/>Active monitoring logs"]
+    patterns["Operational<br/>patterns"] --> artifacts["Public key fingerprints<br/>Similar files"]
+    class mapping,behavior,patterns question
+    class records,traffic,artifacts observed
