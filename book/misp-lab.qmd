@@ -1,0 +1,75 @@
+---
+format:
+  html:
+    lightbox: true
+---
+
+# Practising a pivot in MISP 3.0
+
+Three saved web captures sit on your desk. Capture A is a portal under review. You have time to compare its page with one other capture. Which would you choose if your question were *did these pages reuse a template*? Write down your choice after the first pivot and see whether it changes as you work.
+
+This lab uses MISP 3.0’s **Value Intelligence** view. Each occurrence is a place where a value was recorded. Following an occurrence back to its event lets you recover the observation time, source and other attributes that give the match meaning.
+
+## Set up the three captures
+
+::: {.content-visible when-format="html"}
+[Download the three training events as a MISP JSON file](examples/misp-3-pivot.json).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the three training events as a MISP JSON file](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-3-pivot.json).
+:::
+
+On a training instance running the `3.0_wip` branch, use an account that can import events and read all three captures. From the event list choose **Import Event → MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
+
+| Event | Captured domain | Observation window (UTC) |
+|---|---|---|
+| Pivoting exercise A: seed portal | `portal-alpha.example` | 7 November 2026, 08:00–08:10 |
+| Pivoting exercise B: candidate portal | `portal-beta.example` | 7 November 2026, 08:05–08:20 |
+| Pivoting exercise C: shared-hosting control | `shared-host.example` | 1 November 2026, 08:00–08:10 |
+
+Each event contains a domain and its observed IP in a `domain-ip` object, plus four attributes for the URL, favicon hash, DOM hash and cookie name. All three events use organization-only distribution and all 18 attributes have **IDS** off. The domains and addresses are reserved examples. Everything you need is in the saved records. You can also work through the questions using the screenshots alone.
+
+## Start with an address
+
+Open A and find the address `192.0.2.40` in its `domain-ip` object. Open **Data points → Value Intelligence**, look up that address and select **Occurrences**. Under **Columns**, display **First seen** and **Last seen**. Read the event title and both times on each row. Which other capture contains the address? Did the two observation windows overlap?
+
+![Two occurrences of 192.0.2.40. The rows identify the source events and show the address in a domain-ip object in each.](img/misp-3/misp3-ip-occurrences.png)
+
+A and C contain the same address six days apart. That is a useful answer to a hosting-history question. It supplies little evidence for choosing a page to compare with A. Keep the address observation and change the selector.
+
+## Compare the favicon and the page structure
+
+1. In A, find the `favicon-mmh3` attribute. Look up its value, `1357913579`, in **Value Intelligence → Occurrences**. List the exercise events you see. This integer is a synthetic example of a favicon fingerprint.
+2. Return to A and repeat the lookup with its `dom-hash`, `450a5b80faeb6c6e481ebaed5c12471c`. This fingerprint represents the sequence of HTML tags. Which event drops out when you switch from the icon to the structure?
+3. Open the remaining candidate and compare its cookie **name** and observation window with A. Decide whether these observations justify spending your next hour comparing the saved pages.
+
+![All three exercise events contain the favicon value. The event column lets you recover the candidate on a different address.](img/misp-3/misp3-favicon-occurrences.png)
+
+![The DOM hash occurs in A and B. Their observation windows overlap between 08:05 and 08:10 UTC.](img/misp-3/misp3-dom-occurrences.png)
+
+The icon retrieves both candidates. The DOM fingerprint narrows the set to B, which also records the cookie name `caseflow_session`. A copied template could carry the icon, HTML structure and cookie name together. Counting them as three independent confirmations would overstate the evidence.
+
+If your counts differ from the screenshots, check which events your account can see, clear the occurrence filters and compare the three exercise titles. Other events on the instance may also contain these values. **Occurrences** counts records visible in that view. Several matching rows can belong to a single event.
+
+## Record a decision another analyst can revisit
+
+Write an Analyst Data **Note** on event A. Give the next analyst the candidate to compare, one alternative explanation and a reason to stop following the other candidate. Set the note’s distribution to **Your organisation only**. Compare your reasoning with this example from the exercise.
+
+![An event-level analyst note retains B for a comparison of templates and records why the analyst parked C.](img/misp-3/misp3-hypothesis-note.png)
+
+Now change the question to *which two captures used the same IP address?* C becomes the relevant comparison again. The records stayed the same. The question changed which pivot was worth following. This is the [accept, refine or reject decision](validating-correlation.qmd#analyst-validation-accept-refine-or-reject) in practice.
+
+## Try it with the attachment reports
+
+Return to the [three attachment reports](data-sources.qmd#did-the-same-attachment-appear-twice). Create three separate organization-only training events titled *Report 17*, *Report 23* and *Report 31*. In each, add the supplied filename as a `filename` attribute and the corresponding digest as a separate `sha256` attribute. Leave IDS off. Use the following practice digests for the A and B labels in the original exercise. They represent two harmless sample byte strings.
+
+- Report 17 uses `statement.pdf` and digest A. Report 23 uses `statement.pdf` and digest B. Report 31 uses `notice.pdf` and digest A.
+- Digest A is `5013ec6cbc4ad70fd94207871693cd53d1860b1615313f83020671046165d86d`.
+- Digest B is `50b0624a803f5dc6734626ebf2025fd9ab8bddae9dc676fba95942679c3e72c7`.
+
+From report 17, open **Occurrences** for the filename, then for the digest. Limit your comparison to these three reports. Which lookup finds the renamed copy? Write one sentence that identifies the matching reports and the field that supports your conclusion. Check your answer against the case note in the original exercise.
+
+### Exercise and screenshot credits
+
+The three captures and four screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The images show MISP 3.0.0 on `3.0_wip` at `99ebee72`. The accompanying training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the image checksums and observation values. The import and lookup instructions follow [branch revision 57b79fc0](https://github.com/MISP/MISP/tree/57b79fc02733fa00055b79e52836c4c92cf32c6e).

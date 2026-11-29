@@ -35,6 +35,7 @@ book:
     - uncommon-data-points.qmd
     - inventory.qmd
     - validating-correlation.qmd
+    - misp-lab.qmd
     - origin.qmd
     - license.qmd
 

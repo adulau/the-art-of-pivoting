@@ -1,0 +1,286 @@
+{
+  "response": [
+    {
+      "Event": {
+        "uuid": "16099a96-ce53-40af-82fc-02939f6042e0",
+        "info": "Pivoting exercise A: seed portal",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "published": false,
+        "Attribute": [
+          {
+            "uuid": "110dfb92-3b74-476d-a95b-8f2c81f731ed",
+            "category": "Network activity",
+            "type": "url",
+            "value": "https://portal-alpha.example/signin",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture A.",
+            "first_seen": "2026-11-07T08:00:00Z",
+            "last_seen": "2026-11-07T08:10:00Z"
+          },
+          {
+            "uuid": "5acf4dfc-18dc-4164-84e5-00ec37232239",
+            "category": "Network activity",
+            "type": "favicon-mmh3",
+            "value": "1357913579",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture A.",
+            "first_seen": "2026-11-07T08:00:00Z",
+            "last_seen": "2026-11-07T08:10:00Z"
+          },
+          {
+            "uuid": "57be54d7-c2dc-4319-ad1f-af51b9fe5320",
+            "category": "Network activity",
+            "type": "dom-hash",
+            "value": "450a5b80faeb6c6e481ebaed5c12471c",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture A.",
+            "first_seen": "2026-11-07T08:00:00Z",
+            "last_seen": "2026-11-07T08:10:00Z"
+          },
+          {
+            "uuid": "9e62644c-2b61-40e3-a1b0-21db2d6b04fc",
+            "category": "Network activity",
+            "type": "cookie",
+            "value": "caseflow_session",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture A.",
+            "first_seen": "2026-11-07T08:00:00Z",
+            "last_seen": "2026-11-07T08:10:00Z"
+          }
+        ],
+        "Object": [
+          {
+            "uuid": "52b233d0-02aa-4fb3-94f2-467869b5e515",
+            "name": "domain-ip",
+            "meta-category": "network",
+            "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
+            "template_uuid": "43b3b146-77eb-4931-b4cc-b66c60f28734",
+            "template_version": "11",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "8b02d1f4-545d-41f5-8505-66953b74d40c",
+                "category": "Network activity",
+                "type": "domain",
+                "value": "portal-alpha.example",
+                "to_ids": false,
+                "distribution": "5",
+                "comment": "Synthetic capture A.",
+                "first_seen": "2026-11-07T08:00:00Z",
+                "last_seen": "2026-11-07T08:10:00Z",
+                "object_relation": "domain"
+              },
+              {
+                "uuid": "8602ba5f-8b0c-495c-9fed-7e686047e41f",
+                "category": "Network activity",
+                "type": "ip-dst",
+                "value": "192.0.2.40",
+                "to_ids": false,
+                "distribution": "5",
+                "comment": "Synthetic capture A.",
+                "first_seen": "2026-11-07T08:00:00Z",
+                "last_seen": "2026-11-07T08:10:00Z",
+                "object_relation": "ip"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "fbc26354-7e93-4cf7-ad77-c6ef8159f2b6",
+        "info": "Pivoting exercise B: candidate portal",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "published": false,
+        "Attribute": [
+          {
+            "uuid": "b152a841-d446-4061-8b3d-653fae51e660",
+            "category": "Network activity",
+            "type": "url",
+            "value": "https://portal-beta.example/signin",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture B.",
+            "first_seen": "2026-11-07T08:05:00Z",
+            "last_seen": "2026-11-07T08:20:00Z"
+          },
+          {
+            "uuid": "a7d02e10-7828-48f6-ad94-f1d1cd8c8b13",
+            "category": "Network activity",
+            "type": "favicon-mmh3",
+            "value": "1357913579",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture B.",
+            "first_seen": "2026-11-07T08:05:00Z",
+            "last_seen": "2026-11-07T08:20:00Z"
+          },
+          {
+            "uuid": "d0ac9d74-055e-4b42-86ff-dda7d16be01b",
+            "category": "Network activity",
+            "type": "dom-hash",
+            "value": "450a5b80faeb6c6e481ebaed5c12471c",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture B.",
+            "first_seen": "2026-11-07T08:05:00Z",
+            "last_seen": "2026-11-07T08:20:00Z"
+          },
+          {
+            "uuid": "1aba461d-3a8c-4cf1-a15a-953f968e9828",
+            "category": "Network activity",
+            "type": "cookie",
+            "value": "caseflow_session",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture B.",
+            "first_seen": "2026-11-07T08:05:00Z",
+            "last_seen": "2026-11-07T08:20:00Z"
+          }
+        ],
+        "Object": [
+          {
+            "uuid": "f22258a0-a83c-4f5a-9f38-b47f0b5e1c35",
+            "name": "domain-ip",
+            "meta-category": "network",
+            "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
+            "template_uuid": "43b3b146-77eb-4931-b4cc-b66c60f28734",
+            "template_version": "11",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "d7e459ee-f155-4bd3-a7f6-4d6e8ca271a9",
+                "category": "Network activity",
+                "type": "domain",
+                "value": "portal-beta.example",
+                "to_ids": false,
+                "distribution": "5",
+                "comment": "Synthetic capture B.",
+                "first_seen": "2026-11-07T08:05:00Z",
+                "last_seen": "2026-11-07T08:20:00Z",
+                "object_relation": "domain"
+              },
+              {
+                "uuid": "3c3c4a34-593b-4026-8759-900f2cc982f3",
+                "category": "Network activity",
+                "type": "ip-dst",
+                "value": "198.51.100.27",
+                "to_ids": false,
+                "distribution": "5",
+                "comment": "Synthetic capture B.",
+                "first_seen": "2026-11-07T08:05:00Z",
+                "last_seen": "2026-11-07T08:20:00Z",
+                "object_relation": "ip"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "b79959c9-0f98-43a2-8058-8dd8659f3f6e",
+        "info": "Pivoting exercise C: shared-hosting control",
+        "date": "2026-11-01",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "published": false,
+        "Attribute": [
+          {
+            "uuid": "3c93276f-95eb-4d63-90e4-328fec804da1",
+            "category": "Network activity",
+            "type": "url",
+            "value": "https://shared-host.example/signin",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture C.",
+            "first_seen": "2026-11-01T08:00:00Z",
+            "last_seen": "2026-11-01T08:10:00Z"
+          },
+          {
+            "uuid": "628499a4-68eb-4d7c-a52e-0fdfb0011375",
+            "category": "Network activity",
+            "type": "favicon-mmh3",
+            "value": "1357913579",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture C.",
+            "first_seen": "2026-11-01T08:00:00Z",
+            "last_seen": "2026-11-01T08:10:00Z"
+          },
+          {
+            "uuid": "47b07ce3-87b7-4b60-9a6c-d87566ca2b6a",
+            "category": "Network activity",
+            "type": "dom-hash",
+            "value": "06c8be37a550e61d2b24169ba31b00bb",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture C.",
+            "first_seen": "2026-11-01T08:00:00Z",
+            "last_seen": "2026-11-01T08:10:00Z"
+          },
+          {
+            "uuid": "f69cf3e2-ae50-4573-82f3-4549f0fa3f08",
+            "category": "Network activity",
+            "type": "cookie",
+            "value": "generic_session",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic capture C.",
+            "first_seen": "2026-11-01T08:00:00Z",
+            "last_seen": "2026-11-01T08:10:00Z"
+          }
+        ],
+        "Object": [
+          {
+            "uuid": "6a89d0fc-e5c1-4478-8ebd-0340b1cc7c23",
+            "name": "domain-ip",
+            "meta-category": "network",
+            "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
+            "template_uuid": "43b3b146-77eb-4931-b4cc-b66c60f28734",
+            "template_version": "11",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "f99d6158-468a-4cf5-ae83-7e6603cb3723",
+                "category": "Network activity",
+                "type": "domain",
+                "value": "shared-host.example",
+                "to_ids": false,
+                "distribution": "5",
+                "comment": "Synthetic capture C.",
+                "first_seen": "2026-11-01T08:00:00Z",
+                "last_seen": "2026-11-01T08:10:00Z",
+                "object_relation": "domain"
+              },
+              {
+                "uuid": "1b440b56-8897-4c23-a098-ab3ade0f6c63",
+                "category": "Network activity",
+                "type": "ip-dst",
+                "value": "192.0.2.40",
+                "to_ids": false,
+                "distribution": "5",
+                "comment": "Synthetic capture C.",
+                "first_seen": "2026-11-01T08:00:00Z",
+                "last_seen": "2026-11-01T08:10:00Z",
+                "object_relation": "ip"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
