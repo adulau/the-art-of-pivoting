@@ -1,6 +1,9 @@
 project:
   type: book
   output-dir: _book
+  resources:
+    - examples/pivotick/
+    - examples/misp-3-pivot.json
 
 quarto-required: ">=1.9.38"
 lang: en
@@ -38,6 +41,7 @@ book:
     - inventory.qmd
     - validating-correlation.qmd
     - misp-lab.qmd
+    - pivotick-lab.qmd
     - origin.qmd
     - license.qmd
 

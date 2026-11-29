@@ -103,6 +103,8 @@ Now suppose a feed publishes an advisory the following day. Its rule cites a CVE
 
 [^stix-times]: STIX 2.1 §4.14 distinguishes the first and last observation times of Observed Data from object creation and modification times. Its Indicator object (§4.7) describes a detection pattern with a validity interval. [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html).
 
+Use the same export to [build a Pivotick workbench](pivotick-lab.qmd) and trace each visual match back to its attribute.
+
 ## Exercise and screenshot credits
 
 The three web captures and four MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.

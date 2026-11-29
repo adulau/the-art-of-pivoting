@@ -1,0 +1,150 @@
+---
+format:
+  html:
+    lightbox: true
+---
+
+# Building an analyst workbench with Pivotick
+
+A colleague has an hour to compare two saved pages for template reuse. A graph connecting every site that shares an icon gives them three pages and little guidance. What happens if they can choose the field, see which capture drops out, and open the record behind each remaining edge?
+
+This lab builds that tool with Pivotick, a JavaScript graph library. It uses the three synthetic web captures from the [MISP lab](misp-lab.qmd). The inputs are saved observations. Choosing a field searches the local export, so the entire exercise works offline once you have the repository. The sample includes Pivotick 3.0.0 and its stylesheet.[^pivotick-release]
+
+::: {.content-visible when-format="html"}
+[Open the capture workbench](examples/pivotick/index.html) · [Read the sample source](https://github.com/adulau/the-art-of-pivoting/tree/main/book/examples/pivotick)
+:::
+
+::: {.content-hidden when-format="html"}
+[Open the capture workbench](https://adulau.github.io/the-art-of-pivoting/examples/pivotick/) or [read the sample source](https://github.com/adulau/the-art-of-pivoting/tree/main/book/examples/pivotick).
+:::
+
+## Run a pivot and read the graph
+
+Start with `portal-alpha.example` (capture A) and choose **Favicon hash**. The circle is your starting capture. Each square is another capture that recorded the selected value. Read an arrow from its capture toward the hexagon as *this capture recorded this value*. Select the occurrence for `shared-host.example` (C). The evidence record gives you its observation window and the two UUIDs you would use to find that exact attribute in the source export.[^pivotick-misp]
+
+![The favicon pivot reaches A, B and C. The selected occurrence for C dates to 1 November, six days before the other captures.](img/pivotick/favicon.png){fig-alt="Three arrows point from portal-alpha.example, portal-beta.example and shared-host.example to the favicon hash. The occurrence list shows all three dates and C’s source identifiers."}
+
+Choose **DOM hash** and select `portal-beta.example` (B). Read the two windows. A recorded this structure from 08:00 to 08:10 UTC and B from 08:05 to 08:20 UTC on 7 November. Those records give your colleague a five-minute overlap and two specific pages to compare. Checking **Cookie name** returns the same pair. A copied template could supply both the page structure and the cookie name.
+
+![The DOM pivot retains A and B. With B selected, its original observation interval and source UUIDs are available alongside the graph.](img/pivotick/dom.png){fig-alt="Portal-alpha.example and portal-beta.example point to one DOM hash. Two occurrence rows show overlapping intervals. B’s event and attribute UUIDs appear below them."}
+
+| Field selected in A | Captures retrieved, including A | What the match supports |
+|---|---|---|
+| Favicon hash | A, B, C | All three recorded the icon fingerprint. It supplies candidates for comparison. |
+| DOM hash | A, B | Two captures recorded the page-structure fingerprint during overlapping windows. |
+| Cookie name | A, B | Both pages used `caseflow_session`. Check whether the same template sets it. |
+| IP address | A, C | Both recorded `192.0.2.40`, six days apart. C is relevant to a hosting-history question. |
+
+Change the starting capture to C and choose **Cookie name**. Its value, `generic_session`, appears once in the exercise. The single arrow is still evidence. The other two captures give you no match for this field. Document the collection you searched before extending that finding beyond the exercise.
+
+## Build the smallest useful graph
+
+From the repository root, serve the book directory with Python 3. Open `http://localhost:8000/examples/pivotick/` in a browser. The server supplies the files, including the JSON export one directory above the app. No MISP account, API key or package installation is required.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory book
+```
+
+Start with three identities. Give a **capture node** its event UUID. Give a **value node** the pair `[attribute type, exact value]`, so identical text in different fields stays distinct. Give an **edge** its attribute UUID and carry across the source event and the first and last observation times. The analyst chooses the selector. The program draws only the recorded relationships that the selector retrieves. The analyst’s interpretation belongs in the case note.
+
+To try the graph API directly, save the following as `mini.html` beside the sample’s `index.html` and open `http://localhost:8000/examples/pivotick/mini.html`. It uses the same data adapter and pivot provider as the workbench. Change `"dom-hash"` to `"ip-dst"` and reload to see the other pair. The stock viewer lets you pan and zoom.[^pivotick-api]
+
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>One recorded value</title>
+<link rel="stylesheet" href="vendor/pivotick.css">
+<div id="view" style="height: 360px"></div>
+<script src="vendor/pivotick.iife.js"></script>
+<script type="module">
+  import { captureNode, fields, localPivot, observationEdge,
+           readCaptures, selectorId } from "./evidence.mjs";
+
+  const response = await fetch("../misp-3-pivot.json");
+  const captures = readCaptures(await response.json());
+  const seed = captures[0];
+  const field = seed.attributes.find(a => a.type === "dom-hash");
+  const value = {
+    id: selectorId(field), x: 0, y: 0, fx: 0, fy: 0,
+    data: { ...field, role: "value", label: fields.get(field.type) }
+  };
+  const graph = new Pivotick(document.querySelector("#view"), {
+    nodes: [captureNode(seed, "seed", -148, 0), value],
+    edges: [observationEdge({ capture: seed, attribute: field })]
+  }, {
+    simulation: { enabled: false, useWorker: false },
+    render: { defaultNodeStyle: {
+      text: node => node.getData().label, textTruncate: false,
+      textVerticalShift: -1.5
+    } }
+  });
+  graph.on("ready", async () => {
+    graph.pivots.register(localPivot(captures, seed));
+    const origin = graph.getMutableNode(value.id);
+    await graph.pivots.run("recorded-value", [origin]);
+    graph.renderer.fitAndCenter();
+  });
+</script>
+```
+
+Open `evidence.mjs` to change what the provider can retrieve. Its `readCaptures` function reads page fields from event attributes and the IP address from each `domain-ip` object's attributes. Its `matchingRows` function compares both field and value. Finally, the provider’s `fetch` returns the additional capture nodes and one edge per matching attribute. Looking up an already loaded capture can add an observation without adding another capture node. A duplicate copy of the same training event contributes no additional evidence.
+
+The provider uses `autoIngest: true` because its entire search space is three known captures. For a large passive DNS collection, a shared address could yield thousands of observations. Pivotick providers can implement `summarize` and `maxCandidates`, then stage results for review. Show the analyst the source, time window and candidate count before expanding a shared host. Record the selector and scope when explaining a [decision to stop](validating-correlation.qmd).[^pivotick-provider]
+
+## Give a coding agent a verifiable task
+
+Suppose an analyst asks for a cookie-name pivot. Give the agent one actual attribute, the field’s meaning in this collection, and a case that should drop out. The prompt below describes the feature implemented in the sample. A reader can reproduce it on a copy by removing the `cookie` entry from the `fields` map first.
+
+> Add a **Cookie name** selector to the capture workbench. Read the `cookie` attributes in the three supplied MISP events. In this fixture each value is a recorded cookie name. Use exact, case-sensitive comparison. Starting at A, show A and B for `caseflow_session`. Starting at C, show only C for `generic_session`. Preserve each attribute UUID and both observation times. Use the existing typed matcher and occurrence inspector. Add a test in which the same text appears in a different field. Show the test result and the two source records that justify the A–B edge pattern.
+
+Run the checks from the repository root with Node.js 20 or later.
+
+```sh
+node --test tools/test-pivotick.mjs
+```
+
+Then inspect the result as an analyst. Select B’s cookie occurrence, copy its attribute UUID from the evidence record, and find it in the training JSON. Read the event title, literal cookie name and both times. Switch to C and confirm that its cookie gives a single occurrence. A test can verify exact matching. Deciding whether a framework or template set the cookie still requires reading the saved evidence. In a collection that records full cookie strings, specify how the name is extracted before reusing this adapter.
+
+## Visualise the payloads of three printed QR notices
+
+The [three QR notices](misp-lab.qmd#find-a-shared-advisory-in-three-qr-codes) supply a different graph. Here the source node is the image and the value node is the full URL decoded from its QR code. A translation can carry the same URL in a visibly different pattern. Keep both the image identity and the decoded string so a reader can check what the edge means.
+
+Keep the stylesheet, library script and `#view` element in `mini.html`. Replace the contents of its module script with the following. The three payloads are transcribed from the exercise; the code only visualises them. Each image path resolves to the corresponding source in the book.
+
+```js
+const root = "https://notices.example/advisories/";
+const notices = ["17", "17", "18"].map((number, index) => ({
+  id: "../../img/misp-3/notice-" + (index + 1) + "-qr.png",
+  label: "Notice " + (index + 1),
+  payload: root + number
+}));
+const values = [...new Set(notices.map(notice => notice.payload))];
+const nodes = [
+  ...notices.map(n => ({ id: n.id, data: { label: n.label } })),
+  ...values.map(url => ({
+    id: url, data: { label: new URL(url).pathname }
+  }))
+];
+const edges = notices.map(n => ({
+  from: n.id, to: n.payload, data: { relation: "decodes to" }
+}));
+new Pivotick(document.querySelector("#view"), { nodes, edges }, {
+  simulation: { useWorker: false },
+  render: { defaultNodeStyle: {
+    text: node => node.getData().label, textTruncate: false,
+    textVerticalShift: -1.5
+  } }
+});
+```
+
+Reload the page. Notices 1 and 2 should point to `/advisories/17`. Notice 3 should point to `/advisories/18`. Ask a coding agent to add an occurrence inspector that opens the local source image when the analyst selects a notice. Give it a negative control: all three URLs have the same hostname, yet Notice 3 must stay out of the advisory 17 result. Check each image using the text preview of an offline QR reader. The translation credits the first notice, a detail the graph alone cannot recover. Include that derivation when counting independent sources for the claim.[^pivotick-lineage]
+
+[^pivotick-release]: The sample bundles the browser script, stylesheet and MIT license from the npm distribution of Pivotick 3.0.0. The tagged source identifies the version used for the screenshots. [Upstream release source](https://github.com/Pivotick/Pivotick/tree/v3.0.0) · [npm distribution](https://www.npmjs.com/package/pivotick/v/3.0.0).
+
+[^pivotick-misp]: The MISP core format defines event and attribute UUIDs and the attribute-level `first_seen` and `last_seen` fields. These times describe the recorded observation window. The three captures and their provenance are documented in the preceding MISP exercise. [MISP core format](https://www.misp-standard.org/rfc/misp-standard-core.html) · [Exercise and screenshot credits](misp-lab.qmd#exercise-and-screenshot-credits).
+
+[^pivotick-api]: In 3.0.0 the browser constructor accepts the container, graph data and options separately. `getMutableNode` supplies the node instance expected by providers that call `getData()`. The example passes that instance to the provider without editing it. [Graph implementation at v3.0.0](https://github.com/Pivotick/Pivotick/blob/v3.0.0/src/Graph.ts).
+
+[^pivotick-provider]: Pivotick documents the provider contract, candidate limits, triage and automatic ingestion. A graph element’s pivot-run provenance identifies the operation that introduced it. The MISP attribute UUID lets the analyst inspect the underlying source record. [Pivots and enrichment at v3.0.0](https://github.com/Pivotick/Pivotick/blob/v3.0.0/docs/pivots.md).
+
+[^pivotick-lineage]: W3C PROV-DM §5.2 models derivation, quotation and primary sources. Recording the translation’s derivation lets a reader distinguish the number of documents from the number of sources for a claim. [W3C PROV Data Model](https://www.w3.org/TR/prov-dm/#component3).
