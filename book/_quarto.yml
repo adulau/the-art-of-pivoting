@@ -4,6 +4,8 @@ project:
 
 quarto-required: ">=1.9.38"
 lang: en
+citation:
+  isbn: "978-99987-458-2-7"
 
 book:
   title: "The Art of Pivoting"
@@ -44,6 +46,7 @@ execute:
 
 format:
   html:
+    google-scholar: true
     grid:
       sidebar-width: 260px
       body-width: 850px
@@ -68,5 +71,6 @@ format:
     font-paths: [assets/fonts]
     template-partials: [assets/typst-show.typ]
   epub:
+    filters: [isbn]
     toc: true
     number-sections: false

@@ -1,0 +1,5 @@
+title: ISBN
+version: 1.0.0
+contributes:
+  filters:
+    - isbn.lua
