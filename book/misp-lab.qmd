@@ -20,7 +20,7 @@ This lab uses MISP 3.0’s **Value Intelligence** view. Each occurrence is a pla
 [Download the three training events as a MISP JSON file](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-3-pivot.json).
 :::
 
-On a training instance running the `3.0_wip` branch, use an account that can import events and read all three captures. From the event list choose **Import Event → MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
+Use a training instance running **MISP 3.0 or later** and an account that can import events and read all three captures. From the event list choose **Import Event → MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
 
 | Event | Captured domain | Observation window (UTC) |
 |---|---|---|
@@ -70,6 +70,23 @@ Return to the [three attachment reports](data-sources.qmd#did-the-same-attachmen
 
 From report 17, open **Occurrences** for the filename, then for the digest. Limit your comparison to these three reports. Which lookup finds the renamed copy? Write one sentence that identifies the matching reports and the field that supports your conclusion. Check your answer against the case note in the original exercise.
 
-### Exercise and screenshot credits
+## Find a shared advisory in three QR codes
 
-The three captures and four screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The images show MISP 3.0.0 on `3.0_wip` at `99ebee72`. The accompanying training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the image checksums and observation values. The import and lookup instructions follow [branch revision 57b79fc0](https://github.com/MISP/MISP/tree/57b79fc02733fa00055b79e52836c4c92cf32c6e).
+A help desk receives three notices. The first is a service bulletin, the second describes itself as a translation of the first, and the third announces a later bulletin. Each carries a QR code. Which notices direct the reader to the same advisory?
+
+| Notice 1 | Notice 2 | Notice 3 |
+|:---:|:---:|:---:|
+| ![QR code from the original bulletin](img/misp-3/notice-1-qr.png){width=28mm} | ![QR code from the translation](img/misp-3/notice-2-qr.png){width=28mm} | ![QR code from the later bulletin](img/misp-3/notice-3-qr.png){width=28mm} |
+
+Use a QR reader’s text preview to read each payload. The domains are reserved for this exercise, and decoding works offline. Create an organization-only training event for each notice. Add the full decoded string as a `url` attribute, leave **IDS** off, and record the notice title and its stated source in the attribute comment.
+
+In **Value Intelligence → Occurrences**, look up the URL from Notice 1. Which of the three events appear? Use the decoded values below to check your result or to work through the exercise with a screen reader.
+
+- Notices 1 and 2 both encode `https://notices.example/advisories/17`, even though their QR patterns differ.
+- Notice 3 encodes `https://notices.example/advisories/18`. Grouping the notices by hostname alone would include this second advisory.
+
+A case note can record that the bulletin and its translation direct readers to advisory 17. The translation credits the original, so the two occurrences give you one source for the underlying claim. This is a reason to preserve the source of each image when [pivoting on decoded QR values](inventory.qmd#qr-codes-as-correlation-primitives).
+
+## Exercise and screenshot credits
+
+The three web captures and four MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.
