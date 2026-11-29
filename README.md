@@ -46,6 +46,8 @@ done
 mmdc -c strategies/mermaid.json -C strategies/theme.css -i pivoting-glossary.mmd -o pivoting-glossary.png -s 2
 ```
 
+Set `book.date` in `book/_quarto.yml` to the publication day of each new edition (YYYY-MM-DD). The website, PDF cover and EPUB metadata use that date. Keep it fixed when rebuilding the same edition. If you reissue the standalone HTML in `output/`, update its title-page date and `dcterms.date` together.
+
 To prepare a release, run `./tools/build.sh` from the repository root. It renders the book and refreshes the PDF and EPUB under `output/`. Commit those two files to update the public download links when the release reaches `main`. Use the complete `book/_book/` directory for the website.
 
 The web and PDF typesetting adapt the [MISP User Guide](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7) styles under CC BY-SA 4.0. The web edition uses the same system font stacks. The PDF embeds Source Sans 3 for prose and Source Code Pro for code. Both fonts are bundled under the SIL Open Font License with their license texts and source checksums in [book/assets/fonts](book/assets/fonts/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.
