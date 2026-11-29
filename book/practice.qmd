@@ -109,13 +109,13 @@ The first pivot may be valuable:
 
 - `domain -> IP address`
 
-It reveals where the domain was hosted and may provide immediate infrastructure context.
+It shows which address a resolver returned for the domain at the observation time. That address gives you a starting point for checking hosting records.
 
 The second pivot may or may not remain useful:
 
 - `IP address -> passive DNS -> hostnames`
 
-If the IP address is dedicated or lightly reused, the pivot can expose a meaningful set of related domains. But if the IP belongs to shared hosting, a CDN edge, a sinkhole, or a multi-homed environment, the result may be thousands of unrelated hostnames. At that point, the pivot is still technically correct, but it has diverged into a space dominated by **shared infrastructure noise** rather than actor-controlled relationships.
+An address used by shared hosting, a CDN edge, or a sinkhole may turn up thousands of names. Their DNS history explains how they entered the graph. Whether they belong in a finding depends on the question. The [worked stopping decision](#stop-and-report) follows one such address through to the final report.
 
 ### Which network answered, carried, or registered the name? {#read-a-network-observation}
 
@@ -194,5 +194,69 @@ Divergence should not be seen as failure. On the contrary, recognizing it is par
 A mature analyst does not follow every possible edge in the graph. Instead, they evaluate each new pivot as a trade-off between opportunity and dilution.
 
 In that sense, knowing when to stop is not separate from pivoting; it is part of pivoting itself. The goal is not to traverse the largest possible graph, but to identify the parts of the graph that remain analytically coherent, operationally useful, and sufficiently selective to support further investigation.
+
+## Where to stop and what to put in the report {#stop-and-report}
+
+At the end of an incident a help desk asks, *Which reported URLs did our captures show returning the same PDF as the attachment?* Write that question above the working graph. It gives you a test for every proposed link. A DNS answer can explain why you examined a URL. To count the URL in the answer, you need its captured response and a comparison with the attachment.
+
+### Work back from a busy passive DNS address
+
+In this fictional case the desk reported four HTTPS URLs for 7 November, 09:00–10:00 UTC. Count a visit if its captured response, or the final response in its recorded redirect chain, contains the matching PDF. The analyst saved the original message as M1 and hashed the decoded PDF attachment. At 09:08 a resolver returned two A records for `bulletin.example`, with addresses `192.0.2.40` and `198.51.100.16`. The operator's dated inventory assigns both addresses to one multihomed front end. DNS alone would also fit a service spread across separate machines. The inventory answers the question about the machine.[^stop-multihoming]
+
+A search of the collector's retained A records finds **240 distinct names** observed with `192.0.2.40` during November. Using individual timestamped observations, the analyst counts **18 distinct names** during the incident hour, including all four reported names. Those counts describe sharing at one address. Multihoming describes the addresses assigned to one host. A single-address front end could serve just as many names. If a feed supplies only first-seen and last-seen dates spanning the hour, an observation inside that hour is still unverified.[^stop-pdns]
+
+**Stop the DNS branch at the address.** Following the other 14 names would expand the case beyond the desk's four reports. Even for those four, presence in the DNS results cannot answer what a URL returned. Return to the captures and compare the decoded response bodies. In the table, A and B stand for distinct full SHA-256 digests, and M1's attachment has digest A.
+
+| Reported URL | Retained evidence (UTC) | Decision for the report |
+|---|---|---|
+| `bulletin.example/notice` | W1, 09:12. The PDF body hashes to A. | Include the URL and capture time. W1 supports the content match to M1. |
+| `mirror.example/june` | W2, 09:21. The PDF body also hashes to A. | Include this URL on the strength of W2. It still qualifies if the shared-IP link is removed. |
+| `desk.example/notice` | W3, 09:34. Same filename, PDF body hashes to B. | Exclude it from the list of matches. Cite W3 to explain why this plausible candidate dropped out. |
+| `help.example/latest` | W4, 09:47. The response redirects to another URL. The capture ends there. | Leave the content question open. Reopen if a capture of the redirect chain from that visit supplies the final body. |
+
+### Recognize a weak link before taking another hop
+
+At each branch, finish the sentence *“This record shows that …”* and compare it with the decision the reader needs to make. These checks locate the stopping point even when a lookup returns only one match.
+
+- **Test selectivity.** Count distinct candidates within the relevant collection and window. One name observed 200 times is different from 200 names observed once each. If a known unrelated tenant matches the same address or default favicon, the value can retrieve unrelated tenants as well. Narrow by a relevant time or record type if that could change the decision.
+- **Check the source of each match.** A second feed that republishes W1 adds a copy of the evidence. An icon, cookie name and analytics ID copied in one template also have a common explanation. Count the underlying observations and ask what evidence could distinguish the explanations.
+- **Remove the disputed link from the working graph.** W2 still connects the mirror URL to M1 through the file digest. A hostname connected to the case only through the shared front end loses its entire path. Omit that inferred relationship and any downstream claims that depended solely on it. Preserve the original DNS rows with the search record.
+- **Ask what one more record could change.** W4 identifies a specific missing response that could move a URL into the finding. Park it with that reopening condition. Expanding the address to its whole network would add names without supplying that response. End that branch. End the investigation when the available in-scope records answer the question or the remaining uncertainty can be stated and no available check would resolve it.
+
+The same test works on an exact file hash. Imagine a help desk investigating whether a particular workstation ran an export job. Its executable digest matches a package installed across the fleet. That match identifies the package bytes. Enumerating every installation would take the analyst into a software inventory exercise. Stop at the package match and check the workstation's process-start and job records for the relevant time. If those logs expired, record execution as unknown. A known-software hash collection can help explain why the digest appears so often.[^stop-nsrl]
+
+### Could the pivot have led us to the wrong conclusion? {#challenge-the-threat-conclusion}
+
+Suppose an analyst reviewing W1 and W2 writes, *“Someone planted the same malicious PDF on both sites.”* Both captures really did return A. To reach that conclusion, the analyst would have to show that the file was harmful, that its publication was unauthorized, and that someone coordinated the two publications. Each judgment needs evidence of its own.
+
+**Before the next lookup, write down a plausible alternative and a result that would change your mind.** Here, the sites might routinely mirror an authorized bulletin that someone later attached to M1. The matching digests are expected under both explanations. They settle the file comparison and give little leverage on why the file appeared. Heuer calls evidence *diagnostic* when it helps distinguish competing explanations.[^stop-diagnostic]
+
+| Check | How the result changes the judgment |
+|---|---|
+| How did W2 enter the case? | If you found it by searching for digest A, recording A again in the search results adds no corroboration. Inspecting the original capture verifies that the search returned a genuine match. A second feed quoting W2 still traces to that same capture. |
+| What happens during ordinary publication? | Check scheduled bulletins from the same sites in comparable capture windows chosen before looking at their digests. If both sites routinely serve identical files minutes apart, the timing and hash match have a ready explanation. Four URLs selected by the help desk give no estimate of how often this pattern indicates abuse.[^stop-base-rate] |
+| Which record could distinguish the explanations? | An authenticated publisher manifest predating M1 that lists A for both URLs favors routine mirroring. If it lists B instead, first check its effective time and edition. A confirmed discrepancy plus audit records showing an unauthorized replacement of B with A at both sites would support the replacement hypothesis. The identity of whoever made each change remains a separate question. |
+
+**Use a stopping rule for each decision.** If the message meets the incident team's criteria for temporary quarantine, the responder can hold M1 and record the trigger and review time. The analyst can close the file-match question at W1 and W2. A judgment about malicious publication stays open if the two explanations still fit. Missing logs count against an explanation only to the extent that the relevant action would have been logged, retained and visible to the analyst.
+
+Before publishing a consequential finding, ask a second reader to name the strongest alternative and the best evidence against the team’s favored explanation. Keep contrary observations in the case notes, including how they affected the judgment. If the available evidence leaves both explanations plausible, report the observed match, the live alternative, and the evidence that would warrant revising the judgment. This gives the next shift a reason to reopen the case beyond finding another copy of the same indicator.[^stop-tradecraft]
+
+### Write the finding after pruning the graph
+
+> On 7 November, captures W1 (09:12 UTC) and W2 (09:21 UTC) show `bulletin.example/notice` and `mirror.example/june` returning PDF bytes with the same SHA-256 as the attachment in M1. Of the four reported URLs, one returned different bytes (W3) and one has an unresolved redirect (W4). Routine mirroring could explain W1 and W2. Unauthorized publication and common operation of the sites remain unestablished. A dated publisher manifest and change records for these URLs would help resolve the publication question.
+
+In a real report, give the full digest and retrievable evidence references. A figure accompanying this finding needs two links from the captured URLs to the matching file. In the working notes, keep the DNS source, time filter, count, reason for ending the address lookup, and W4's reopening condition. Another analyst can then revisit the decision if a capture arrives or the desk asks a different question, such as which names shared the address.
+
+[^stop-multihoming]: RFC 1122 describes a multihomed host as one with multiple IP addresses. Establishing which addresses belonged to a particular host requires evidence about that host. [RFC 1122, §3.1](https://datatracker.ietf.org/doc/html/rfc1122#section-3).
+
+[^stop-pdns]: Florian Weimer's 2005 paper describes reconstructing DNS history from captured responses. CIRCL's Passive DNS documentation illustrates records with observation counts and first- and last-seen timestamps. A gap between observations can contain changes the collector missed. [Passive DNS Replication](https://www.enyo.de/fw/software/dnslogger/) · [CIRCL Passive DNS](https://www.circl.lu/services/passive-dns/).
+
+[^stop-nsrl]: The US National Software Reference Library publishes the Reference Data Set of file profiles derived from known, traceable software. A match helps identify a file during examination. Execution is a separate event to establish from local evidence. [NIST National Software Reference Library](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl).
+
+[^stop-diagnostic]: Richards J. Heuer Jr., *Psychology of Intelligence Analysis* (1999), chapter 8, “Analysis of Competing Hypotheses.” Heuer describes comparing each observation across plausible hypotheses and testing how much a conclusion depends on a particular observation or assumption. [Center for the Study of Intelligence](https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/).
+
+[^stop-base-rate]: Stefan Axelsson, “The Base-Rate Fallacy and the Difficulty of Intrusion Detection” (2000), shows how the prevalence of intrusions and the false-alarm rate affect the chance that an alarm indicates an intrusion. In the bulletin example, the analogous question is how often ordinary publication would also produce the observed match. [ACM Transactions on Information and System Security](https://doi.org/10.1145/357830.357849).
+
+[^stop-tradecraft]: The US Office of the Director of National Intelligence's *Analytic Standards* (ICD 203) describes how to explain the basis for uncertainty, assess plausible alternatives, and identify observations that could change a judgment. See the Analytic Tradecraft Standards (2)–(4). [ICD 203](https://www.dni.gov/files/documents/ICD/ICD-203.pdf).
 
 [^sdhash]: [https://github.com/sdhash/sdhash](https://github.com/sdhash/sdhash) [Evaluating Similariy Digests: A Study of TLSH, ssdeep, and sdhash Against Common File Modifications](https://dzone.com/articles/similarity-digests-tlsh-ssdeep-sdhash-benchmark) shows the diversity of similary digests/fuzzing hashing and the difficulty to find the perfect one even for a single task such as classifying malware binaries.

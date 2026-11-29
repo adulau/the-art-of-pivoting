@@ -164,7 +164,7 @@ For each correlation, an analyst should consider three outcomes:
 
 Rejecting a correlation is not failure, it is an essential part of maintaining analytical clarity and avoiding cognitive overload.
 
-Ultimately, effective pivoting depends not on the quantity of correlations, but on the analyst’s ability to evaluate their relevance. Correlation produces possibilities; validation turns them into intelligence.
+For an example of all three decisions, follow a [shared-address lookup through to the final report](practice.qmd#stop-and-report). Notice which URL still qualifies after the analyst removes the shared-IP link.
 
 
 ## Trace a public claim back to its record {#trace-a-public-claim}
