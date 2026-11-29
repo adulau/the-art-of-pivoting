@@ -1,0 +1,8 @@
+flowchart LR
+    accTitle: One observation from the case resolver
+    accDescr: The case resolver answers an A query for updates.example with 192.0.2.40 at 09:15 UTC on 8 November.
+    query["updates.example<br/>A query"]
+    resolver["Case resolver<br/>8 Nov, 09:15 UTC"]
+    address["Returned address<br/>192.0.2.40"]
+    query --> resolver --> address
+    class address observed

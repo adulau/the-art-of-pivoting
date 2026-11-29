@@ -1,0 +1,11 @@
+flowchart TB
+    accTitle: Testing a candidate name against a later DNS observation
+    accDescr: After release-01 and release-02, predict release-03 for the next weekly window. A matching DNS answer documents the observation. Without a matching answer the prediction stays unconfirmed.
+    history["Observed weekly labels<br/>release-01, release-02"]
+    candidate["Candidate for next week<br/>release-03"]
+    history -.-> candidate
+    candidate -->|A record captured| seen["Record the observed address"]
+    candidate -->|No matching record| open["Record coverage<br/>Forecast unconfirmed"]
+    class history,seen observed
+    class candidate forecast
+    class open unresolved

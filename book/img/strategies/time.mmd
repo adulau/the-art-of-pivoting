@@ -1,0 +1,10 @@
+flowchart TB
+    accTitle: Choosing a pivot by the time of the question
+    accDescr: A question about now leads to a current observation, a question about an earlier incident leads to historical records, and a question about what to expect leads to a prediction to test.
+    question["Which time matters?"]
+    question -->|Now| current["Current<br/>Read a DNS answer"]
+    question -->|Earlier| historical["Historical<br/>Find a dated record"]
+    question -->|Later| predictive["Predictive<br/>Test a forecast"]
+    class question question
+    class current,historical observed
+    class predictive forecast

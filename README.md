@@ -34,6 +34,15 @@ quarto preview book --to html
 
 The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivoting.epub` to `book/_book/`. Use `quarto render book --to html`, `--to typst` or `--to epub` to build one format. Edit the chapter files listed in [book/_quarto.yml](book/_quarto.yml).
 
+The four analytical strategy diagrams have editable Mermaid sources, a shared theme, and SVGs for all three editions in [book/img/strategies](book/img/strategies/). Use the existing Mermaid classes `observed`, `forecast`, and `unresolved` for evidence status. After editing a source or the theme, regenerate the figures with Mermaid CLI 11.12.0.
+
+```sh
+cd book/img/strategies
+for diagram in *.mmd; do
+  mmdc -c mermaid.json -C theme.css -i "$diagram" -o "${diagram%.mmd}.svg"
+done
+```
+
 To prepare a release, run `./tools/build.sh` from the repository root. It renders the book and refreshes the PDF and EPUB under `output/`. Commit those two files to update the public download links when the release reaches `main`. Use the complete `book/_book/` directory for the website.
 
 The web and PDF typesetting adapt the [MISP User Guide](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7) styles under CC BY-SA 4.0. The web edition uses the same system font stacks. The PDF embeds Source Sans 3 for prose and Source Code Pro for code. Both fonts are bundled under the SIL Open Font License with their license texts and source checksums in [book/assets/fonts](book/assets/fonts/). The cover and sidebar use the existing photograph of Fabienne Verdier’s work.

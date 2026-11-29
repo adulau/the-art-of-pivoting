@@ -77,17 +77,33 @@ Trace IDs sometimes span several services and retries. Keep the child operation 
 
 ## Analytical Strategies of Pivoting
 
-![An overview of pivoting strategies applied across different time perspectives.](./img/overview-pivot.png)
+A DNS name can lead to three different investigations. Choose the time window first. It determines which record to look for and what you can conclude from a match. In these fictional examples, solid teal boxes mark observations, dashed amber boxes mark forecasts, and dotted gray boxes mark gaps in the record.
 
-Pivoting can also be thought of across different points in time: **current**, **historical**, and **predictive**.
+![Choosing a pivot by the time of the question.](img/strategies/time.svg){#fig-pivot-time fig-alt="A question about now leads to a current observation, a question about an earlier incident leads to historical records, and a question about what to expect leads to a prediction to test."}
 
-DNS is a good example of how all three can apply.
+### Current pivoting
 
-- **Current pivoting** looks at live DNS records. When an analyst resolves a hostname, the returned IP address represents the state of the infrastructure at the exact moment of analysis.
-- **Historical pivoting** examines how that hostname resolved in the past, using sources such as [Passive DNS](https://www.circl.lu/services/passive-dns/). This can reveal previous hosting providers, older campaigns, sinkholes, or infrastructure that has since been abandoned.
-- **Predictive pivoting** appears in more advanced cases. Domain Generation Algorithms (DGAs) can compute future domains based on time or seed values, meaning some malicious domains exist mathematically before they ever appear in DNS. By generating or monitoring these future domains, analysts can pivot forward in time and anticipate infrastructure before it becomes active.
+*Which address does our resolver return for `updates.example` now?* Keep the recorder's time and the identity of the resolver alongside the question and answer. Another resolver can see a different answer, and a cached response can outlive a change at the authoritative server.
 
-This time-based perspective highlights that pivoting is not limited to a single snapshot. Infrastructure evolves, and useful intelligence emerges when current, historical, and potential future states are analysed together.
+![One observation from the case resolver.](img/strategies/current.svg){#fig-pivot-current fig-alt="The case resolver answers an A query for updates.example with 192.0.2.40 at 09:15 UTC on 8 November."}
+
+This answers the resolution question. To establish that a client connected, look for a connection record for the relevant client and time.
+
+### Historical pivoting
+
+*Which answers did a collector record around the incident?* Look up the same name and record type in a dated source such as [CIRCL Passive DNS](https://www.circl.lu/services/passive-dns/). Compare individual observations within the case window when the source provides them.
+
+![Two dated observations from the same passive DNS collector.](img/strategies/historical.svg){#fig-pivot-historical fig-alt="The collector recorded 198.51.100.16 for updates.example on 6 November and 192.0.2.40 on 8 November. The interval between those observations is unresolved."}
+
+The records place each address in an observed answer at a particular time. Both addresses could have been in use between observations. To narrow down when the configuration changed, consult a dated zone change or deployment log.
+
+### Predictive pivoting
+
+*What name might appear in the next publication window, and how would we check?* Suppose a publisher used `release-01.updates.example` and then `release-02.updates.example` in consecutive weekly releases. Before the next window opens, record the candidate name, the window and the evidence that would count as a match.
+
+![Testing a candidate name against a later DNS observation.](img/strategies/predictive.svg){#fig-pivot-predictive fig-alt="After release-01 and release-02, predict release-03 for the next weekly window. A matching DNS answer documents the observation. Without a matching answer the prediction stays unconfirmed."}
+
+The dashed arrow marks the inference. A later answer for the full name would establish that the resolver returned an address during the window. A claim about who published content there needs its own evidence. The same distinction applies to names predicted from a domain generation algorithm. Retain the prediction date and check it against subsequent observations.
 
 ## Divergence in Pivoting: Recognizing When the Graph Stops Being Useful
 

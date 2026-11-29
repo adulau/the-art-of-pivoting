@@ -1,0 +1,10 @@
+flowchart TB
+    accTitle: Two dated observations from the same passive DNS collector
+    accDescr: The collector recorded 198.51.100.16 for updates.example on 6 November and 192.0.2.40 on 8 November. The interval between those observations is unresolved.
+    name["Retained A records<br/>for updates.example"]
+    name -->|6 Nov, 16:20 UTC| earlier["198.51.100.16"]
+    name -->|8 Nov, 09:10 UTC| later["192.0.2.40"]
+    earlier --> finding["Two observed answers<br/>Interval unresolved"]
+    later --> finding
+    class earlier,later observed
+    class finding unresolved
