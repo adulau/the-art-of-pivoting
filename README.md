@@ -36,13 +36,14 @@ The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivotin
 
 Set the book’s ISBN-13 in the Quarto project’s `citation.isbn` field. The web citation metadata, PDF cover and license page read that field. The bundled ISBN extension also uses it for the EPUB publication identifier.
 
-The analytical strategy diagrams have editable Mermaid sources, a shared theme, and SVGs for all three editions in [book/img/strategies](book/img/strategies/). Use the existing Mermaid classes `observed`, `forecast`, and `unresolved` for evidence status. After editing a source or the theme, regenerate the figures with Mermaid CLI 11.12.0.
+The [pivoting glossary](book/img/pivoting-glossary.mmd) and [analytical strategy diagrams](book/img/strategies/) have editable Mermaid sources and use a shared theme. All three editions use the generated SVGs. Use the existing Mermaid classes `observed`, `forecast`, and `unresolved` for evidence status. After editing a source or the theme, regenerate the figures with Mermaid CLI 11.12.0.
 
 ```sh
-cd book/img/strategies
-for diagram in *.mmd; do
-  mmdc -c mermaid.json -C theme.css -i "$diagram" -o "${diagram%.mmd}.svg"
+cd book/img
+for diagram in pivoting-glossary.mmd strategies/*.mmd; do
+  mmdc -c strategies/mermaid.json -C strategies/theme.css -i "$diagram" -o "${diagram%.mmd}.svg"
 done
+mmdc -c strategies/mermaid.json -C strategies/theme.css -i pivoting-glossary.mmd -o pivoting-glossary.png -s 2
 ```
 
 To prepare a release, run `./tools/build.sh` from the repository root. It renders the book and refreshes the PDF and EPUB under `output/`. Commit those two files to update the public download links when the release reaches `main`. Use the complete `book/_book/` directory for the website.
