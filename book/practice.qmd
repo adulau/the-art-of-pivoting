@@ -12,16 +12,9 @@ This chapter explores the full spectrum of pivoting methods, from simple one-to-
 
 ## Exact Match Correlation
 
-The most fundamental form of pivoting is based on **exact match correlation**, where two data points are linked because they share the same value. In MISP, this happens automatically: if two attributes contain the same hash, IP address, domain name, email address, filename, or other indicator, the platform correlates them.
+The most fundamental form of pivoting is based on **exact match correlation**, where two data points are linked because they share the same value. In MISP, automatic correlation can link attributes from different events when they share a value, such as a file hash or domain name.
 
-The strength of this method depends entirely on the **type of data point** being compared. Some exact matches are **strong** signals:
-
-- IP address
-- Cryptographic file hashes (SHA-256, SHA-1, MD5)
-- Unique TLS certificate fingerprints
-- PGP key fingerprints
-
-If two events contain the same SHA-256 hash, it is almost certain they refer to the same binary. These cryptographic hash values have an extremely low false-positive rate.
+The strength of an exact match depends on the question. A matching SHA-256 digest is strong evidence that two records refer to the same file contents, as in the [attachment example](data-sources.qmd#did-the-same-attachment-appear-twice). A PGP fingerprint can identify the same public key in two records. A matching TLS certificate fingerprint can establish that two services presented the same certificate. A hosting provider might deploy that certificate across many customers. Likewise, two domains can resolve to the same IP address while belonging to different customers. In each case, record the relationship the match supports before drawing conclusions about who operates a service.
 
 Other exact matches are **weak** signals because the values are generic, widely reused, or trivial to change:
 
