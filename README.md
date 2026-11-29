@@ -34,7 +34,7 @@ quarto preview book --to html
 
 The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivoting.epub` to `book/_book/`. Use `quarto render book --to html`, `--to typst` or `--to epub` to build one format. Edit the chapter files listed in [book/_quarto.yml](book/_quarto.yml).
 
-The four analytical strategy diagrams have editable Mermaid sources, a shared theme, and SVGs for all three editions in [book/img/strategies](book/img/strategies/). Use the existing Mermaid classes `observed`, `forecast`, and `unresolved` for evidence status. After editing a source or the theme, regenerate the figures with Mermaid CLI 11.12.0.
+The analytical strategy diagrams have editable Mermaid sources, a shared theme, and SVGs for all three editions in [book/img/strategies](book/img/strategies/). Use the existing Mermaid classes `observed`, `forecast`, and `unresolved` for evidence status. After editing a source or the theme, regenerate the figures with Mermaid CLI 11.12.0.
 
 ```sh
 cd book/img/strategies

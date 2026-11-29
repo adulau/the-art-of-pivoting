@@ -1,10 +1,8 @@
-flowchart TB
-    accTitle: Two dated observations from the same passive DNS collector
-    accDescr: The collector recorded 198.51.100.16 for updates.example on 6 November and 192.0.2.40 on 8 November. The interval between those observations is unresolved.
-    name["Retained A records<br/>for updates.example"]
-    name -->|6 Nov, 16:20 UTC| earlier["198.51.100.16"]
-    name -->|8 Nov, 09:10 UTC| later["192.0.2.40"]
-    earlier --> finding["Two observed answers<br/>Interval unresolved"]
-    later --> finding
-    class earlier,later observed
-    class finding unresolved
+flowchart LR
+    accTitle: Three starting points for a historical pivot
+    accDescr: Investigate past infrastructure reuse through network layouts and default configurations. Consult archived WHOIS or RDAP registration records and passive DNS. Check historical incident records for documented credential leaks and identifier reuse.
+    reuse["Past infrastructure<br/>reuse"] --> config["Earlier network layouts<br/>and default configurations"]
+    registry["Historical public records"] --> snapshots["Archived WHOIS or RDAP<br/>Passive DNS observations"]
+    cases["Historical<br/>incident records"] --> traces["Reports of credential leaks<br/>and identifier reuse"]
+    class reuse,registry,cases question
+    class config,snapshots,traces observed
