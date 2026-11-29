@@ -48,6 +48,10 @@
       #text(size: 11pt, fill: muted, book-author)
       #v(8pt)
       #text(size: 10pt, fill: muted)[$date$]
+$if(citation.isbn)$
+      #v(4pt)
+      #text(size: 10pt, fill: muted)[ISBN $citation.isbn$]
+$endif$
     ])
     box(height: 100%, width: 0pt)
     pagebreak()
