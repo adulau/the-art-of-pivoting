@@ -4,15 +4,155 @@ A colleague sends you a screenshot of an email with an attachment called `statem
 
 ## What can you read from the evidence you have?
 
-| Evidence in the case file | Where to look and what to record |
-|---------------|------------------------------------------------------|
-| Original email | In the message headers, record the `Message-ID` if you want to find other copies of the message. Save the attachment and record its filename. Hash the saved file so the digest covers the decoded bytes. |
-| Saved web page | Take the hostname from the recorded page URL. In the saved HTML, look at the target of a link or the source of an image. Keep the page URL alongside any relative paths so another analyst can resolve them. |
-| Captured HTTP response | Read cookie names from the `Set-Cookie` headers. For an HTTP header structure hash (HHHash), use a capture that preserves the order of the header names. A viewer that alphabetizes them can change the result. |
-| DNS log | Look for a query and its response. Record the name and type requested, the answer returned, and the observation time. A query-only log can tell you that a client asked about a name. You need the answer to say which address the resolver returned. |
-| Screenshot | Transcribe the visible text and note its location in the image. A screenshot of a link can preserve its label even when its destination is missing. Keep the image so a second reader can check the transcription. |
+A **pivot value** is the field or derived value you carry from one record into a search of another collection. Start with the question you want the next record to answer. For “Did we see this exact file before?”, use the digest of the saved file and search an authorized file inventory. For “Which managed device requested this domain?”, start with the queried name and time in your resolver logs and check the client identifier against your asset records.
 
-Keep a reference to the source record alongside the value you extract. For a time-sensitive observation such as a DNS answer, include the timestamp and time zone from the log. For a derived value such as a hash, record the algorithm and what you hashed. Someone repeating the comparison on the whole email would get a different result from someone hashing its attachment.
+An original source depends on the claim. A DNS response records what a resolver returned at a particular time. A domain registry records registration data. A threat report records what its author asserted. If you start with an indicator in a report or feed, follow its references back to the observation wherever you can. Two feeds citing the same report still give you one underlying observation.[^source-provenance]
+
+## Source tables for a first pivot
+
+Start with the evidence already in the case file, then look in records you are authorized to use. The tables show where a value first appears, where you might compare it, and what to check before interpreting a match. Use saved captures and published records when investigating suspicious web content. When an earlier source is inaccessible, record the earliest one you could inspect and the gap in the evidence trail.[^evidence-preservation]
+
+### Messages and support reports
+
+Distinguish the message as received from the delivery information recorded by the mail system.[^email-records]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| Message ID | Raw message export (`.eml`), `Message-ID` header. | Search the mail archive or gateway trace. IDs may be missing, rewritten, or copied. |
+| Sender, envelope sender, and reply address | Read `From` and `Reply-To` in the original headers. For the SMTP envelope sender, use the receiving gateway trace or its recorded `Return-Path`. | Compare each address against the same field in earlier messages. Record which address was displayed, which was used for delivery, and which receives replies. |
+| Mail relay and authentication results | Receiving gateway logs or the headers added by infrastructure you trust, such as `Received` and `Authentication-Results`. | Match against the gateway trace for the same delivery. Headers carried in the message can be supplied by the sender. A trusted authentication result describes the domain checked by that mechanism. |
+| Subject or distinctive phrase | Original message body or subject header, or the original support ticket. | Search earlier reports for a distinctive excerpt. Templates, quoted replies, and translations can explain repeats. |
+| Link destination | Raw HTML message body or gateway URL-rewrite record. Use the actual link target, and retain the displayed text separately. | Search retained mail or web proxy records. An apparent match may come from a shared redirect or rewriting service. |
+| Attachment filename | MIME attachment part in the original message, typically in the `Content-Disposition` parameters. | Search the gateway or case archive for the name. Keep the original spelling and compare the file digest when bytes are available. |
+| Attachment SHA-256 | Decoded bytes of the attachment saved from the original message. | Search an authorized attachment or endpoint inventory. Hashing the whole message or the encoded MIME body gives a different value. |
+| Message thread reference | `In-Reply-To` and `References` headers in the original message, or a thread ID from the mail platform. | Retrieve the referenced message from the archive. Grouping by subject alone can join unrelated conversations. |
+| Message delivery or quarantine ID | The gateway's original message trace or quarantine event. Retain the gateway, tenant, and event time. | Join delivery, filtering, and quarantine events on the same gateway. A gateway's ID can differ from the email's `Message-ID`. |
+| Platform message, post, or ticket ID | Original message or post permalink, platform export, or the support system's case record. | Search within the same platform and tenant. A forwarded capture may only preserve visible text. |
+
+### Network, DNS, and certificates
+
+Tie observations to the relevant time and sensor. A lookup made today answers a different question from a resolver response captured during an incident.[^dns-history]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| Queried name and record type | Recursive resolver query log, endpoint DNS event, or retained packet capture. | Compare queries from other managed clients. A query records that a client asked about a name. |
+| DNS answer or alias | Response record from the resolver or packet capture. Record the name, type, answer, and time. | Compare against passive DNS observations from the same period. Answers can vary by resolver, client location, and time. |
+| Source or destination IP and port | Firewall, proxy, flow log, or packet capture. Keep direction, protocol, and the observation timestamp. | Compare adjacent telemetry from the same time window. NAT, VPNs, and shared proxies can put many clients behind one address. |
+| Client behind a translated address | NAT translation log plus the recorded addresses, ports, protocol, and time. | Match the internal address against DHCP lease, VPN session, or asset records for the same time. Lease reuse and clock drift can change the result. |
+| DNS mail or delegation record | An authoritative DNS response or a retained observation of an MX or NS record. Keep type and time. | Compare against service configuration or historical DNS. A hosted provider can service many unrelated domains. |
+| Network session or flow ID | Sensor flow record, firewall session log, or Zeek connection log. Record which sensor assigned the ID. | Join related connection and application events within that sensor's records. Separate sensors may use different identifiers for the same traffic.[^zeek-connections] |
+| Network range or originating ASN | A regional Internet registry's RDAP allocation record for the address range, or a timestamped BGP collector observation for route origin. | Compare allocation and route records for the observation date. The address holder and network announcing a route can differ.[^routing-registration] |
+| Domain registration event or registrar | Registry or registrar RDAP record, or a historical snapshot when looking back. | Compare the event type and date in independent records. Redaction, privacy services, and changes of registration limit what can be inferred. |
+| TLS certificate fingerprint | Leaf certificate retained from the observed connection, or certificate bytes from a service's certificate inventory. Compute SHA-256 over the DER encoding. | Look for the same certificate in retained TLS observations. Shared hosting and managed certificate services can deploy one certificate to several endpoints. |
+| DNS name listed in a certificate | Subject Alternative Name in the saved certificate or a public Certificate Transparency entry. | Compare the listed name with a connection or DNS observation from the same period. A log entry records submission to the log. An observed connection records presentation.[^certificate-observations] |
+| Certificate issuer and serial number | Issuer and serial fields from the saved certificate. Preserve the certificate alongside those fields. | Search certificate records by issuer and serial together. Serial values are assigned within the issuer's scope.[^certificate-identifiers] |
+
+### Captured web content
+
+Preserve the capture date and request context. Historical snapshots and saved responses can differ in what they retained, even for the same URL.[^web-archives]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| URL, hostname, or path | Original link, proxy record, browser export, or capture metadata. Preserve the raw URL and the field you intend to compare. | Search retained records using the whole URL or a specific component. When sharing, redact query parameters containing tokens or personal data. |
+| Redirect destination | The `Location` header in a saved response, or the recorded sequence in a browser or proxy capture. | Compare like hops and keep the initial URL. Generic login and tracking redirects are often shared.[^http-fields] |
+| Linked page, image, or script | The `href` or `src` attribute in saved HTML, with the recorded document URL and any HTML base URL. | Resolve relative references before comparing. Asset CDNs and standard libraries often yield the same URL across unrelated pages. |
+| DOM hash | Saved HTML or saved rendered DOM, using the same tag-sequence method for both records. | Compare against captures from the same processing stage. Templates and common application shells can produce the same structure. |
+| Favicon hash | Saved icon response associated with the page, including the icon URL and bytes. | Compare with other captured icons using the same algorithm and input encoding. Default favicons are widely reused. |
+| HTTP header structure hash (HHHash) | Saved HTTP/1 response with the original order of header names intact. | Use the same HHHash implementation and comparable responses. A viewer that sorts headers can change the result. |
+| Cookie name | The `Set-Cookie` response header in a saved capture. Extract the name before the first `=` in each cookie pair. | Compare sets of names from similar page flows. Framework defaults are common. Keep session values out of shared case notes.[^cookie-fields] |
+| Analytics or tag ID | A tracking snippet in saved HTML or a recorded analytics request. Record the platform and ID. | Compare the same identifier type in earlier captures. Shared agencies, copied templates, and reused snippets can explain matches. |
+| Page title or distinctive text | Saved HTML, rendered page text, or a timestamped archive snapshot. | Compare the same phrase in earlier captures. Shared templates, localization, and archive transformations can affect the result. |
+| Static asset digest | Original response bytes for a saved script, stylesheet, or image, with its asset URL and page URL. | Compare asset digests within retained captures. Vendor libraries and stock imagery can be byte-for-byte identical. |
+| Language or declared canonical URL | Saved HTML attributes and link metadata, or corresponding response headers if present. | Compare with the rendered content, redirects, and archived versions. Page metadata reflects what the publisher configured. |
+
+### Files, images, and documents
+
+Use the original bytes when the question is about file identity. Preserve the input used to derive similarity scores or other features.[^file-evidence]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| File digest | Original bytes from a retained download, forensic copy, or approved evidence store. | Search by digest and algorithm in the file inventory. Hash the same unit, such as an archive or the extracted member. |
+| File similarity fingerprint | Original file bytes processed with a documented method such as TLSH or ssdeep. | Compare with fingerprints generated by the same method. Shared libraries or packaging can account for similarity. |
+| Filename or archive member path | Download metadata, filesystem record, archive directory, or original document attachment. | Search the same field in prior evidence. Keep archive paths separate from paths assigned during extraction. |
+| Document author, producer, or template | Metadata in the original PDF or Office file, such as its document properties. | Compare with documents of the same type. Metadata can be edited or carried over from a template. |
+| Embedded link or document relationship | Original document annotations or package relationship metadata, read with an offline parser. | Compare the recorded destination with saved messages or web captures. Keep the referring document and page or part name. |
+| Executable signer or version | Digital signature and version metadata from the original executable or package. | Compare against vendor releases and trusted signature records. A version string can be set independently of the signed identity. |
+| Filesystem timestamp or file identifier | Forensic image, filesystem journal, or endpoint file event. Record the filesystem and timestamp field. | Compare with process or download events. Creation, modification, and acquisition times describe different events. |
+| Image metadata | EXIF or other metadata from the original media file or a documented forensic copy. | Compare timestamps or software fields by type. Re-encoding can strip metadata, and camera times may lack a time zone. |
+| Text visible in an image | Original image, screenshot, or PDF page. Transcribe or use optical character recognition (OCR) and retain the crop. | Search case records for the phrase. Verify the transcription against the image, especially ambiguous characters. |
+| QR code or barcode payload | The clearest retained image or document page. Decode the symbol offline and record the raw payload and symbology. | Compare the decoded values without opening embedded links. Different images can encode the same payload. |
+| Visual similarity or logo | Original media, with any crop documented. Preserve the image used for the comparison. | Compare against a known reference or retained images. A common logo or stock image provides context about the asset being reused. |
+| Spoken phrase or audio segment | Original recording or publication copy, with a timecode and language. Retain the audio alongside the transcript. | Compare against independently recorded footage or published transcripts. Voice-over, edits, and translations can change what appears to match. |
+| Video frame or shot sequence | Original video with its publication record, frame timecode, and any record of re-encoding. | Compare several frames and their order. A short clip can be reused in coverage of a different event. |
+
+### Managed systems and software provenance
+
+The system that produced a log defines its event fields and identifier scopes. Consult the producer's schema alongside any normalized event stored in the central log platform.[^telemetry-catalogues]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| Process image, path, or process ID | Endpoint process-start event, audit log, or retained forensic image. Record host and time. | Compare related process and file events on the same host. Process IDs are reused. The same filename can refer to several files. |
+| Parent process or process instance ID | Original endpoint process event with its parent fields or a telemetry-specific process GUID. | Look up the related process event on the same host. Compare start times when only a numeric process ID is available. |
+| Account or sign-in ID | Identity provider sign-in log or directory audit event. Preserve tenant and account ID. | Correlate with application or VPN audit events. Display names and email aliases can change. |
+| Permission or group change | Identity provider, directory, or cloud control-plane audit event with actor, target, and operation. | Compare against approved changes and later access records. The change event records an authorization change. A separate access event records use. |
+| Device or cloud resource ID | Asset inventory, device enrollment record, or cloud control-plane audit log. Keep the provider and account. | Compare to activity for that asset and time. Names and addresses can be reassigned. |
+| Application request or trace ID | Original application, load balancer, or API gateway log. | Find the same request in adjacent services. Record the service and environment because identifiers can be scoped locally. |
+| Service, task, or configuration change | Host management audit record, configuration history, or service and task scheduler event. | Compare with approved deployment and endpoint records. Configuration and execution events describe different actions. |
+| Network share or file access event | File server or object store audit log, with asset, principal, operation, and time. | Compare with identity and endpoint events. Record whether the event describes an attempt or a successful operation. |
+| Removable media identifier | Device arrival or inventory record, host audit log, or metadata captured in a forensic acquisition. | Compare connection and file activity for the same host and time. Hardware can report duplicate or missing serial numbers. |
+| Application or service error code | Original structured log or diagnostic bundle with application version and request context. | Search incident records for the same code and triggering condition. Common error codes cover many different causes. |
+| Repository commit or package version | Source repository commit, release manifest, or originating package registry. | Compare with build manifests or software inventories. Distinguish source commit, release version, and digest of the distributed artifact. |
+| Dependency identifier | Build-generated software bill of materials, manifest, or resolved lockfile. Record the package ecosystem, name, and version. | Compare against deployment inventories or a vendor advisory. A declared dependency, a resolved dependency, and a deployed component can differ. |
+| Container image digest | Registry manifest or deployment record that retains the resolved digest. | Compare against images in deployment records. Tags can move, and a multi-platform index has its own digest alongside the platform manifests. |
+| Public signing-key fingerprint | Exported public key or signed artifact with its signing key available. | Compare with the publisher's authenticated key record. A matching fingerprint identifies the key. A verified signature links the artifact to that key. |
+
+### Published and shared cyber intelligence
+
+Keep the publisher's assertion, the underlying observation, and your own interpretation in separate fields.[^intel-exchange]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| Advisory or incident report ID | Original vendor advisory, CERT notice, or investigative report. Record publisher, URL, and version or date. | Compare cited indicators against the underlying observation when available. Syndicated reports may repeat the same evidence. |
+| Shared indicator or MISP attribute | Original shared event, feed entry, or case export. Open the source references and capture the earliest accessible observation. | Search authorized historical records by value and type. The event's publication time can differ from the observation time. |
+| CVE ID and affected version | CVE record from the assigning authority, supported by the vendor's advisory and version ranges. | Compare against your deployed version or build inventory. A vulnerability record and a local observation answer different questions. |
+| Technique or behavior label | Report section describing the observed activity, alongside the original taxonomy entry and version. | Compare the observed behavior in another case. A broad technique can describe many unrelated incidents. |
+| Detection rule ID | Detection system event and the exact revision of the rule that generated it. | Retrieve the underlying telemetry and compare the fields that triggered the rule. A rule match records an alert condition. |
+| First-seen time in a collection | Original event timestamp or collector observation linked by the publisher. Keep the collection and its time range. | Compare with dates from independent collections. First seen is scoped to that collection and its available history. |
+
+### Public records, media, and events
+
+For open-source work, save the publishing authority, original record reference, and retrieval date. Compare against independently generated records and respect any publication or sharing restrictions.[^digital-open-source]
+
+| Pivot value | Where to find it originally | First comparison and what to check |
+|---|---|---|
+| Organization registration number | Official company register entry or original regulatory filing. Keep the jurisdiction and date. | Compare against other filings using the full identifier. Similar organization names can refer to different legal entities. |
+| Legal Entity Identifier (LEI) | Registry entry published by the issuer through the Global LEI System. Retain the entity's status and record date. | Compare against financial disclosures that use the LEI. A parent entity and its subsidiaries may hold distinct identifiers. |
+| Filing accession number | The regulator's filing index or the filed document. In US securities filings, use the SEC EDGAR accession number. | Retrieve the filing and its exhibits. An amendment may have a separate record and a later date. |
+| Procurement procedure, award, or contract ID | Contracting authority's notice, award, or contract register. Identify the record stage and issuing authority. | Follow references across the procedure. An award, a signed contract, and a payment record show different stages. |
+| Budget line or expenditure code | Enacted budget, official spending data, or audit report. Keep the fiscal year and reporting unit. | Compare appropriations with executed spending in the same classification. Programs and account codes can change between years. |
+| Docket, decision, or document symbol | Court docket, official gazette, legislative register, or an institutional archive such as the UN Digital Library. | Compare using jurisdiction, issuing body, and identifier. A filing records a party's submission. A decision records what the authority decided. |
+| Patent or trademark publication number | The issuing intellectual property office's gazette or registry. Preserve the jurisdiction and publication kind. | Compare related applications or publications. A filing and a grant may use different identifiers.[^patent-records] |
+| Publication DOI or report series number | Publisher's article or report landing page and the registration agency's metadata. | Compare citations and versions. Preprints, corrections, and later editions can have separate identifiers. |
+| Original statement or quotation | Issuer's statement, speech transcript, published interview, or original recording with timecode. | Trace reprints and translations to the original. Preserve enough surrounding text to establish the context. |
+| Newspaper issue, page, or edition | Original issue scan, microfilm, or publisher archive with title, date, edition, and page. | Compare coverage in independently reported editions. Syndicated stories may reproduce the same account.[^historical-press] |
+| Public place identifier or administrative area | Official gazetteer, dated boundary dataset, or original public map layer. Record coordinate precision and dataset date. | Match place names against other records using jurisdiction or a feature ID. Names recur, and boundaries change. |
+| Satellite or aerial image scene ID | Original imagery catalogue and scene metadata from the imagery provider. Keep acquisition time, footprint, and product level. | Compare independent images of the same area and period. A mosaic can combine observations from several dates. |
+| Historical event ID | Original field record when accessible, or a published event dataset with references to its underlying reports. Keep the dataset version. | Compare the underlying reports, event dates, and locations. Datasets can code the same incident differently or rely on the same report. |
+| Official statistical series code | Original statistical agency table or API, including metadata for geographic scope, frequency, and units. | Compare releases using the same definition and vintage. Revisions and methodology changes can explain a discrepancy. |
+
+Look for the issuing registry or catalogue and read its field definitions before comparing public records.[^public-registers][^published-collections]
+
+## Extend the tables for your own case
+
+When a source has useful fields beyond those listed here, give each candidate its own row. Record who generates the field, when it is populated, the scope in which it is meaningful, and how to retrieve the original observation. Check a sample record before relying on the field. For historical sources, note coverage and retention. An empty lookup can reflect a collection gap, a retention limit, or an access limit.
+
+## Record enough to repeat the comparison
+
+1. **Keep the evidence reference.** Record the case ID or original URL and the location of the field inside the message, log, file, or image. Note when the event was observed and when the evidence was collected, with time zones when available.
+2. **Keep the raw value and the comparison value.** Record any decoding, normalization, or hashing, including the input and method. Hashing an attachment and hashing its enclosing message compare different objects.
+3. **Write what the match supports.** A reused template connects page structure. A matching digest connects file contents. Record alternative explanations and seek an independent observation before drawing a conclusion about ownership or control.[^competing-hypotheses]
+
+The [inventory](inventory.qmd) explains the less common fingerprints in more depth. The [MISP lab](misp-lab.qmd) lets you practise comparing observations from a case file.
 
 ## Did the same attachment appear twice?
 
@@ -29,3 +169,43 @@ Starting from report 17, which other report belongs in the answer? A filename se
 > **Case note.** Reports 17 and 31 contain attachments with matching SHA-256 digests. Report 23 shares the filename from report 17 and has a different digest.
 
 In an actual case, include the full digests and the references to the saved messages. At this point the file question is answered. A claim about who sent the messages would need other evidence, since two senders can distribute copies of the same document.
+
+[^source-provenance]: Peter Buneman, Sanjeev Khanna, and Wang-Chiew Tan distinguish why a result exists from where its values came from in *Why and Where: A Characterization of Data Provenance* (2001). W3C PROV (2013) supplies vocabulary for the entities, activities, and agents involved in producing and transforming records. [Buneman et al.](https://doi.org/10.1007/3-540-44503-X_20) · [W3C PROV Overview](https://www.w3.org/TR/prov-overview/).
+
+[^evidence-preservation]: RFC 3227 (2002) discusses collection order, clock differences, integrity, and chain of custody. NIST SP 800-86 (2006) distinguishes collection, examination, analysis, and reporting, with examples from files, operating systems, network traffic, and applications. [RFC 3227](https://www.rfc-editor.org/rfc/rfc3227) · [NIST SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final).
+
+[^email-records]: The Internet Message Format defines headers including `Message-ID`, `From`, `Reply-To`, `In-Reply-To`, and `References`. SMTP specifies the delivery envelope, and MIME describes how to interpret attachment encodings and disposition. For authentication results, check the boundary at which the receiving system trusts the header. [RFC 5322](https://www.rfc-editor.org/rfc/rfc5322) · [RFC 5321](https://www.rfc-editor.org/rfc/rfc5321) · [RFC 2045](https://www.rfc-editor.org/rfc/rfc2045) · [RFC 2183](https://www.rfc-editor.org/rfc/rfc2183) · [RFC 8601](https://www.rfc-editor.org/rfc/rfc8601).
+
+[^dns-history]: The DNS specifications (1987) define queries, responses, and record types. Florian Weimer's early passive DNS replication work (2005) describes reconstructing DNS data from observed replies. Historical services such as CIRCL Passive DNS reflect the reach and retention of contributing sensors. [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034) · [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035) · [Weimer's passive DNS replication project](https://www.enyo.de/fw/software/dnslogger/) · [CIRCL Passive DNS](https://www.circl.lu/services/passive-dns/).
+
+[^zeek-connections]: Zeek documents the connection log fields and shows how its `uid` links records for a connection in the same observation environment. [Zeek connection log](https://docs.zeek.org/en/current/logs/conn.html).
+
+[^routing-registration]: Use a routing collector such as RIPE RIS for timestamped BGP observations. For registry information, IANA publishes RDAP bootstrap registries for finding the service responsible for an address or domain, and ICANN Lookup is a starting point for domain registration records. [BGP-4, RFC 4271](https://www.rfc-editor.org/rfc/rfc4271) · [RIPE RIS](https://ris.ripe.net/) · [IANA RDAP IPv4 bootstrap](https://www.iana.org/assignments/rdap-ipv4/rdap-ipv4.xhtml) · [IANA RDAP DNS bootstrap](https://www.iana.org/assignments/rdap-dns/rdap-dns.xhtml) · [ICANN Lookup](https://lookup.icann.org/).
+
+[^certificate-observations]: The Certificate Transparency specification describes logging certificates and precertificates. Compare the entry type and its log time with the certificate and time in connection evidence. [Certificate Transparency v2, RFC 9162](https://www.rfc-editor.org/rfc/rfc9162).
+
+[^certificate-identifiers]: The Internet X.509 profile defines issuer names, serial numbers, validity, and extensions, including Subject Alternative Name. [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280).
+
+[^web-archives]: Memento standardizes timestamp-based access to prior web representations, and the Wayback Machine is one archive for historical captures. Jones et al. studied how web resources cited in scholarly articles changed over time (2016). Their work illustrates why a URL and a dated capture are worth keeping together. [RFC 7089](https://www.rfc-editor.org/rfc/rfc7089) · [Using the Wayback Machine](https://help.archive.org/help/using-the-wayback-machine/) · [*Scholarly Context Adrift*](https://doi.org/10.1371/journal.pone.0167475).
+
+[^http-fields]: HTTP Semantics defines `Location` and redirect semantics. The HTTP/1.1 message specification describes the header section's wire format. [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) · [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112).
+
+[^cookie-fields]: The HTTP State Management Mechanism defines the cookie name/value pair and the attributes that can follow it in `Set-Cookie`. [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265).
+
+[^file-evidence]: The Secure Hash Standard specifies SHA-256. Kornblum's 2006 paper on context-triggered piecewise hashing describes the approach underlying ssdeep. The National Institute of Justice's 2004 guide describes acquiring and examining forensic copies while preserving original evidence. [NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) · [Kornblum's paper at DFRWS](https://dfrws.org/presentation/identifying-almost-identical-files-using-context-triggered-piecewise-hashing/) · [*Forensic Examination of Digital Evidence*](https://www.ojp.gov/pdffiles1/nij/199408.pdf).
+
+[^telemetry-catalogues]: MITRE ATT&CK data components describe observable properties and OCSF provides normalized classes for events. Use the relevant producer documentation to find the underlying fields and to learn what its configuration actually logs. [ATT&CK Data Components](https://attack.mitre.org/datacomponents/) · [OCSF Schema](https://schema.ocsf.io/).
+
+[^intel-exchange]: STIX 2.1 distinguishes cyber-observable objects, Observed Data, and Indicators. An indicator can express a pattern that analysts expect to find, while Observed Data describes what was observed and when. If a source applies sharing restrictions, check the markings alongside the publication details. [OASIS STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html) · [FIRST Traffic Light Protocol](https://www.first.org/tlp/) · [CVE Program](https://www.cve.org/).
+
+[^digital-open-source]: The Berkeley Protocol describes procedures for identifying, collecting, preserving, verifying, and analyzing digital open-source information. Its guidance includes documenting provenance and handling sensitive information. [Berkeley Protocol on Digital Open Source Investigations](https://www.ohchr.org/en/publications/policy-and-methodological-publications/berkeley-protocol-digital-open-source).
+
+[^patent-records]: WIPO PATENTSCOPE indexes international and national patent publications. For a particular claim, retain the underlying publication and identify which office or authority published it. [WIPO PATENTSCOPE](https://www.wipo.int/en/web/patentscope).
+
+[^historical-press]: The Library of Congress Chronicling America collection publishes digitized newspaper pages and a newspaper directory. Use the issue and page details when comparing an OCR result with the scanned publication. [Chronicling America](https://www.loc.gov/collections/chronicling-america/) · [National Digital Newspaper Program](https://www.neh.gov/divisions/preservation/national-digital-newspaper-program).
+
+[^public-registers]: Compare legal entity records, securities disclosures, and procurement notices using their respective identifiers. The Open Contracting Data Standard describes fields and identifiers used across contracting stages. [Global LEI Index](https://www.gleif.org/en/lei-data/global-lei-index) · [SEC EDGAR](https://www.sec.gov/search-filings) · [Open Contracting Data Standard](https://standard.open-contracting.org/latest/en/).
+
+[^published-collections]: The UN Digital Library catalogues documents using symbols, Crossref supplies publication metadata, and USGS EarthExplorer provides search access to imagery and acquisition metadata. ACLED's methodology explains its sourcing, coding, and treatment of event details. Check any catalogue entry against the source document or acquisition record where available. [UN Digital Library](https://digitallibrary.un.org/) · [Crossref metadata](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) · [USGS EarthExplorer](https://earthexplorer.usgs.gov/) · [ACLED Methodology](https://acleddata.com/conflict-data/knowledge-base/methodology).
+
+[^competing-hypotheses]: Richards J. Heuer Jr.'s *Psychology of Intelligence Analysis* (1999) discusses evaluating evidence against competing explanations. Use that distinction when a pivot produces a plausible association and several explanations fit the available records. [Center for the Study of Intelligence](https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/).
