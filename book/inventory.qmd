@@ -633,12 +633,12 @@ A release name can stay the same across builds, and a file digest can change whe
 | Data point | Where to find it | First comparison and its limit |
 |---|---|---|
 | Debug symbol path | The CodeView debug record in a saved Windows executable can retain a path ending in `.pdb`.[^inv-pdb] | Compare the project directory and filename across samples and ordinary releases. A distinctive path can surface a related project. A shared build server can stamp that path into many products. |
-| Symbol GUID and age | The RSDS CodeView record in the executable and the information stream in a candidate program database (PDB).[^inv-symbol-pair] | Match **both** fields to select the corresponding symbol file. “Age” is a build counter. Two executables named `client.exe` can require different symbols. |
+| Symbol GUID and age | The RSDS CodeView record in the executable and the information stream in a candidate program database (PDB).[^inv-symbol-pair] | Age counts writes to that PDB. Match **both** the GUID and the age to the executable’s CodeView record to select its symbol file. |
 | Import hash (`imphash`) | The ordered library and function imports in a saved Windows Portable Executable (PE). Record which implementation computed the hash.[^inv-imports] | Find files with the same import hash, then compare their actual import lists. A small utility importing a few common functions can match unrelated programs. |
 | GNU build ID | The build-ID note, often named `.note.gnu.build-id`, in a Linux ELF executable and its separate debug file.[^inv-elf] | Look up the matching debug file by build ID. To establish that two delivered files are byte-for-byte identical, hash each file as received. A later edit can leave the build ID intact. |
 | Software Heritage object ID (SWHID) | The persistent identifier on an archived source object's record. Keep its type, such as `cnt` for a file's content or `dir` for a directory.[^inv-swh] | A content match can lead to the same file in several revision trees. Inspect its path and enclosing revision before linking a release. Projects often carry identical copies of a dependency. |
 
-**When two build clues disagree.** Suppose two case files name the same PDB path. One records symbol GUID G and age 2, the other G and age 3. Keep the path as evidence of a shared build convention. For the second file, seek the symbols with age 3. The filename fits both sets of symbols. The age distinguishes them. The [release-to-deployment example](rethinking-pivoting.qmd#which-build-ran) shows how to check whether that build reached a particular system.
+**When two build clues disagree.** Suppose two case files name the same PDB path. One records symbol GUID G and age 2, the other G and age 3. Keep the path as evidence of a shared build convention. For the second executable, select the PDB with GUID G and age 3. To date either build, check the timestamp in its build log. The [release-to-deployment example](rethinking-pivoting.qmd#which-build-ran) shows how to check whether that build reached a particular system.
 
 ### Did two publications come from one source? {#publication-traces}
 
@@ -670,7 +670,7 @@ The USGS illustrates the last row with `LC08_L1GT_029030_20151209_20160131_01_RT
 
 [^inv-pdb]: Steve Miller, *Definitive Dossier of Devilish Debug Details, Part One* (FireEye, 2019), reports an intelligence team's observations of PDB paths in malware. Its examples also show common directory terms across multiple groups and families. [Mandiant research](https://cloud.google.com/blog/topics/threat-intelligence/definitive-dossier-of-devilish-debug-details-part-one-pdb-paths-malware).
 
-[^inv-symbol-pair]: LLVM's PDB documentation explains how the linker writes the GUID and age to both files and how incremental linking can retain a GUID while advancing the age. [Matching a PDB to its executable](https://llvm.org/docs/PDB/PdbStream.html#matching-a-pdb-to-its-executable).
+[^inv-symbol-pair]: LLVM documents how the linker records the GUID and age in both files. An incremental link can reuse the GUID and advance the age. A non-incremental link generates a new GUID. [Matching a PDB to its executable](https://llvm.org/docs/PDB/PdbStream.html#matching-a-pdb-to-its-executable).
 
 [^inv-imports]: Mandiant, *Tracking Malware with Import Hashing* (2014), demonstrates how import ordering affects the result and describes using the hash to find related samples during incident response. The method hashes a normalized import list. [Mandiant research](https://cloud.google.com/blog/topics/threat-intelligence/tracking-malware-import-hashing).
 
