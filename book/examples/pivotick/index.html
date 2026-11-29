@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Capture workbench · The Art of Pivoting</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/pivotick.css">
+  <link rel="stylesheet" href="workbench.css">
+  <script defer src="vendor/pivotick.iife.js"></script>
+  <script type="module" src="workbench.mjs"></script>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner"><span class="book">The Art of Pivoting</span><span class="library">PIVOTICK LAB</span></div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Capture workbench</h1><p>Follow one recorded value across three saved web captures.</p></div>
+      <label class="seed">Starting capture<select id="seed" disabled></select></label>
+    </div>
+    <div class="workspace">
+      <section class="panel plot" aria-labelledby="plot-title">
+        <div class="panel-head"><h2 id="plot-title">Observation graph</h2></div>
+        <div id="fields" class="fields" role="group" aria-label="Choose a field to pivot on"></div>
+        <div class="canvas"><div id="graph" aria-label="Graph of captures recording the selected value"></div></div>
+        <div class="legend"><span><i class="seed-dot"></i>Starting capture</span><span><i class="selector-dot"></i>Selected value</span><span><i class="match-dot"></i>Matching capture</span></div>
+      </section>
+      <section class="panel ledger" aria-labelledby="record-title">
+        <div class="panel-head"><h2 id="record-title">Evidence record</h2></div>
+        <div class="value-block"><span id="field-name" class="caption">Selected value</span><code id="value"></code></div>
+        <div class="list-head"><h3>Occurrences</h3><span id="count" aria-live="polite"></span></div>
+        <div id="rows" class="rows" role="group" aria-label="Choose an observation to inspect"></div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer><span>Source &nbsp; <a href="../misp-3-pivot.json">MISP training export</a></span><span>Observation times in UTC</span></footer>
+    <p id="status" role="status">Loading the training captures…</p>
+    <noscript>Enable JavaScript to use the workbench. The source export is linked above.</noscript>
+  </main>
+</body>
+</html>
