@@ -624,6 +624,60 @@ Analytics tracking identifiers exemplify how seemingly weak, third-party artifac
 
 Used thoughtfully, analytics IDs extend pivoting beyond traditional infrastructure indicators and expose relationships that attackers often assume are invisible. They reinforce a central theme of this book: intelligence advantage often comes from observing what adversaries forget to hide.
 
+## OpenPGP recipient keys, signature issuers and User IDs {#openpgp-pivots}
+
+An archive contains an encrypted bulletin and two public certificates. Which certificate has an encryption key that matches the bulletin? Which key certified the address printed on that certificate? The first question starts with the message. The second starts with a signature in the certificate. Both can be investigated while the bulletin stays encrypted.
+
+| What you can observe | Where to read it | What to compare |
+|---|---|---|
+| Recipient Key ID or fingerprint | The outer Public Key Encrypted Session Key (PKESK) packet, ahead of the encrypted content. A version 3 packet carries a 64-bit Key ID. A version 6 packet carries the recipient key version and full fingerprint when the recipient is identified.[^pgp-recipient] | Check the encryption **subkeys** as well as primary keys in a dated certificate export. Record each recipient packet separately. A message can have several. |
+| Signature issuer | A Signature packet in the exported public certificate. Read the signature type and the Issuer Key ID or Issuer Fingerprint subpacket when present.[^pgp-issuer] | A User ID certification covers a primary key and one particular UID. A subkey binding signature links the subkey to the primary key. Find the candidate issuer by fingerprint and verify the signature over the corresponding data. |
+| User ID (UID) | Each User ID packet in the certificate contains free-form UTF-8 text. It can hold a name and email address, a nickname, a team label, a comment or another string.[^pgp-uid] | Preserve the complete text. Search a parsed address or nickname as a separate value, then return to the original UID and its certifications. Two different keys can carry exactly the same text. |
+
+The version number on a recipient packet describes the **packet format**. A version 3 packet commonly names a version 4 encryption subkey. Its Key ID is the last 16 hexadecimal digits of that subkey’s fingerprint. An eight-digit display discards half the ID, and even a complete 64-bit ID can collide. Keep the candidate’s full fingerprint and the source of the comparison. An anonymous recipient has an all-zero ID in version 3 or an omitted fingerprint in version 6. A passphrase-only message has no public-key recipient selector. Record those cases as missing identifiers.[^pgp-recipient]
+
+### Read the bulletin without decrypting it {#openpgp-bulletin}
+
+::: {.content-visible when-format="html:js"}
+Save the [encrypted bulletin](examples/openpgp/message.asc) and the [two public certificates](examples/openpgp/certificates.asc) in the same directory.
+:::
+
+::: {.content-hidden when-format="html:js"}
+Save `message.asc` and `certificates.asc` from the [book’s OpenPGP exercise files](https://github.com/adulau/the-art-of-pivoting/tree/main/book/examples/openpgp) in the same directory.
+:::
+
+The files contain fictional training records. From their directory, use GnuPG with a temporary keyring. List the message’s outer packets, then inspect the certificate summary and the individual certificate packets.[^pgp-commands]
+
+```sh
+training_ring=$(mktemp -d)
+gpg --homedir "$training_ring" --batch --list-only --list-packets message.asc
+gpg --homedir "$training_ring" --with-subkey-fingerprint --show-keys certificates.asc
+gpg --homedir "$training_ring" --list-packets certificates.asc
+```
+
+1. **Follow the recipient.** The bulletin’s `pubkey enc packet` gives `keyid 273B1496F7EE2E1A`. In the certificate summary, the *Bulletin Desk* encryption subkey (the `sub` line marked `[E]`) has fingerprint `3856DE1E04E664847951B6AF273B1496F7EE2E1A`. Compare the last 16 digits. Searching only the `pub` lines would miss the candidate.
+2. **Follow the certification.** Find the User ID packet `Bulletin Desk <bulletins@example.invalid>`. Its first certification carries the desk key’s own issuer ID, `8476C4D7C657A806`. The next carries issuer ID `87D983C665A8BBF4` and the full issuer fingerprint of *Training Archive*. This second signature covers the desk key and this particular UID. An issuer ID in the unhashed area is a lookup hint anyone can change. Check the signature before reporting who certified the binding.[^pgp-issuer]
+3. **Try a weaker selector.** Search both certificates for the literal UID `night-shift`. Both carry it, and each has its own self-certification. The certification from *Training Archive* on the desk’s email UID does not extend to this other UID. For a search by nickname, retain both candidates. For the bulletin’s recipient field, only the desk subkey matches in these files.
+
+To check the certification, load both public certificates into the temporary keyring and check the desk certificate by its full primary fingerprint.
+
+```sh
+gpg --homedir "$training_ring" --batch --import certificates.asc
+gpg --homedir "$training_ring" --check-sigs 310C16895C039FC88F9FEE0E8476C4D7C657A806
+```
+
+Under the desk’s email UID, `sig!` beside `87D983C665A8BBF4` means the certification verified with the archive key. A case note can now say *the bulletin names a Key ID matching the desk encryption subkey, and the archive key certified the desk’s email UID*. Establishing who sent or read the bulletin, or who controlled the mailbox, requires separate evidence. If you expand a selector with MISP, keep the keyserver and retrieval time with its results so the next analyst can distinguish the lookup from the original export.[^pgp-misp]
+
+[^pgp-recipient]: RFC 9580 §§5.1.1–5.1.2 and 5.1.8 specify the visible recipient fields and anonymous forms. §5.5.4 gives the Key ID rules by **key** version, including the first 64 fingerprint bits for a version 6 key. For a second worked comparison, match the version 6 recipient fingerprint in Appendix A.8.1 to the encryption subkey in Appendix A.3. [Recipient packets](https://www.rfc-editor.org/rfc/rfc9580.html#section-5.1) · [Key IDs and fingerprints](https://www.rfc-editor.org/rfc/rfc9580.html#section-5.5.4) · [Sample recipient packet](https://www.rfc-editor.org/rfc/rfc9580.html#appendix-A.8.1) · [Sample certificate](https://www.rfc-editor.org/rfc/rfc9580.html#appendix-A.3).
+
+[^pgp-issuer]: RFC 9580 distinguishes UID certifications (types 0x10–0x13) from subkey binding signatures (0x18). The RFC recommends including an Issuer Fingerprint and forbids the Issuer Key ID subpacket when the signing key is version 6. Unhashed subpacket contents are outside the signature calculation. [Signature types](https://www.rfc-editor.org/rfc/rfc9580.html#section-5.2.1) · [Issuer Key ID](https://www.rfc-editor.org/rfc/rfc9580.html#section-5.2.3.12) · [Issuer Fingerprint](https://www.rfc-editor.org/rfc/rfc9580.html#section-5.2.3.35) · [Hashed and unhashed subpackets](https://www.rfc-editor.org/rfc/rfc9580.html#section-13.13).
+
+[^pgp-uid]: RFC 9580 §5.11 describes the name-and-address convention and permits unrestricted UTF-8 text. §10.1 describes the transferable public key (certificate), which can carry multiple UIDs, signatures and subkeys. [User ID packet](https://www.rfc-editor.org/rfc/rfc9580.html#section-5.11) · [Certificate structure](https://www.rfc-editor.org/rfc/rfc9580.html#section-10.1).
+
+[^pgp-commands]: GnuPG documents `--list-packets` as a diagnostic listing whose presentation can change. `--check-sigs` marks a successfully verified signature with an exclamation mark. [GnuPG manual, operational commands](https://www.gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html).
+
+[^pgp-misp]: The MISP `pgp_keyserver` expansion accepts a Key ID, fingerprint or free-text UID in a `text` attribute, or an email in a supported email attribute. It queries the configured HKP keyserver and returns linked `pgp-key` and `pgp-meta` objects. With `extract_signatures` enabled, it can also return `pgp-sign` objects with issuer and UID or subkey context. The module extracts claims without verifying the signatures. A server can also omit third-party certifications from its response. [MISP expansion source](https://github.com/MISP/misp-modules/blob/main/misp_modules/modules/expansion/pgp_keyserver.py) · [Reviewed revision](https://github.com/MISP/misp-modules/blob/ed02214ae36dc3e289565507ef0c856ccf0505ee/misp_modules/modules/expansion/pgp_keyserver.py) · [An example keyserver’s distribution policy](https://keys.openpgp.org/about/faq#third-party-signatures).
+
 ## Uncommon fields in builds, publications and media {#uncommon-fields}
 
 ### Which build produced this file? {#build-traces}
