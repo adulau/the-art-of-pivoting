@@ -34,6 +34,7 @@ jobs:
           test -s book/_book/index.html
           test -s book/_book/the-art-of-pivoting.pdf
           test -s book/_book/the-art-of-pivoting.epub
+          python3 tools/check-citations.py
 
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

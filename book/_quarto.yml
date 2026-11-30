@@ -7,6 +7,18 @@ lang: en
 citation:
   isbn: "978-99987-458-2-7"
 
+cite-this:
+  position: title
+  styles: [apa, chicago]
+  formats: [html, typst, epub]
+  remember-choice: false
+  work:
+    type: book
+  page:
+    type: chapter
+  bibtex:
+    key: "{author}{year}-{scope}"
+
 book:
   title: "The Art of Pivoting"
   subtitle: "Techniques for Intelligence Analysts to Discover New Relationships in a Complex World"
@@ -46,6 +58,7 @@ execute:
 
 format:
   html:
+    filters: [cite-this]
     google-scholar: true
     grid:
       sidebar-width: 260px

@@ -36,6 +36,8 @@ The render writes the website, `the-art-of-pivoting.pdf` and `the-art-of-pivotin
 
 Set the book’s ISBN-13 in the Quarto project’s `citation.isbn` field. The web citation metadata, PDF cover and license page read that field. The bundled ISBN extension also uses it for the EPUB publication identifier.
 
+The web edition’s **Cite this** control exports formatted references and BibTeX for the book, a chapter, or an individual heading. The project bundles [cite-this 1.0.0](https://github.com/lsbjordao/quarto-cite-this/tree/1.0.0) under its MIT license and retains the bundled CSL styles’ license. The local adaptation uses the active profile’s site URL, the existing heading IDs and the edition metadata in `book/_quarto.yml`. The license page includes a whole-book reference in the PDF and EPUB.
+
 The [pivoting glossary](book/img/pivoting-glossary.mmd) and [analytical strategy diagrams](book/img/strategies/) have editable Mermaid sources and use a shared theme. All three editions use the generated SVGs. Use the existing Mermaid classes `observed`, `forecast`, and `unresolved` for evidence status. After editing a source or the theme, regenerate the figures with Mermaid CLI 11.12.0.
 
 ```sh
