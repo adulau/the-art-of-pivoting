@@ -7,3 +7,15 @@ ISBN {{< meta citation.isbn >}}
 *The Art of Pivoting: Techniques for Intelligence Analysts to Discover New Relationships* is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.
 
 You should have received a copy of the license along with this work. If not, see [https://creativecommons.org/licenses/by-sa/4.0/](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Citing this book
+
+::: {.content-visible when-format="html:js"}
+Use **Citation options** beside **Cite this** under the page title. Choose **Whole book**, **This chapter**, or a section heading. You can preview the reference, copy formatted text or BibTeX, or download a `.bib` file. For example, selecting *Trace a reported delivery* in *The Practice of Pivoting* includes the [link to that passage](practice.qmd#trace-a-delivery).
+:::
+
+::: {.content-hidden when-format="html:js"}
+{{< cite-this work >}}
+
+To cite a passage, include its chapter and section heading. In the PDF you can also give the printed page number. For example, [Trace a reported delivery](practice.qmd#trace-a-delivery) appears in *The Practice of Pivoting*. The web edition’s citation options include a permalink for each section.
+:::
