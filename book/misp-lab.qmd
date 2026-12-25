@@ -60,6 +60,47 @@ Write an Analyst Data **Note** on event A. Give the next analyst the candidate t
 
 Now change the question to *which two captures used the same IP address?* C becomes the relevant comparison again. The records stayed the same. The question changed which pivot was worth following. This is the [accept, refine or reject decision](validating-correlation.qmd#analyst-validation-accept-refine-or-reject) in practice.
 
+## Did the two portals share an address at the same time? {#passive-dns-explorer}
+
+A colleague thinks A and B once used the same address. Their web captures show different IPs. Could both observations be right? Check the history before adding a hosting claim to your note.
+
+Passive DNS records answers seen by a sensor. Here the training sensor saved three **A** answers, each in a separate event. Each row represents one observation, so **First seen** and **Last seen** coincide. The web capture windows above describe a different collection.
+
+::: {.content-visible when-format="html"}
+[Download the passive DNS events D–F](examples/misp-3-pdns.json).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the passive DNS events D–F](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-3-pdns.json).
+:::
+
+Import this second file as before, leaving the events unpublished. Each event contains one `domain-ip` object. The table gives the complete synthetic sensor log for an offline walkthrough. No DNS service or enrichment key is needed.
+
+| Event | November 2026 (UTC) | Question name | A answer |
+|---|---|---|---|
+| D | 6 Nov 17:30 | `portal-alpha.example` | `198.51.100.27` |
+| E | 7 Nov 08:07 | `portal-beta.example` | `198.51.100.27` |
+| F | 7 Nov 08:04 | `portal-alpha.example` | `192.0.2.40` |
+
+### Follow the name out and the address back
+
+1. Open capture A’s **Pivot Explorer** tab. In **Structure**, choose **Browse event elements** on an empty canvas or **Pivot → Event elements** on a populated one. Search for `portal-alpha.example`. Choose **Fetch**. In the bottom **Review** panel select the **domain** row, leaving the sign-in URL out, and choose **Ingest selected**. The domain is the name the sensor recorded.
+2. Select that domain node and choose **Correlations → Fetch**. Review the matching attributes in D and F and bring them onto the canvas. Open each source event and read the address paired with the name in the same object. F agrees with A during its capture. D supplies an earlier address. Which one would you follow to test your colleague’s claim?
+3. Open D’s **Pivot Explorer** and repeat the event element search for `198.51.100.27`. Ingest the **ip-dst** attribute, select it and fetch **Correlations**. Keep the matches in B and E. Read E’s paired domain and time. This reverse pivot searches saved A answers by address. It makes no PTR query.
+4. Check the other branch. Following `192.0.2.40` from F brings you back to A and to C. C is a web capture six days earlier. Which sensor row places C there on 7 November?
+
+**Check your graph.** The path from A to D follows a matching name. Inside D the object pairs that name with an address. From D to E the matching field is the address. Inside E the paired name is B’s domain. Parent event cards give context for the matches. Count each DNS answer once, even when both its attributes and its event appear.
+
+These controls follow the [MISP 3.0.2 Pivot Explorer guide](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer). If a branch is missing, check the exact value in **Value Intelligence → Occurrences** and confirm access to all six events. A visible occurrence can lack a computed correlation. Use the source objects to finish the comparison.
+
+### Update the case note
+
+Add the following finding to A’s organisation-only note, citing the event UUIDs from your import so a reviewer can recover the rows.
+
+> The training sensor saw alpha at 198.51.100.27 on 6 November at 17:30 UTC (D) and beta there 14 hours 37 minutes later (E). At 08:04 UTC on 7 November it saw alpha at 192.0.2.40 (F), three minutes before the beta answer. The records support historical address reuse. Simultaneous use remains unresolved. Shared hosting or reassignment could explain the match.
+
+No sensor row places C there on 7 November. Keep B for the template comparison and stop the hosting investigation here. To reopen it, ask for observations of both names during the same interval from a sensor with known coverage. A gap between answers tells you nothing about when an address stopped being served.
+
 ## Try it with the attachment reports
 
 Return to the [three attachment reports](data-sources.qmd#did-the-same-attachment-appear-twice). Create three separate organization-only training events titled *Report 17*, *Report 23* and *Report 31*. In each, add the supplied filename as a `filename` attribute and the corresponding digest as a separate `sha256` attribute. Leave IDS off. Use the following practice digests for the A and B labels in the original exercise. They represent two harmless sample byte strings.
