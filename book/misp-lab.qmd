@@ -20,7 +20,7 @@ This lab uses MISP 3.0’s **Value Intelligence** view. Each occurrence is a pla
 [Download the three training events as a MISP JSON file](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-3-pivot.json).
 :::
 
-Use a training instance running **MISP 3.0 or later** and an account that can import events and read all three captures. From the event list choose **Import Event → MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
+Use a training instance running **MISP 3.0 or later** and an account that can import events and read all three captures. From the event list open **More actions** beside **Add Event** and choose **Import Event**. In **MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
 
 | Event | Captured domain | Observation window (UTC) |
 |---|---|---|
@@ -82,16 +82,37 @@ Import this second file as before, leaving the events unpublished. Each event co
 | E | 7 Nov 08:07 | `portal-beta.example` | `198.51.100.27` |
 | F | 7 Nov 08:04 | `portal-alpha.example` | `192.0.2.40` |
 
-### Follow the name out and the address back
+### Start with the pair in capture A
 
-1. Open capture A’s **Pivot Explorer** tab. In **Structure**, choose **Browse event elements** on an empty canvas or **Pivot → Event elements** on a populated one. Search for `portal-alpha.example`. Choose **Fetch**. In the bottom **Review** panel select the **domain** row, leaving the sign-in URL out, and choose **Ingest selected**. The domain is the name the sensor recorded.
-2. Select that domain node and choose **Correlations → Fetch**. Review the matching attributes in D and F and bring them onto the canvas. Open each source event and read the address paired with the name in the same object. F agrees with A during its capture. D supplies an earlier address. Which one would you follow to test your colleague’s claim?
-3. Open D’s **Pivot Explorer** and repeat the event element search for `198.51.100.27`. Ingest the **ip-dst** attribute, select it and fetch **Correlations**. Keep the matches in B and E. Read E’s paired domain and time. This reverse pivot searches saved A answers by address. It makes no PTR query.
-4. Check the other branch. Following `192.0.2.40` from F brings you back to A and to C. C is a web capture six days earlier. Which sensor row places C there on 7 November?
+Open A’s **Pivot Explorer** tab. Choose **Structure** above the canvas and turn on **Cards**. On an empty canvas choose **Browse event elements**. If the canvas already contains nodes, use **Pivot → Event elements**.
 
-**Check your graph.** The path from A to D follows a matching name. Inside D the object pairs that name with an address. From D to E the matching field is the address. Inside E the paired name is B’s domain. Parent event cards give context for the matches. Count each DNS answer once, even when both its attributes and its event appear.
+Search for `portal-alpha.example` and wait for the candidate count to update. Choose **Fetch**. In the **Review** panel at the bottom, expand the triangle beside `domain-ip`. Check the name and address inside it. Select the object row, leave the sign-in URL unchecked and choose **Ingest selected (1)**. This adds the pair to the canvas. The URL also contains the name, but the sensor records DNS answers and has no information about the path `/signin`.
 
-These controls follow the [MISP 3.0.2 Pivot Explorer guide](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer). If a branch is missing, check the exact value in **Value Intelligence → Occurrences** and confirm access to all six events. A visible occurrence can lack a computed correlation. Use the source objects to finish the comparison.
+![The search matches two rows. Only the selected object contains both the domain and its address.](img/misp-3/pdns-object.png){fig-alt="Review shows the URL unchecked and the domain-ip object selected. Its children are portal-alpha.example and 192.0.2.40."}
+
+### Follow the name to two DNS answers
+
+Collapse the bottom panel. Expand the card with its double chevron and click the body of the card to set the pivot origin. Open **Pivot** if the panel is closed. Under **Correlations**, tick only `domain: portal-alpha.example` and choose **Fetch**. Leaving the IP unchecked keeps the earlier shared-hosting capture C out of this search.
+
+![A’s object has four correlations. Selecting the domain limits this pivot to two.](img/misp-3/pdns-domain.png){fig-alt="The Pivot panel shows the domain checked, the IP unchecked and two matches beside each field."}
+
+In **Review**, choose **Correlations** and expand both `domain-ip` rows. Match each object to its event using **EVENT_ID**. You should find D and F. Why does the panel show four results? Each answer brings its object and its parent event. **Review (5)** also counts the URL left over from the first search.
+
+![D pairs alpha with 198.51.100.27. F pairs it with 192.0.2.40, the address recorded in A.](img/misp-3/pdns-answers.png){fig-alt="Four rows in Correlations show event D and its expanded object, then event F and its expanded object. The two objects contain the same domain and different IPs."}
+
+Check the times in the sensor log. F falls inside A’s capture window. D gives you an earlier address to follow. With just these four rows in **Correlations**, choose **Ingest all 4**. On a busier instance select only the two exercise events and their objects, then use **Ingest selected**.
+
+### Follow the earlier address back to a name
+
+Stay on A’s canvas. Collapse the panel, choose **Fit and center** and expand the two new object cards. Find the card connected to **Passive DNS D** by a solid line. Click its body. Under **Pivot → Correlations**, tick only `ip: 198.51.100.27` and choose **Fetch**. This reverse pivot searches saved answers by address. It makes no PTR query.
+
+Expand the objects in **Review**. Which domain do they share? Ingest the event and object rows for B and E, then fit the graph and expand their cards. Both show `portal-beta.example`. Only E is a passive DNS answer. B is a web capture. Check whether E’s observation falls within B’s capture window before reading the case note below.
+
+![Start at A on the left. The dashed arrows follow the name to F and D, then D’s address to E and B. Solid lines connect objects to their source events.](img/misp-3/pdns-graph.png){fig-alt="Pivot Explorer shows A linked to F and D by portal-alpha.example. D links to E and B through 198.51.100.27. E and B both contain portal-beta.example."}
+
+As a control, select F’s object and fetch correlations for `192.0.2.40` alone. A is already on the canvas. The new event is C, a web capture six days earlier. Which sensor row places C there on 7 November?
+
+If a branch is missing, check the exact value in **Value Intelligence → Occurrences** and confirm access to all six events. A visible occurrence can lack a computed correlation. Use the source objects to finish the comparison.
 
 ### Update the case note
 
@@ -99,7 +120,7 @@ Add the following finding to A’s organisation-only note, citing the event UUID
 
 > The training sensor saw alpha at 198.51.100.27 on 6 November at 17:30 UTC (D) and beta there 14 hours 37 minutes later (E). At 08:04 UTC on 7 November it saw alpha at 192.0.2.40 (F), three minutes before the beta answer. The records support historical address reuse. Simultaneous use remains unresolved. Shared hosting or reassignment could explain the match.
 
-No sensor row places C there on 7 November. Keep B for the template comparison and stop the hosting investigation here. To reopen it, ask for observations of both names during the same interval from a sensor with known coverage. A gap between answers tells you nothing about when an address stopped being served.
+E falls inside B’s capture window of 08:05–08:20 UTC. No sensor row places C there on 7 November. Keep B for the template comparison and stop the hosting investigation here. To reopen it, ask for observations of both names during the same interval from a sensor with known coverage. A gap between answers tells you nothing about when an address stopped being served.
 
 ## Try it with the attachment reports
 
@@ -146,4 +167,6 @@ Now suppose a feed publishes an advisory the following day. Its rule cites a CVE
 
 ## Exercise and screenshot credits
 
-The three web captures and four MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.
+The four Pivot Explorer screenshots in the passive DNS exercise were captured on an isolated MISP 3.0.2 instance using the two training files above. Both imports used an administrator account and left all six events unpublished. The cards were expanded and arranged by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for more on the graph controls.
+
+The three web captures and four original MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.
