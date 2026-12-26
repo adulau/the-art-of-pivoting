@@ -51,10 +51,56 @@ There is an additional twist: when threat actors deliberately attempt to manipul
 
 The continued use of seemingly weak data points, like MurmurHash3 (MMH3) for favicons or even simple MD5[^collision-md5] file hashes, is justified when they are understood as correlation point rather than definitive attribution artifacts. The key is to integrate them strategically with strong data points within a structured pivoting workflow.
 
-![Illustration of mixed pivoting that combines strong correlations, such as SSH key fingerprints linking clear-web and Tor addresses, with weaker data points like Telegram channel name or favicon reuse. The view is taken from the AIL framework.](./img/ail-ssh-deanonimized.png)
-
 Weak data points are often the initial starting point for an investigation (e.g., A single alone MD5 hash from a security alert). They excel at quickly casting a wide net to find clusters of potentially related infrastructure or activity. Their low interest in threat intelligence practice and tendency for adversaries to ignore them make them ideal for the initial discovery phase.
 
 > :brain: If you design a Threat Intelligence database or storage model, be sure to include a schema that accommodates a diverse array of data points, including those categorized as weak data points (e.g., MMH3, MD5, cookie names). A robust model must treat all data points as correlatable objects, ensuring that initial investigations can effectively use high-volume, low-cost signals for breadth pivoting before confirming connections with high-fidelity, strong data points.
+
+### Compare two kinds of evidence in AIL {#ail-standalone}
+
+The help desk has saved an English service notice and a French edition. A third site hosts an archive. All three pages carry the same analytics identifier. Which two sites would you ask the administrator to compare first?
+
+![The SSH fingerprint connects the two portals. The analytics identifier extends the graph to a third site.](./img/ail-mixed.png){fig-alt="AIL correlation graph starting from a training SSH key. Alpha and beta connect to both the key and tracker. The archive connects only to the tracker."}
+
+In the **Mixed evidence** view, choose **Direct only**. The orange starting object is a synthetic SSH host key fingerprint. Two portals share it. Change **Correlation depth** to **3 steps**, choose **Apply** and follow the analytics identifier to the archive. A shared analytics setting could travel with a page template. Even a host key could travel with a cloned server image. Ask the administrator whether the portals share a deployment image before attributing them to the same operator.
+
+#### Reproduce the seven AIL views
+
+Use a fresh, dedicated [AIL Project Docker](https://github.com/ail-project/ail-project-docker) installation. The following commands start in the [book repository](https://github.com/adulau/the-art-of-pivoting) and assume Docker Compose v2.20 or newer with BuildKit, Python 3 and a Linux host with at least four CPUs and 16 GiB of RAM. The first build downloads the framework, its dependencies and model libraries.
+
+```bash
+git clone https://github.com/ail-project/ail-project-docker.git ../ail-book
+cd ../ail-book
+git checkout de95b531c06dd57aadfba95c08bce9aa9aad97d4
+docker compose up --build --wait --wait-timeout 420
+```
+
+Open `https://localhost:7000/login` on the Docker host. The installation generates its own certificate. Follow the [first-login instructions](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4#start-ail) in a private terminal and change the initial password. Return to the book directory and run the loader.
+
+```bash
+cd -
+python3 tools/ail-example.py ../ail-book
+```
+
+Append each printed path to `https://localhost:7000` in the same browser. Start with **Mixed evidence**. The other six views accompany the inventory chapter. To see the names under the graph, expand the bottom panel and select **Nodes**. Use **Columns** to keep **Object** and **Type** visible. The screenshots use a light canvas and manually arranged nodes. In **Image**, choose **Reveal** under **Image visibility** to check the label against the caption.
+
+The loader uses AIL’s Python object libraries inside the web container. It calculates DOM hashes from short HTML samples and decodes the book’s QR notices and barcode labels. It also supplies fictional hosting records, attachment reports and a previously generated image caption. It makes no requests to the example sites.
+
+Use the table to check your results on a fresh instance. Counts include the starting object. If a count differs, check the selected object types and depth before interpreting the extra matches.
+
+| View | Objects | What to check |
+|---|---:|---|
+| Mixed evidence | 5 | At three steps the archive appears. At one step it disappears. |
+| Page structure | 3 | Both translations share one DOM hash. |
+| Analytics | 4 | All three sites carry one identifier. |
+| Filename | 3 | Two reports mention `statement.pdf`. |
+| QR code | 3 | Two images encode the URL for advisory 17. |
+| Barcode | 3 | Two labels encode `NOTICE-17`. |
+| Image | 2 | One label links to its barcode. Check the caption against the visible text. |
+
+To stop the lab and keep its data in the Compose volumes, run the following from the book directory.
+
+```bash
+docker compose -f ../ail-book/compose.yaml stop
+```
 
 [^collision-md5]: [Fast Collision Attack on MD5](https://eprint.iacr.org/2006/104) presents an improved attack algorithm to find two-block collisions of the hash function MD5.

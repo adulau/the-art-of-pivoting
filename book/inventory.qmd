@@ -22,7 +22,7 @@ HTML content is an abundant but often underutilized source of correlation in thr
 
 This observation led to the development of the **dom-hash** algorithm.
 
-![Screenshot from the AIL framework showing the correlation of multiple Tor onion addresses using dom-hash.](./img/dom-hash.png)
+![In the [standalone AIL exercise](rethinking-pivoting.qmd#ail-standalone), the English and French pages share a sequence of HTML tags. The archive uses a paragraph in place of the heading and drops out.](./img/dom-hash.png){fig-alt="AIL connects the same DOM hash to portal-alpha.example and portal-beta.example."}
 
 ### Core Idea
 
@@ -169,7 +169,7 @@ Graphically encoded information—such as QR codes, barcodes, and similar visual
 
 Unlike traditional indicators, these data points are not expressed as text or network artifacts. They are embedded visually within images, screenshots, banners, or scanned documents. As a result, they are frequently ignored by automated collection pipelines and underestimated by analysts—precisely the conditions that make them valuable for pivoting.
 
-![Illustration of how a barcode reused across social network chat messages can be correlated using the AIL framework.](./img/barcode-cashout-correlation.png)
+![Two different labels yield the same Code 128 value, `NOTICE-17`. The match survives translation of the heading.](./img/ail-barcode.png){fig-alt="AIL shows a barcode object linked to the English and French label images."}
 
 ### Why Graphically Encoded Data Matters
 
@@ -191,7 +191,7 @@ QR codes are especially prevalent in modern threat activity. They are observed i
 - Ransomware leak sites and negotiation portals
 - Phishing pages designed for mobile users
 
-![Screenshot in AIL Framework showing the correlation of a QR code value containing a Tox address observed across multiple chat groups.](./img/qrcode.png)
+![Which of the [three notices](misp-lab.qmd#find-a-shared-advisory-in-three-qr-codes) point to advisory 17? AIL links the first two images by their decoded URL. The third points to advisory 18.](./img/qrcode.png){fig-alt="One QR payload links to two images. The later bulletin is absent."}
 
 From an analytical perspective, a QR code is not just an image—it is a container for structured data. Once decoded, it often reveals:
 
@@ -444,7 +444,7 @@ In these environments, filenames may encode:
 
 Such details often persist across platforms and time, making filenames useful for correlation when combined with other signals.
 
-![An AIL framework screenshot showing the reuse of an explicit filename across different social networks. The identification of the associated criminal activity is left as an exercise for the reader.](./img/filename.png)
+![The filename `statement.pdf` retrieves [reports 17 and 23](data-sources.qmd#did-the-same-attachment-appear-twice). Their digests differ. A filename pivot misses the renamed copy in report 31.](./img/filename.png){fig-alt="AIL links one filename to two stored reports."}
 
 ### Filenames as Pivot and Enrichment Data Points
 
@@ -515,11 +515,11 @@ Beyond explicit text, images also convey **semantic information**: objects, scen
 - Activities (e.g. transactions, configuration steps, negotiations)
 - Visual patterns or recurring elements
 
-In AIL, [this capability](https://ail-project.org/blog/2025/09/29/v6.5.released/) is implemented as a **local-only vision analysis**, ensuring that sensitive images—such as those collected from social networks, underground forums, or incident-related screenshots—are processed without external data sharing.
+AIL supports [local vision analysis](https://ail-project.org/blog/2025/09/29/v6.5.released/). Before using the words in a generated description as search terms, compare them with the image. What would you miss if you searched the following description for “barcode”?
 
-The resulting descriptions transform visual content into searchable and correlatable text, enabling analysts to pivot on keywords, objects, or inferred context rather than raw pixels.
+![The model describes a painting. The label reads “Service notice” and the barcode decodes to `NOTICE-17`.](./img/vision.png){fig-alt="AIL displays the caption a picture of a white and black painting above a service notice label with a barcode."}
 
-![A screenshot from the AIL framework illustrating vision-based analysis of an image, highlighting how extracted features and descriptions can be transformed into data points for indexing and correlation.](./img/vision.png)
+For this exercise we ran the [quantized ViT–GPT2 captioning model](https://huggingface.co/Xenova/vit-gpt2-image-captioning/tree/077550ae0729f9af280c9d885ea9b0380fc8e815) locally and saved its output. The loader imports that caption with the image. It needs no model server. Keep the model name with the description so another analyst can trace the error. Use the decoded value to find the second label.
 
 ### Pivoting with Image-Derived Data
 
@@ -560,7 +560,7 @@ Third-party analytics and tracking identifiers—such as Google Analytics (GA) t
 
 Many malicious websites, phishing kits, scam portals, and even ransomware-related infrastructure embed analytics code without fully considering its traceability. This creates durable links across deployments that otherwise appear fragmented or intentionally isolated.
 
-![A screenshot from the AIL framework illustrating the relationship between three onion addresses through a shared embedded identifier along with additional weak data points.](./img/gtracker-2.png)
+![The tracker `G-TRAINING17` groups all three sites. Compare this with the [SSH fingerprint](rethinking-pivoting.qmd#ail-standalone), which groups only the two portals.](./img/gtracker-2.png){fig-alt="An analytics identifier connects to alpha, beta and the archive in AIL."}
 
 ### Why Analytics Tracking IDs Matter
 
