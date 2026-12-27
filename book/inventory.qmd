@@ -22,7 +22,7 @@ HTML content is an abundant but often underutilized source of correlation in thr
 
 This observation led to the development of the **dom-hash** algorithm.
 
-![Screenshot from the AIL framework showing the correlation of multiple Tor onion addresses using dom-hash.](./img/dom-hash.png)
+![In the [standalone AIL exercise](rethinking-pivoting.qmd#ail-standalone), Delta Port and Delta Dispatch use a heading followed by a paragraph. Cairn Radio’s page has only a paragraph.](./img/dom-hash.png){fig-alt="The same DOM hash connects delta-port.example and delta-dispatch.example. The radio site is absent."}
 
 ### Core Idea
 
@@ -169,7 +169,7 @@ Graphically encoded information—such as QR codes, barcodes, and similar visual
 
 Unlike traditional indicators, these data points are not expressed as text or network artifacts. They are embedded visually within images, screenshots, banners, or scanned documents. As a result, they are frequently ignored by automated collection pipelines and underestimated by analysts—precisely the conditions that make them valuable for pivoting.
 
-![Illustration of how a barcode reused across social network chat messages can be correlated using the AIL framework.](./img/barcode-cashout-correlation.png)
+![Delta Dispatch and the Delta Port kiosk printed different labels for the North Pier display notice. AIL decodes both Code 128 barcodes to `DELTA-PORT-17`.](./img/ail-barcode.png){fig-alt="One Code 128 value links the image of dispatch 21 to the label at kiosk 22."}
 
 ### Why Graphically Encoded Data Matters
 
@@ -191,7 +191,9 @@ QR codes are especially prevalent in modern threat activity. They are observed i
 - Ransomware leak sites and negotiation portals
 - Phishing pages designed for mobile users
 
-![Screenshot in AIL Framework showing the correlation of a QR code value containing a Tox address observed across multiple chat groups.](./img/qrcode.png)
+![Dispatch 21 and kiosk 22 carry the same [notice card](ail-lab.qmd#ail-harbour-relays). The QR codes encode the text of the North Pier card. Dispatch 23 and panel 24 carry the South Pier card and fall outside this view.](./img/qrcode.png){fig-alt="AIL shows the QR payload Delta Port, North Pier display, Log 17 with two image neighbours."}
+
+The [MISP exercise](misp-lab.qmd#find-a-shared-advisory-in-three-qr-codes) uses a URL as the shared value. Here the payload is plain text. Which of the two pictures would you count as a second witness?
 
 From an analytical perspective, a QR code is not just an image—it is a container for structured data. Once decoded, it often reveals:
 
@@ -444,7 +446,9 @@ In these environments, filenames may encode:
 
 Such details often persist across platforms and time, making filenames useful for correlation when combined with other signals.
 
-![An AIL framework screenshot showing the reuse of an explicit filename across different social networks. The identification of the associated criminal activity is left as an exercise for the reader.](./img/filename.png)
+![Both Delta Dispatch notices use `delta-port.txt`. Read the records before deciding whether the files match.](./img/filename.png){fig-alt="AIL links delta-port.txt to delta-wire notice 21 and delta-tickets notice 23. One concerns the display and the other the printer."}
+
+Compare the [attachment reports](data-sources.qmd#did-the-same-attachment-appear-twice) with the Delta Port records. The kiosk saved the same card as dispatch 21 under `azure-ro-pax.txt`. A filename search for `delta-port.txt` misses that copy and returns dispatch 23 about the printer. The card text separates the two stories.
 
 ### Filenames as Pivot and Enrichment Data Points
 
@@ -515,11 +519,11 @@ Beyond explicit text, images also convey **semantic information**: objects, scen
 - Activities (e.g. transactions, configuration steps, negotiations)
 - Visual patterns or recurring elements
 
-In AIL, [this capability](https://ail-project.org/blog/2025/09/29/v6.5.released/) is implemented as a **local-only vision analysis**, ensuring that sensitive images—such as those collected from social networks, underground forums, or incident-related screenshots—are processed without external data sharing.
+AIL supports [local vision analysis](https://ail-project.org/blog/2025/09/29/v6.5.released/). Before using the words in a generated description as search terms, compare them with the image. What would you miss if you searched the following description for “barcode”?
 
-The resulting descriptions transform visual content into searchable and correlatable text, enabling analysts to pivot on keywords, objects, or inferred context rather than raw pixels.
+![The model suggests a hotel sign. The kiosk label reads “Delta Port” and “North Pier display”. The barcode decodes to `DELTA-PORT-17`.](./img/vision.png){fig-alt="AIL displays the caption a close up of a sign for a hotel above the Delta Port kiosk label and barcode."}
 
-![A screenshot from the AIL framework illustrating vision-based analysis of an image, highlighting how extracted features and descriptions can be transformed into data points for indexing and correlation.](./img/vision.png)
+For this exercise we ran the [quantized ViT–GPT2 captioning model](https://huggingface.co/Xenova/vit-gpt2-image-captioning/tree/077550ae0729f9af280c9d885ea9b0380fc8e815) locally and saved its output. The loader imports that caption with the image. It needs no model server. Keep the model name with the description so another analyst can trace the error. Use the decoded value to find the second label.
 
 ### Pivoting with Image-Derived Data
 
@@ -560,7 +564,7 @@ Third-party analytics and tracking identifiers—such as Google Analytics (GA) t
 
 Many malicious websites, phishing kits, scam portals, and even ransomware-related infrastructure embed analytics code without fully considering its traceability. This creates durable links across deployments that otherwise appear fragmented or intentionally isolated.
 
-![A screenshot from the AIL framework illustrating the relationship between three onion addresses through a shared embedded identifier along with additional weak data points.](./img/gtracker-2.png)
+![The tracker `G-NACRES0217` groups all three sites. Compare the [host key view](rethinking-pivoting.qmd#ail-standalone). Which site disappears when you use the key alone?](./img/gtracker-2.png){fig-alt="One analytics identifier connects Delta Port, Delta Dispatch and Cairn Radio in AIL."}
 
 ### Why Analytics Tracking IDs Matter
 
