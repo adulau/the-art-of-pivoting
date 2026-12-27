@@ -10,6 +10,7 @@ import sys
 
 def load_examples(images):
     import base64
+    import hashlib
     import io
     import os
     import sys
@@ -36,11 +37,11 @@ def load_examples(images):
 
     # Saved observations only. The key fingerprint and tracker are training values.
     key = SSHKeys.create("SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "ssh-ed25519")
-    tracker = GTrackers.create("G-TRAINING17")
+    tracker = GTrackers.create("G-NACRES0217")
     pages = [
-        ("portal-alpha.example", "<main><h1>Service notice</h1></main>"),
-        ("portal-beta.example", "<main><h1>Avis de service</h1></main>"),
-        ("shared-host.example", "<main><p>Archive</p></main>"),
+        ("delta-port.example", "<main><h1>Delta Port</h1><p>North Pier display</p></main>"),
+        ("delta-dispatch.example", "<main><h1>Delta Dispatch</h1><p>Service digest 18</p></main>"),
+        ("cairn-radio.example", "<main><p>Cairn Radio script 19</p></main>"),
     ]
     layouts = []
     for index, (host, html) in enumerate(pages):
@@ -59,49 +60,58 @@ def load_examples(images):
     show("Page structure", shared_layout, "dom-hash,domain")
     show("Analytics", tracker, "gtracker,domain")
 
-    reports = [
-        (17, "statement.pdf", "A"),
-        (23, "statement.pdf", "B"),
-        (31, "notice.pdf", "A"),
-    ]
-    for number, name, digest in reports:
-        report = Items.Item(f"pivot-book/2026/11/07/report-{number}.gz")
-        content = f"Training report {number}\nAttachment: {name}\nDigest label: {digest}\n".encode()
+    # The QR images carry the exact decoded notice texts from the Delta Port lab.
+    display = "Delta Port | North Pier display | Log 17"
+    printer = "Delta Port | South Pier printer | Log 20"
+    notices = {
+        "delta-wire": (21, "delta-port.txt", display),
+        "delta-port-kiosk": (22, "azure-ro-pax.txt", display),
+        "delta-tickets": (23, "delta-port.txt", printer),
+        "delta-port-panel": (24, "azure-ro-pax.txt", printer),
+    }
+
+    def load_image(name, kind, expected):
+        raw = base64.b64decode(images[name], validate=True)
+        with Image.open(io.BytesIO(raw)) as img:
+            codes = decode(img)
+        if len(codes) != 1 or (codes[0].type, codes[0].data) != (kind, expected.encode()):
+            raise ValueError(f"Unexpected code in {name}")
+        image = Images.create(raw)
+        image.update_daterange(date)
+        objects = QrCodes if kind == "QRCODE" else BarCodes
+        obj = objects.create(codes[0].data.decode(), image)
+        link(obj, image)
+        return image, obj
+
+    for source, (number, filename, card) in notices.items():
+        _, qr = load_image(f"{source}.png", "QRCODE", card)
+        # Model how each desk saved the card. The decoded ID covers the text alone.
+        report = Items.Item(f"{source}/2026/11/07/notice-{number}.gz")
+        digest = hashlib.sha1(card.encode()).hexdigest()
+        content = (
+            f"Delta Port notice {number}\nAttachment: {filename}\n"
+            f"Card: {card}\nDecoded ID: {digest}\n"
+        ).encode()
         if not report.exists():
             report.create(content)
         if report.get_content(r_type="bytes") != content:
             raise RuntimeError(f"Different content at {report.get_id()}")
-        filename = FilesNames.FileName(name)
-        link(filename, report)
-        if number == 17:
-            show("Filename", filename, "file-name,item")
+        attachment = FilesNames.FileName(filename)
+        link(attachment, report)
+        if number == 21:
+            show("Filename", attachment, "file-name,item")
+            show("QR code", qr, "qrcode,image")
 
-    for name, encoded in images.items():
-        raw = base64.b64decode(encoded)
-        code, = decode(Image.open(io.BytesIO(raw)))
-        value = code.data.decode()
-        if name.startswith("notice-"):
-            number = 18 if name == "notice-3-qr.png" else 17
-            expected = ("QRCODE", f"https://notices.example/advisories/{number}")
-        else:
-            expected = ("CODE128", "NOTICE-17")
-        if (code.type, value) != expected:
-            raise ValueError(f"Unexpected code in {name}")
-        image = Images.create(raw)
-        image.update_daterange(date)
-        codes = QrCodes if code.type == "QRCODE" else BarCodes
-        obj = codes.create(value, image)
-        link(obj, image)
-        if name == "notice-1-qr.png":
-            show("QR code", obj, "qrcode,image")
-        if name == "label-1.png":
-            show("Barcode", obj, "barcode,image")
-            # Recorded offline with the quantized Xenova/vit-gpt2-image-captioning model.
-            # Replay the actual output, including its error, without a model download.
-            image.add_description_model(
-                "vit-gpt2-image-captioning", "a picture of a white and black painting"
-            )
-            show("Image", image, "image,barcode")
+    load_image("label-1.png", "CODE128", "DELTA-PORT-17")
+    kiosk, barcode = load_image("label-2.png", "CODE128", "DELTA-PORT-17")
+    show("Barcode", barcode, "barcode,image")
+    # Replay the local ViT–GPT2 result only for the exact image that produced it.
+    if kiosk.get_id() != "9fb22099b9d0544ac2efb4a7153d4248e05cfe88bdcc031fefa7a0d44d8a86db":
+        raise ValueError("The kiosk label changed. Regenerate its caption.")
+    kiosk.add_description_model(
+        "vit-gpt2-image-captioning", "a close up of a sign for a hotel"
+    )
+    show("Image", kiosk, "image,barcode")
 
     for title, path in paths.items():
         print(f"{title}  {path}")
@@ -112,8 +122,10 @@ if __name__ == "__main__":
         sys.exit("Usage: python3 tools/ail-example.py /path/to/ail-project-docker")
     script = Path(__file__).resolve()
     book = script.parents[1] / "book"
-    files = [book / f"img/misp-3/notice-{i}-qr.png" for i in (1, 2, 3)]
-    files += [book / f"examples/ail/label-{i}.png" for i in (1, 2)]
+    files = [book / "examples/ail" / f"{stem}.png" for stem in (
+        "delta-wire", "delta-port-kiosk", "delta-tickets", "delta-port-panel",
+        "label-1", "label-2",
+    )]
     data = {p.name: base64.b64encode(p.read_bytes()).decode() for p in files}
     # Use the running web container's pinned AIL libraries and local configuration.
     program = inspect.getsource(load_examples) + (

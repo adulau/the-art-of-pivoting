@@ -57,11 +57,13 @@ Weak data points are often the initial starting point for an investigation (e.g.
 
 ### Compare two kinds of evidence in AIL {#ail-standalone}
 
-The help desk has saved an English service notice and a French edition. A third site hosts an archive. All three pages carry the same analytics identifier. Which two sites would you ask the administrator to compare first?
+A departures board at Delta Port went blank. Delta Dispatch picked up the report in digest 18 and Cairn Radio repeated it in script 19. Your editor has saved a page from each of the three sites. Do the links between the sites tell you who saw the board fail?
 
-![The SSH fingerprint connects the two portals. The analytics identifier extends the graph to a third site.](./img/ail-mixed.png){fig-alt="AIL correlation graph starting from a training SSH key. Alpha and beta connect to both the key and tracker. The archive connects only to the tracker."}
+![Delta Port and Delta Dispatch share a host key fingerprint. The analytics identifier also reaches Cairn Radio.](./img/ail-mixed.png){fig-alt="AIL graph with a shared SSH fingerprint on the left. Delta Port and Delta Dispatch lead to G-NACRES0217. Only the analytics identifier connects to Cairn Radio."}
 
-In the **Mixed evidence** view, choose **Direct only**. The orange starting object is a synthetic SSH host key fingerprint. Two portals share it. Change **Correlation depth** to **3 steps**, choose **Apply** and follow the analytics identifier to the archive. A shared analytics setting could travel with a page template. Even a host key could travel with a cloned server image. Ask the administrator whether the portals share a deployment image before attributing them to the same operator.
+In **Mixed evidence**, choose **Direct only**. The orange starting object is a fictional SSH host key fingerprint. Read the two domain names in **Nodes**. Change **Correlation depth** to **3 steps** and choose **Apply**. Which identifier brings `cairn-radio.example` into view?
+
+A copied page template could carry the analytics identifier to all three sites. A cloned server image could explain the shared host key. Ask the administrator how the pages were deployed. To count witnesses, follow the credits in the [Delta Port bulletins](ail-lab.qmd#ail-harbour) back to shift log 17.
 
 #### Reproduce the seven AIL views
 
@@ -71,7 +73,9 @@ Use a fresh, dedicated [AIL Project Docker](https://github.com/ail-project/ail-p
 git clone https://github.com/ail-project/ail-project-docker.git ../ail-book
 cd ../ail-book
 git checkout de95b531c06dd57aadfba95c08bce9aa9aad97d4
-docker compose up --build --wait --wait-timeout 420
+rev=d0f355109dd57ffe442c1b3e7252db734a746fcb
+docker compose build --build-arg AIL_REVISION="$rev" configure web
+docker compose up --no-build --wait --wait-timeout 420
 ```
 
 Open `https://localhost:7000/login` on the Docker host. The installation generates its own certificate. Follow the [first-login instructions](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4#start-ail) in a private terminal and change the initial password. Return to the book directory and run the loader.
@@ -81,26 +85,22 @@ cd -
 python3 tools/ail-example.py ../ail-book
 ```
 
-Append each printed path to `https://localhost:7000` in the same browser. Start with **Mixed evidence**. The other six views accompany the inventory chapter. To see the names under the graph, expand the bottom panel and select **Nodes**. Use **Columns** to keep **Object** and **Type** visible. The screenshots use a light canvas and manually arranged nodes. In **Image**, choose **Reveal** under **Image visibility** to check the label against the caption.
+Append each printed path to `https://localhost:7000` in the same browser. Start with **Mixed evidence**. The other six views accompany the inventory chapter. To see the names under the graph, expand the bottom panel and select **Nodes**. Use **Columns** to keep **Object** and **Type** visible. The screenshots use the dark canvas. To label a graph, pause **Physics**, drag the nodes apart and choose **Notes → Add Note**. The notes explain what each node represents. In **Image**, expand **Object details** and choose **Reveal** under **Image visibility** to read the kiosk label.
 
-The loader uses AIL’s Python object libraries inside the web container. It calculates DOM hashes from short HTML samples and decodes the book’s QR notices and barcode labels. It also supplies fictional hosting records, attachment reports and a previously generated image caption. It makes no requests to the example sites.
+This exercise adds fictional web records, attachment names and printed labels to the [Nacre newsroom story](ail-lab.qmd#ail-harbour-relays). The loader uses AIL’s object libraries in the web container. It calculates DOM hashes from saved HTML, decodes the six images in `book/examples/ail/` and imports one recorded caption. It never contacts the example sites. You can run it without submitting the eight bulletins.
 
 Use the table to check your results on a fresh instance. Counts include the starting object. If a count differs, check the selected object types and depth before interpreting the extra matches.
 
 | View | Objects | What to check |
 |---|---:|---|
-| Mixed evidence | 5 | At three steps the archive appears. At one step it disappears. |
-| Page structure | 3 | Both translations share one DOM hash. |
+| Mixed evidence | 5 | Cairn Radio appears at three steps and disappears at one. |
+| Page structure | 3 | Delta Port and Delta Dispatch share one DOM hash. |
 | Analytics | 4 | All three sites carry one identifier. |
-| Filename | 3 | Two reports mention `statement.pdf`. |
-| QR code | 3 | Two images encode the URL for advisory 17. |
-| Barcode | 3 | Two labels encode `NOTICE-17`. |
+| Filename | 3 | Dispatches 21 and 23 both use `delta-port.txt`. |
+| QR code | 3 | Dispatch 21 and kiosk 22 carry the same North Pier card. |
+| Barcode | 3 | Both labels encode `DELTA-PORT-17`. |
 | Image | 2 | One label links to its barcode. Check the caption against the visible text. |
 
-To stop the lab and keep its data in the Compose volumes, run the following from the book directory.
-
-```bash
-docker compose -f ../ail-book/compose.yaml stop
-```
+To keep the data, stop the lab from the book directory with `docker compose -f ../ail-book/compose.yaml stop`.
 
 [^collision-md5]: [Fast Collision Attack on MD5](https://eprint.iacr.org/2006/104) presents an improved attack algorithm to find two-block collisions of the hash function MD5.
