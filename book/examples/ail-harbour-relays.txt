@@ -1,4 +1,13 @@
-Harbour exercise for AIL Framework | Part 2
+Delta Port, Neruva Federation | Nacre | AIL Framework | Part 2
+Source key for the editor (leave this out of AIL)
+Delta Dispatch sends the wire and tickets notices. The kiosk and panel
+at Delta Port reprint cards for passengers. Find which reprint carries
+the North Pier card before updating the Azure Ro-Pax (S02) bulletin.
+Setting adapted from the MISP Project's Synthetic Exercise World
+https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+The pier reports and newsroom assignments were created for this exercise.
+
 Submit these four items AFTER the first four harbour bulletins.
 Use the name inside each pair of brackets as the Source. Paste only
 the lines below that heading, including the complete Base64 line.

@@ -6,23 +6,41 @@ format:
 
 # Practising a pivot in AIL Framework
 
-A departures board at North Pier went blank. By the time the morning radio bulletin aired, the harbour desk, a service digest and the radio team had all mentioned it. Your editor asks, *Can we say that three people saw the board fail?*
+You work for Delta Dispatch, a news agency in the Neruva Federation on [Nacre](misp-lab.qmd#nacre-explorer). At Delta Port, a departures board at North Pier went blank. The harbour desk, your service digest and Cairn Radio have all mentioned it. Your editor asks, *Can we say that three people saw the board fail?*
 
-You have four short texts. Use AIL to find which ones mention the display, how a printer at South Pier entered the story and how many witnesses you can cite. Write down your first estimate before opening the graph. In a [second round](#ail-harbour-relays), four more messages let you compare a shared username with a shared notice card.
+Passengers are asking about the Azure Ro-Pax ferry to Sound Harbor. Use the four bulletins to count the witnesses and decide what you can say about route S02. Write down your first estimate. In a [second round](#ail-harbour-relays), four more messages let you compare a shared username with a shared notice card.
 
-## Submit four separate items {#ail-harbour}
+![The Azure Ro-Pax route connects Delta Port in the Neruva Federation with Sound Harbor in Orinthia. Both pier reports come from the Delta Port end of the crossing.](img/ail-lab/delta-port.png){fig-alt="Regional map of Nacre. A dashed line marks ferry route S02 from Delta Port north to Sound Harbor. Beside it are the North Pier departures board, the South Pier ticket printer and the question of whether the ferry sailed."}
+
+### Before you open the graph
 
 ::: {.content-visible when-format="html"}
-[Download the harbour bulletins (plain text)](examples/ail-harbour.txt).
+[Download the Delta Port bulletins (plain text)](examples/ail-harbour.txt).
 :::
 
 ::: {.content-hidden when-format="html"}
-[Download the harbour bulletins (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour.txt).
+[Download the Delta Port bulletins (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour.txt).
 :::
+
+Read the four bulletins and trace S02 on the map. Imagine the departures board stays blank all morning but the ferry leaves on time. Which of the four bulletins would have to change? Keep that question beside your witness count.
+
+| Question for the editor | What to look for |
+|:---|:---|
+| Who saw the blank board? | A firsthand observation with a time and a place. |
+| Who repeated the story? | A credit to an earlier log, digest or script. |
+| Did the ferry sail? | A record of a departure at Delta Port or an arrival at Sound Harbor. |
+
+The map uses the MISP Project’s [Nacre atlas coordinates](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/geography/nacre.geojson) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It shows the scheduled route. The two piers are fictional additions for this exercise.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Submit four separate items {#ail-harbour}
 
 Use a standalone training instance with the submission and analysis workers running. The [setup at the end of this chapter](#ail-lab-setup) gives the tested AIL revision. All four texts are fictional. The two references follow the CVE naming pattern so that AIL can recognise them. They are invented labels for this exercise. Keep them out of operational feeds.
 
-1. Open the text file in an editor. In AIL, choose **Submit → Submit a text**.
+1. Read the source key at the top of the file. Leave it out of AIL. In AIL, choose **Submit → Submit a text**.
 2. Enter `harbour-desk` in **Source**. Copy the three lines from *Shift log 17* through `CVE-2099-4101.` into the text box. Leave the tags empty and choose **Submit Item**.
 3. Under **Submitted Items**, open the generated item link in a new tab. Keep it open for the comparison.
 4. Repeat for `harbour-roundup`, `harbour-radio` and `harbour-south`. Use the name inside each pair of brackets as the source. Paste only the text under that heading.
@@ -43,7 +61,7 @@ Open **Objects list → Nodes** below the graph. Read the start of each item ID.
 
 ![Two steps reveal three items and one shared reference. One item is the starting log.](img/ail-lab/two.png){fig-alt="The Nodes table lists CVE-2099-4101, harbour-desk, harbour-radio and harbour-roundup. South Pier is absent."}
 
-Return to the radio and digest tabs. Find the words that tell you where each writer got the story. Which of the two texts introduces a second reference?
+Return to the Cairn Radio script and the Delta Dispatch digest. Find the words that tell you where each writer got the story. Which of the two texts introduces a second reference?
 
 ## Why does South Pier appear?
 
@@ -71,7 +89,7 @@ For this question, count each item once per reference. Three items mention the d
 
 ## Save a finding another analyst can check
 
-Open **Investigations → Create Investigation**. Name the case *North Pier | How many witnesses?*, set **View Level** to **My Organisation** and choose **Ongoing** under **Analysis status**. Use **Description** to record your answer and the next check, then choose **Create Investigation**.
+Open **Investigations → Create Investigation**. Name the case *Delta Port | How many witnesses?*, set **View Level** to **My Organisation** and choose **Ongoing** under **Analysis status**. Use **Description** to record your answer and the next check, then choose **Create Investigation**.
 
 On each of the four item tabs, refresh the page, choose **Add to investigation**, select the case, enter a short **Comment** and choose **Add to Investigations**. Reopen the investigation and check that all four source names appear.
 
@@ -79,7 +97,7 @@ On each of the four item tabs, refresh the page, choose **Add to investigation**
 
 Compare your finding with this one.
 
-> Shift log 17 is the only firsthand account of the blank board. Digest 18 quotes it and script 19 repeats the digest. Log 20 concerns a printer at South Pier. Check the North Pier display log at 08:10 UTC.
+> Shift log 17 is the only firsthand account of the blank board. Delta Dispatch cites it in digest 18 and Cairn Radio repeats the digest. Log 20 concerns a printer at South Pier. All four reports could still be true if S02 left on time. Check the display log at 08:10 UTC and ask Delta Port for the sailing record.
 
 A device log could corroborate the fault. To claim a second witness, you would still need another person’s independent account. Compare this with [checking the origin of two reports in MISP](misp-lab.qmd#check-report-lineage).
 
@@ -89,14 +107,14 @@ A device log could corroborate the fault. To claim a second witness, you would s
 
 ## Does the same username mean the same message? {#ail-harbour-relays}
 
-Four more messages arrive. A dispatcher wants to know where the North Pier notice was reprinted. Two of the messages omit the incident reference entirely. Can you recover the reprint and rule out a different message that carries the same distribution name?
+Four more messages arrive. Your editor at Delta Dispatch wants to know where the North Pier notice was reprinted. Two of the messages omit the incident reference entirely. Can you recover the reprint and rule out a different message that carries the same distribution name?
 
 ::: {.content-visible when-format="html"}
-[Download the four follow-up messages (plain text)](examples/ail-harbour-relays.txt).
+[Download the four Delta Port follow-ups (plain text)](examples/ail-harbour-relays.txt).
 :::
 
 ::: {.content-hidden when-format="html"}
-[Download the four follow-up messages (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour-relays.txt).
+[Download the four Delta Port follow-ups (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour-relays.txt).
 :::
 
 Keep the first four items. Use **Submit a text** once each for `harbour-wire`, `harbour-kiosk`, `harbour-tickets` and `harbour-panel`. Paste the entire block under each heading. Keep the fictional `tg://` field as plain text and leave the final `=` on the Base64 line. You can complete the exercise without opening Telegram.
@@ -151,7 +169,24 @@ Add the four new items to your investigation. In the kiosk comment, record the m
 
 ![The investigation now holds eight items. The comments record both the matches and the reasons for excluding unrelated reports.](img/ail-lab/all-items.png){fig-alt="The eight rows include four new items tagged base64. The wire and kiosk comments identify the display card. Tickets and panel concern the printer."}
 
-> Kiosk 22 carries the same display card as dispatch 21. Both cite shift log 17. Dispatch 23 uses the same distribution name as dispatch 21 but carries the printer card. We found another copy of the display notice. The number of firsthand accounts remains one.
+> At Delta Port, kiosk 22 carries the same display card as dispatch 21. Both cite shift log 17. Dispatch 23 uses the same distribution name as dispatch 21 but carries the printer card. We found another copy of the display notice. The number of firsthand accounts remains one.
+
+### Who used the Delta Dispatch name? {#ail-port-clearance}
+
+Try the same source check on a separate case from Nacre’s [PN-04 · Port clearance](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-posts/README.md). On 8 February 2025, Ena Quill shared a notice on Tidefolio saying Delta Port had reopened. Start with her post in the table. Follow each share back to its source. How many independent reports support reopening? Who asked for verification?
+
+| Post | Account and platform | What the record says |
+|:---|:---|:---|
+| `PS-04-4` | Ena Quill on Tidefolio | Shares `PS-04-2`. |
+| `PS-04-3` | Kiri Vale on Inkrelay | Asks about the time and flags a missing bulletin number on `PS-04-1`. |
+| `PS-04-2` | Fenn Ori on Reedcast | Shares `PS-04-1`. |
+| `PS-04-1` | Delta Dispatch (`SR-04`) on Inkrelay | Claims notice H17 confirms reopening. |
+
+On 9 February, **Delta Dispatch** denied issuing the slip. In the [post register](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-posts/clusters/exercise-world-social-posts.json), find `PS-04-1` and the correction, `PS-04-5`. For each post, copy the `dest-uuid` of its `published-by` link. Look up that UUID in the [account register](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-media/clusters/exercise-world-social-media.json). Would you merge the accounts by name?
+
+Ena copied Fenn, who copied `SR-04`. That leaves one claim and no independent confirmation. Kiri questioned it. Estuary Bulletin Co issued the correction through `SN-10` on LumaLoop. Both accounts displayed the same name. Keep their IDs separate, just as you kept the two cards separate when the AIL username matched.
+
+The setting and comparison adapt the MISP Project’s [transport](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/transport/README.md), [media](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/media/README.md) and [social posts](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-posts/README.md) records from the [Synthetic Exercise World](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The eight AIL messages and newsroom assignments were created for this chapter.
 
 ::: {.content-visible when-format="typst"}
 {{< pagebreak >}}
