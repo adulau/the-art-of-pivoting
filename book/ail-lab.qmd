@@ -8,7 +8,7 @@ format:
 
 A departures board at North Pier went blank. By the time the morning radio bulletin aired, the harbour desk, a service digest and the radio team had all mentioned it. Your editor asks, *Can we say that three people saw the board fail?*
 
-You have four short texts. Use AIL to find which ones mention the display, how a printer at South Pier entered the story and how many witnesses you can cite. Write down your first estimate before opening the graph.
+You have four short texts. Use AIL to find which ones mention the display, how a printer at South Pier entered the story and how many witnesses you can cite. Write down your first estimate before opening the graph. In a [second round](#ail-harbour-relays), four more messages let you compare a shared username with a shared notice card.
 
 ## Submit four separate items {#ail-harbour}
 
@@ -87,6 +87,76 @@ A device log could corroborate the fault. To claim a second witness, you would s
 {{< pagebreak >}}
 :::
 
+## Does the same username mean the same message? {#ail-harbour-relays}
+
+Four more messages arrive. A dispatcher wants to know where the North Pier notice was reprinted. Two of the messages omit the incident reference entirely. Can you recover the reprint and rule out a different message that carries the same distribution name?
+
+::: {.content-visible when-format="html"}
+[Download the four follow-up messages (plain text)](examples/ail-harbour-relays.txt).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the four follow-up messages (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour-relays.txt).
+:::
+
+Keep the first four items. Use **Submit a text** once each for `harbour-wire`, `harbour-kiosk`, `harbour-tickets` and `harbour-panel`. Paste the entire block under each heading. Keep the fictional `tg://` field as plain text and leave the final `=` on the Base64 line. You can complete the exercise without opening Telegram.
+
+### Compare three routes out of one item
+
+Open **Correlations Graph** on `harbour-wire`. Expand **Direct correlations**. AIL found three objects in dispatch 21. The **CVE** identifies the subject, the **Username** comes from the distribution field and the **Decoded** object represents the bytes of a notice card. The identifier of the decoded object is the SHA-1 digest of those bytes.
+
+![Three direct correlations on the wire item. At two steps the graph already includes six items, counting the starting dispatch.](img/ail-lab/direct.png){fig-alt="The Direct correlations menu lists one CVE, one Decoded object and one Username. Select by type shows six items and one object of each other type."}
+
+The item page in this revision showed `ERROR` in the Telegram row’s **ID / Context** column. The username was visible under **Extracted Values**. The decoded card appeared in the graph even though the item table listed only the CVE and username. Check the three direct correlations before proceeding.
+
+1. Choose **2 steps**. Under **Include object types**, choose **Clear**, then select **Item** and **Decoded**. Choose **Apply** and open **Objects list → Nodes**. Which item shares the card whose ID begins with `1032573f`?
+2. Keep the same starting item and depth. Clear the type selection again, select **Item** and **Username**, then apply the filter. Which item replaces the first match? Read its text before deciding whether to include it.
+3. Repeat with **Item** and **CVE**. Compare the three other items with the original North Pier reports. Why is the kiosk missing?
+
+![Filtering for decoded content finds the kiosk, even though its text contains no incident reference.](img/ail-lab/decodednodes.png){fig-alt="The Nodes table contains the decoded object beginning 1032573f, harbour-kiosk and harbour-wire."}
+
+![Filtering for the distribution name instead finds the dispatch about the South Pier printer.](img/ail-lab/usernodes.png){fig-alt="The Nodes table contains the Telegram username ail_harbour_dispatch_training_2099, harbour-tickets and harbour-wire."}
+
+### Read the two cards
+
+Check what the cards say before treating a match as evidence. Run this short Python 3 example from the directory containing the second download. It reads the four padded Base64 lines in this file and prints their text locally.
+
+```python
+from base64 import b64decode
+from pathlib import Path
+
+for line in Path("ail-harbour-relays.txt").read_text().splitlines():
+    if line.startswith("[harbour-"):
+        source = line[1:-1]
+    if line.endswith("="):
+        print(source, b64decode(line, validate=True).decode())
+```
+
+| Decoded ID begins with | Card text | Sources |
+|:---|:---|:---|
+| `1032573f` | North Pier display \| Copy of shift log 17 | wire, kiosk |
+| `18a70400` | South Pier printer \| Copy of shift log 20 | tickets, panel |
+
+### Reconnect the branches
+
+Reopen **Correlations Graph** from `harbour-wire` to restore the default types. Choose **Custom… → 4 steps** and **Apply**. Look for **14 nodes** spanning eight items, two CVE references, two usernames and two decoded cards.
+
+![Start at the orange wire node. Follow the left column down to the kiosk, then compare the printer branch on the right. The green notes abbreviate the two usernames.](img/ail-lab/mixed.png){fig-alt="Wire and tickets share the dispatch username. Kiosk and panel share the passenger username. The display card joins wire to kiosk and the printer card joins tickets to panel. Above them, the digest links the two incident references."}
+
+Cover the top half of the graph. You can now get from the display dispatch to the printer dispatch without going through the digest. The shared dispatch name explains this second path. The passenger name also connects the two reprints. These distribution fields alone cannot establish authorship or delivery.
+
+Open **Edges** again. On the training instance, AIL listed 20 rows. Counting each item–object pair once, even when both directions appear, leaves **15 distinct links**. Seven connect items to CVE references, four to usernames and four to decoded cards.
+
+Add the four new items to your investigation. In the kiosk comment, record the matching card and its source. In the tickets comment, explain why the shared name led you away from the display story. Compare your revised finding with the example below.
+
+![The investigation now holds eight items. The comments record both the matches and the reasons for excluding unrelated reports.](img/ail-lab/all-items.png){fig-alt="The eight rows include four new items tagged base64. The wire and kiosk comments identify the display card. Tickets and panel concern the printer."}
+
+> Kiosk 22 carries the same display card as dispatch 21. Both cite shift log 17. Dispatch 23 uses the same distribution name as dispatch 21 but carries the printer card. We found another copy of the display notice. The number of firsthand accounts remains one.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
 ## Set up the training instance {#ail-lab-setup}
 
 The screenshots use [AIL Framework at revision `d0f3551`](https://github.com/ail-project/ail-framework/tree/d0f355109dd57ffe442c1b3e7252db734a746fcb) from 23 December 2026. The [AIL Project Docker](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4) checkout below pins an earlier revision by default. To build the version shown here, pass the framework revision to both image builds.
@@ -106,13 +176,14 @@ Follow the project’s [first login instructions](https://github.com/ail-project
 
 ### If the graph looks different
 
-Start by checking the item tabs. The desk, radio script and South Pier log should each have one extracted value. The digest should have two. A successful submission can appear before extraction finishes.
+For the first round, check the four original item tabs before adding the follow-up messages. The desk, radio script and South Pier log should each have one extracted value. The digest should have two. A successful submission can appear before extraction finishes.
 
 | What you see | What to check |
 |:---|:---|
 | An item has no matches | Refresh the item. Check that the identifier starts with uppercase `CVE-` and contains ordinary hyphens. Check the worker status with `docker compose ps`. |
 | The graph stops at the first identifier | Return to the desk item. Choose **2 steps** and **Apply**. Check that both `item` and `cve` are included under **Include object types**. |
 | South Pier appears after only two steps | Check the starting item. From the digest, both identifiers are one step away. Starting at the desk adds two steps to the printer path. |
+| A card is missing in the second round | Check **Direct correlations** on the wire item. Look for **Decoded**, then check that the entire Base64 line, including the final `=`, was submitted. |
 | The graph contains extra items | Compare the full item IDs and the texts. A second submission can give the same bulletin another ID. Count independent accounts from the wording. |
 
-To pause this standalone lab, run `docker compose stop` in the installation directory. Start it again with `docker compose up --no-build --wait --wait-timeout 420`. Reopen the investigation to recover the four items without submitting them again.
+To pause this standalone lab, run `docker compose stop` in the installation directory. Start it again with `docker compose up --no-build --wait --wait-timeout 420`. Reopen the investigation to recover the saved items without submitting them again.

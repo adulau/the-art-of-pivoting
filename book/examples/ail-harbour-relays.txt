@@ -1,0 +1,38 @@
+Harbour exercise for AIL Framework | Part 2
+Submit these four items AFTER the first four harbour bulletins.
+Use the name inside each pair of brackets as the Source. Paste only
+the lines below that heading, including the complete Base64 line.
+The references and Telegram-style fields are fictional training data.
+Keep them as plain text. Do not follow the links.
+
+[harbour-wire]
+Dispatch 21 | 09:20 UTC
+North Pier display follow-up for CVE-2099-4101.
+Distribution field
+tg://resolve?domain=ail_harbour_dispatch_training_2099
+Notice card (Base64)
+Tm9ydGggUGllciBkaXNwbGF5IHwgQ29weSBvZiBzaGlmdCBsb2cgMTc=
+
+[harbour-kiosk]
+Kiosk 22 | 09:25 UTC
+Reprint the enclosed card on the passenger screen.
+Distribution field
+tg://resolve?domain=ail_harbour_passenger_training_2099
+Notice card (Base64)
+Tm9ydGggUGllciBkaXNwbGF5IHwgQ29weSBvZiBzaGlmdCBsb2cgMTc=
+
+[harbour-tickets]
+Dispatch 23 | 09:30 UTC
+South Pier printer follow-up for CVE-2099-4102.
+Distribution field
+tg://resolve?domain=ail_harbour_dispatch_training_2099
+Notice card (Base64)
+U291dGggUGllciBwcmludGVyIHwgQ29weSBvZiBzaGlmdCBsb2cgMjA=
+
+[harbour-panel]
+Panel 24 | 09:35 UTC
+Repeat the attached notice at the ticket counter.
+Distribution field
+tg://resolve?domain=ail_harbour_passenger_training_2099
+Notice card (Base64)
+U291dGggUGllciBwcmludGVyIHwgQ29weSBvZiBzaGlmdCBsb2cgMjA=
