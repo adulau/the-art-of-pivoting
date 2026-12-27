@@ -50,6 +50,7 @@ book:
     - inventory.qmd
     - validating-correlation.qmd
     - misp-lab.qmd
+    - ail-lab.qmd
     - origin.qmd
     - license.qmd
 
