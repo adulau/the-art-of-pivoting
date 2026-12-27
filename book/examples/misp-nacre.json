@@ -1,0 +1,2126 @@
+{
+  "response": [
+    {
+      "Event": {
+        "uuid": "e79a13f2-5472-5ca8-8040-8ff87aaf07bf",
+        "info": "[EXERCISE] Nacre · Who targets NovaCore?",
+        "date": "2026-11-20",
+        "distribution": "0",
+        "threat_level_id": "4",
+        "analysis": "1",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "e6aee13a-f629-5a0e-a7d9-df060be5d3cf",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / cb97ba71-e477-4acb-9470-10f3e6c9e1a9",
+            "Attribute": [
+              {
+                "uuid": "d2682b5a-9cc2-5828-8e5d-a4fa24161c34",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Asterin Union",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "21bebf54-700f-5a4c-beec-cdc0f094684f",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / e4cd09cc-7be7-46ef-8989-5b9a812b49fe",
+            "Attribute": [
+              {
+                "uuid": "39d0e27b-c3db-5d13-83de-06584196eaeb",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Velkar Republic",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "6ad24a28-a6d1-55fb-9d9a-8f664c221308",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / 74d2286a-1b87-4984-8dd1-c5bd466ecca5",
+            "Attribute": [
+              {
+                "uuid": "3f65299d-f87a-59cc-97bf-ef9c7629a3e5",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Orinthia",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "31d5bcea-f0b0-5725-bf79-3c8ce0510613",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / 4a600b9f-b843-446f-a234-415aded47e1b",
+            "Attribute": [
+              {
+                "uuid": "64e58254-e3fe-575b-891f-dc95f1aa5014",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Caelum Protectorate",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "40b8c9c3-c5b0-5d39-95b9-a3580e8e4bad",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / cfe1b22e-38b5-4077-bb90-b2bc5fedb965",
+            "Attribute": [
+              {
+                "uuid": "6d266413-a9b3-52db-8d2b-97ae6274e350",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Neruva Federation",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "ac435e99-9584-5dd7-a0ad-1dde9943ebaa",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / 970fd807-b09e-4379-9a44-bebc5d0b9869",
+            "Attribute": [
+              {
+                "uuid": "7371f95f-4945-532f-9e63-1b1d693efa60",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Thyros Commonwealth",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "b63b6376-12c7-585b-a66e-6c67ff9719bf",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / 1e875520-fb3e-4d26-a982-44a5fb7f9375",
+            "Attribute": [
+              {
+                "uuid": "bc97b4d9-a169-5cc3-a061-1235271b989c",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Ilyndor",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "19b3a627-c56b-5fb6-8811-67c1a1c31f0d",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / 91f273f8-66c0-446f-bdb2-4233fd0c55ef",
+            "Attribute": [
+              {
+                "uuid": "3c83a4a3-24ea-534c-85c3-c267e85646f3",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Brinax Collective",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "5230fbdf-8493-562c-a058-fd6ff0ae9bec",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / c4be7f53-6d08-4472-8480-49ccb7946e78",
+            "Attribute": [
+              {
+                "uuid": "b98866e5-c28f-5d49-bd98-37b91ba58645",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Soreth Dominion",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "2fd81837-a3bf-5df6-9333-dc5ca38c0191",
+            "name": "geolocation",
+            "meta-category": "misc",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / country / 54670ad5-49fe-4d0c-8a81-84b06a8b5050",
+            "Attribute": [
+              {
+                "uuid": "a28eeb66-c608-57b7-bdb0-fafd7b34b17c",
+                "type": "text",
+                "object_relation": "country",
+                "category": "Other",
+                "value": "Quenari League",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "df30b301-6622-5a93-bf1d-affe11078026",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / e3d6ab68-ad7b-4deb-9c0d-c0250013d1bb",
+            "Attribute": [
+              {
+                "uuid": "f2a7eefa-dba3-5021-93f2-81c11174cd51",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "NovaCore Systems",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "07dbee4a-0ad8-5048-804c-5183424b7b78",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / df601e63-1a5f-4cec-a071-152f1c62f310",
+            "Attribute": [
+              {
+                "uuid": "39546356-6c5d-5970-a6ea-13afb9621d6e",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "HelixCore Group",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "4d774479-f504-574c-a25d-30f269eea8e2",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 7477aeca-f4ba-4d9c-a261-7e5609033ad6",
+            "Attribute": [
+              {
+                "uuid": "45724c5e-7382-5a87-b043-87755ec9f808",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "IronCore Dynamics",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "12ce4f43-f371-5adf-bf7c-5940943d08db",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 2531f94d-d514-4530-b4eb-35fce204aa36",
+            "Attribute": [
+              {
+                "uuid": "51e585ce-e41d-5ee3-8b4f-acc149ce977b",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "BlueBridge Networks",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "c627b8a9-48da-5d7b-9765-15f22df31e54",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / d688f826-d566-41c9-99af-16574aa05921",
+            "Attribute": [
+              {
+                "uuid": "e8d68fe2-ff69-5ce4-931f-f55f99aead7d",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "SkyBridge Labs",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "984614fb-8654-5488-b459-af9af538046c",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 8d018f2a-03c2-4467-8b4e-14ee2ea33df8",
+            "Attribute": [
+              {
+                "uuid": "04d7dc78-5832-5c80-b87e-61f1cc3737fd",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "VertexBridge Systems",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "203e07c2-c4fb-59bc-ab12-2b51df94f9e0",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 5196ad35-99b3-41fd-bb4a-286bf08adc4c",
+            "Attribute": [
+              {
+                "uuid": "40427b8b-a27b-57af-b10d-622632a49728",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "CinderHarbor Group",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "2661f2d5-f916-563e-8102-1c6a5a4efe41",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / d3631b81-e8b1-473c-bd9e-d2daf003a467",
+            "Attribute": [
+              {
+                "uuid": "27768873-bb9f-5e4d-9541-2088d05dbd7a",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "AuroraHarbor Dynamics",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "543b7094-8d53-5c3f-aed7-51c544741530",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / f68c4a8e-beff-4666-8c85-78deb549088e",
+            "Attribute": [
+              {
+                "uuid": "74242b16-c91b-5989-afd5-e1c05e00d6eb",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "DeltaHarbor Networks",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "2671a979-6d38-53bd-b6d7-20c9719ac3ff",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / f0ca111f-53b1-491f-9c3e-f8ef6a83e974",
+            "Attribute": [
+              {
+                "uuid": "fae7a4be-4916-5814-ab63-478f1606f84c",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "QuantumMatrix Labs",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "f6a97095-7262-57e8-ac6a-f57a8cc4f65a",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / ba6c4261-b74f-4e36-ba47-9af4ad63bfd4",
+            "Attribute": [
+              {
+                "uuid": "4a67068f-9e40-57d5-a04d-485622b4b091",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "NovaMatrix Systems",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "77cc9696-979a-5db7-94ec-757f0b629058",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 8cccd3e0-3ade-48c8-83b9-b09523ddec00",
+            "Attribute": [
+              {
+                "uuid": "72b390ad-1770-5a17-afaf-c790b1364fdc",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "HelixMatrix Group",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "c40993bc-f664-5194-9a11-fa24cdf7ca04",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 2da913d9-d380-4461-9acd-44f67178589a",
+            "Attribute": [
+              {
+                "uuid": "cf2eca4c-7ad1-5f7c-8096-ba59604a05e4",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "IronPulse Dynamics",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "69dbe800-40c7-570a-9801-32ecde1bca98",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 0bbd45b1-a029-4497-8d93-9df82ca4b8c3",
+            "Attribute": [
+              {
+                "uuid": "560dbc7e-83f6-5a8b-b435-e7f056ee1e91",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "BluePulse Networks",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "8b84bf4e-78b8-5a63-855a-49d7c67735fa",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / de2e6bc9-64df-4b7b-8c10-698aed474d2c",
+            "Attribute": [
+              {
+                "uuid": "bd4f7c73-a306-5c68-96aa-1c8a9cc0eafe",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "SkyPulse Labs",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "8a332bb9-4d75-5b6d-b2ef-34553ce86047",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / bbac3990-2ae8-4872-a24a-2d9bf3a44086",
+            "Attribute": [
+              {
+                "uuid": "857e3b38-3f70-5302-bc3a-9e0af805009f",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "VertexFoundry Systems",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "c8737572-a002-5aba-a469-95fa7021dba2",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 6c295716-28f9-485e-af6f-0619677d9e37",
+            "Attribute": [
+              {
+                "uuid": "f20dc7c4-bfa8-594d-a674-8b865f674d57",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "CinderFoundry Group",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "b16dc53a-eda7-5d07-9f16-c164fc6a0621",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 10ed09dc-bd53-466a-bfc5-c47c65c75141",
+            "Attribute": [
+              {
+                "uuid": "a35dc7c3-a145-5612-81a7-dda8f6cf9919",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "AuroraFoundry Dynamics",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "c32aa072-7e91-549d-b861-c5255ac58f65",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 47a8428c-1427-4eb2-b7a6-6f4f40b69ed1",
+            "Attribute": [
+              {
+                "uuid": "246fc7e1-f1ba-56df-80d6-1a42ef45fb9b",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "DeltaNimbus Networks",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "273f5f17-ebfb-5adf-9903-f81b9a381fda",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 412eadf8-d9ff-414f-8001-9635322d4bd9",
+            "Attribute": [
+              {
+                "uuid": "3881a68e-19fd-5221-a8f5-93383cafaba0",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "QuantumNimbus Labs",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "c62aa3c8-7fb3-543b-bf1d-e3c200bff85b",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 93130c22-9361-405b-a91e-de5bd1c2e718",
+            "Attribute": [
+              {
+                "uuid": "577a61b4-d702-5fc1-8c28-ac4d1cd3377e",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "NovaNimbus Systems",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "77794d04-9fc4-538e-919e-66b9be51e452",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 28daddab-1f7e-4116-a8ce-285dd3bb2a8d",
+            "Attribute": [
+              {
+                "uuid": "d4057268-eb9b-59fa-b27f-2a9ba2c89892",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "HelixForge Group",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "1b95a61d-5e6c-5e71-9884-b57a9101183b",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 40e99f1c-44aa-4ae1-9b57-f3ee963d6a91",
+            "Attribute": [
+              {
+                "uuid": "a7734ae6-e629-57eb-b6a3-89ff9a54a553",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "IronForge Dynamics",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "5a8f9a7a-7d0d-52d4-ab5f-bcaa417040b0",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / fdc855e6-4827-4f80-84f6-eafd7687aed5",
+            "Attribute": [
+              {
+                "uuid": "052f556a-4ef6-5703-8e68-c8046a8f992c",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "BlueForge Networks",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "e5b6decc-a46e-59eb-9457-97d0fc5141f5",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / a72d657f-b242-4b6b-ab31-1aa15bff4c4f",
+            "Attribute": [
+              {
+                "uuid": "5991dbb2-b8b2-56a7-935d-f142e8965e44",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "SkyLattice Labs",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "0b3e4046-6213-55d4-bdd4-583fa601e22b",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 5b8a3c47-d6d4-470d-bca3-de2ef41391c9",
+            "Attribute": [
+              {
+                "uuid": "669d5334-e75d-5600-a43d-493c213b1dcc",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "VertexLattice Systems",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "f7809f7a-e25b-54f0-bc27-64ce588f2531",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / d7748db1-8949-456f-a3b3-1072c6baacc3",
+            "Attribute": [
+              {
+                "uuid": "281f3a9b-7520-5321-be50-1842452883fa",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "CinderLattice Group",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "b30965d8-c9c2-50fb-b42a-a25e2668d195",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / 5621dc5a-ba38-45b7-93c6-40c19c9b0b4c",
+            "Attribute": [
+              {
+                "uuid": "0f375bc2-f5a1-51bc-82a0-8d20226e0592",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "AuroraBeacon Dynamics",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "c2f1500a-753f-5d06-9074-89961347155b",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / a8685ecb-33cc-4f6a-850d-7b3e7ff21be6",
+            "Attribute": [
+              {
+                "uuid": "a8e17ee3-69de-5915-9de7-50c17e2d632d",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "DeltaBeacon Networks",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "f006c091-8c34-5606-b7b9-62aa839eb035",
+            "name": "organization",
+            "meta-category": "misc",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / company / f869e852-7648-4066-a0dc-ed743e11aa05",
+            "Attribute": [
+              {
+                "uuid": "8a70e458-39ab-5487-900a-89bcd77b4512",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "QuantumBeacon Labs",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "9fc4bea9-0432-5e48-b4fb-2983c19922e8",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 6c922d71-43e3-40c4-a1ea-85929f0c2f1a",
+            "Attribute": [
+              {
+                "uuid": "96016c77-65b4-5339-b11e-5e1264e10dff",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-700 Obsidian Jackal",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "c720659e-fabe-52c1-9305-a8b0bd9346d5",
+                "object_uuid": "9fc4bea9-0432-5e48-b4fb-2983c19922e8",
+                "referenced_uuid": "df30b301-6622-5a93-bf1d-affe11078026",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "976493da-9593-5389-8232-96ca6154cade",
+                "object_uuid": "9fc4bea9-0432-5e48-b4fb-2983c19922e8",
+                "referenced_uuid": "f6a97095-7262-57e8-ac6a-f57a8cc4f65a",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "a00945b9-b94a-5f9f-ab2a-74e7d3ac904f",
+                "object_uuid": "9fc4bea9-0432-5e48-b4fb-2983c19922e8",
+                "referenced_uuid": "c62aa3c8-7fb3-543b-bf1d-e3c200bff85b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "f579ac03-b87f-5d39-b74c-08449fb532ac",
+                "object_uuid": "9fc4bea9-0432-5e48-b4fb-2983c19922e8",
+                "referenced_uuid": "e6aee13a-f629-5a0e-a7d9-df060be5d3cf",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "fcedf241-6ee6-5928-b65e-49d064cbe6e4",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / e8b1ce9a-128c-4546-907d-02178fc72e49",
+            "Attribute": [
+              {
+                "uuid": "bd66c87f-41f7-5a9c-971f-b3ebb5077b72",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-701 Silver Mantis",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "a811f7d0-4be9-59ee-beb0-931fdb3c2838",
+                "object_uuid": "fcedf241-6ee6-5928-b65e-49d064cbe6e4",
+                "referenced_uuid": "07dbee4a-0ad8-5048-804c-5183424b7b78",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "5826a346-43aa-5db9-aa7c-02f3be058e04",
+                "object_uuid": "fcedf241-6ee6-5928-b65e-49d064cbe6e4",
+                "referenced_uuid": "77cc9696-979a-5db7-94ec-757f0b629058",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "acba0f60-b8f5-5083-b099-cb576115903e",
+                "object_uuid": "fcedf241-6ee6-5928-b65e-49d064cbe6e4",
+                "referenced_uuid": "77794d04-9fc4-538e-919e-66b9be51e452",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "a1e95dec-a372-58fb-84fe-44e0da8eb7f3",
+                "object_uuid": "fcedf241-6ee6-5928-b65e-49d064cbe6e4",
+                "referenced_uuid": "21bebf54-700f-5a4c-beec-cdc0f094684f",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "d750be5d-9df2-539b-9410-fb9b176bc7f9",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 8ea5ed6e-8753-4150-946f-157b3bf49bc0",
+            "Attribute": [
+              {
+                "uuid": "5aad5cbb-28e5-543b-8643-32db79c07f9d",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-702 Crimson Rook",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "54346925-8b63-5836-8dbf-a1bd1024b80a",
+                "object_uuid": "d750be5d-9df2-539b-9410-fb9b176bc7f9",
+                "referenced_uuid": "4d774479-f504-574c-a25d-30f269eea8e2",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "86570446-bba9-5329-a3a6-eba5f5cf93f8",
+                "object_uuid": "d750be5d-9df2-539b-9410-fb9b176bc7f9",
+                "referenced_uuid": "c40993bc-f664-5194-9a11-fa24cdf7ca04",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "1c87635a-31f0-55b8-93bc-624b6baece62",
+                "object_uuid": "d750be5d-9df2-539b-9410-fb9b176bc7f9",
+                "referenced_uuid": "1b95a61d-5e6c-5e71-9884-b57a9101183b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "9c715f71-8a6a-5534-8745-208f3f846b9c",
+                "object_uuid": "d750be5d-9df2-539b-9410-fb9b176bc7f9",
+                "referenced_uuid": "6ad24a28-a6d1-55fb-9d9a-8f664c221308",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "6c9e32aa-6001-5043-8b5f-c574392dc19a",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 56eb0bfc-4fe4-4fbc-bd0d-9e26a87e1217",
+            "Attribute": [
+              {
+                "uuid": "255b90d8-4107-5b47-89b8-a8bcb403889a",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-703 Violet Hydra",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "a04d4ffd-184b-5890-a372-221f8b5e1960",
+                "object_uuid": "6c9e32aa-6001-5043-8b5f-c574392dc19a",
+                "referenced_uuid": "12ce4f43-f371-5adf-bf7c-5940943d08db",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "dd7a0336-965c-5f89-a414-3335dad2bfdc",
+                "object_uuid": "6c9e32aa-6001-5043-8b5f-c574392dc19a",
+                "referenced_uuid": "69dbe800-40c7-570a-9801-32ecde1bca98",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "2735978e-421c-509a-a850-0e16432d94c7",
+                "object_uuid": "6c9e32aa-6001-5043-8b5f-c574392dc19a",
+                "referenced_uuid": "5a8f9a7a-7d0d-52d4-ab5f-bcaa417040b0",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "7a3376ce-97e5-51b5-b9d4-68d5523895ea",
+                "object_uuid": "6c9e32aa-6001-5043-8b5f-c574392dc19a",
+                "referenced_uuid": "31d5bcea-f0b0-5725-bf79-3c8ce0510613",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "44868e60-c4d3-5b47-8f84-a49398e1c165",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 716458aa-8ba1-4a82-9783-926381bfeb43",
+            "Attribute": [
+              {
+                "uuid": "74b9f390-0e02-5f96-b7e5-09558c872f13",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-704 Amber Drift",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "6dcc58ec-0b97-599f-9221-25ec0abf4aa9",
+                "object_uuid": "44868e60-c4d3-5b47-8f84-a49398e1c165",
+                "referenced_uuid": "c627b8a9-48da-5d7b-9765-15f22df31e54",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "88e3f929-3d18-57fa-9a44-d6fc410382cf",
+                "object_uuid": "44868e60-c4d3-5b47-8f84-a49398e1c165",
+                "referenced_uuid": "8b84bf4e-78b8-5a63-855a-49d7c67735fa",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "67ec6100-a8dd-5fe9-8fdb-1e955da3716d",
+                "object_uuid": "44868e60-c4d3-5b47-8f84-a49398e1c165",
+                "referenced_uuid": "e5b6decc-a46e-59eb-9457-97d0fc5141f5",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "bd59b305-e6a0-510b-993a-a7f6c43fae56",
+                "object_uuid": "44868e60-c4d3-5b47-8f84-a49398e1c165",
+                "referenced_uuid": "40b8c9c3-c5b0-5d39-95b9-a3580e8e4bad",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "e4b98f94-286e-5037-8030-d5b127b0f392",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / cfecc787-5ee0-4786-a285-dc3c7919e7a0",
+            "Attribute": [
+              {
+                "uuid": "74dd963f-7d41-577d-9ee8-0eabac16f679",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-705 Cobalt Jackal",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "985bfbc0-634c-5722-b6a8-f6e7e535b719",
+                "object_uuid": "e4b98f94-286e-5037-8030-d5b127b0f392",
+                "referenced_uuid": "984614fb-8654-5488-b459-af9af538046c",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "c6874a94-10df-5004-a3dd-b442f2867d02",
+                "object_uuid": "e4b98f94-286e-5037-8030-d5b127b0f392",
+                "referenced_uuid": "8a332bb9-4d75-5b6d-b2ef-34553ce86047",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "3a48e427-8e4c-5386-a490-a11cb3b1c85f",
+                "object_uuid": "e4b98f94-286e-5037-8030-d5b127b0f392",
+                "referenced_uuid": "0b3e4046-6213-55d4-bdd4-583fa601e22b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "3d808b3a-df5a-53ce-ad70-f67707cbcda4",
+                "object_uuid": "e4b98f94-286e-5037-8030-d5b127b0f392",
+                "referenced_uuid": "ac435e99-9584-5dd7-a0ad-1dde9943ebaa",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "f7f1e96a-b7f2-5876-b719-cf1fe1f03117",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 10170ce4-b93c-48e0-84a5-a32f7e6818be",
+            "Attribute": [
+              {
+                "uuid": "eb5871f4-c9b5-57aa-9d45-3bae4395c585",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-706 Onyx Mantis",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "04614399-9dc8-530f-9af4-5f06304c2b1c",
+                "object_uuid": "f7f1e96a-b7f2-5876-b719-cf1fe1f03117",
+                "referenced_uuid": "203e07c2-c4fb-59bc-ab12-2b51df94f9e0",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "563bac63-1ce0-568b-b23d-5c5b9dd432fd",
+                "object_uuid": "f7f1e96a-b7f2-5876-b719-cf1fe1f03117",
+                "referenced_uuid": "c8737572-a002-5aba-a469-95fa7021dba2",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "c9c8cceb-36f0-59d3-9fd0-9dddba6c76c4",
+                "object_uuid": "f7f1e96a-b7f2-5876-b719-cf1fe1f03117",
+                "referenced_uuid": "f7809f7a-e25b-54f0-bc27-64ce588f2531",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "742feaf0-f860-58f5-a464-20730252acf5",
+                "object_uuid": "f7f1e96a-b7f2-5876-b719-cf1fe1f03117",
+                "referenced_uuid": "b63b6376-12c7-585b-a66e-6c67ff9719bf",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "4433b0a0-5257-5918-a094-12f02f0de572",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 7a6197e0-ee8f-4e21-ba48-ce0a42f67856",
+            "Attribute": [
+              {
+                "uuid": "b35230ba-fd41-5dcd-8c8f-767e035ec5c9",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-707 Ivory Rook",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "b3ca9a75-b875-55e7-adc8-a4c662c2d270",
+                "object_uuid": "4433b0a0-5257-5918-a094-12f02f0de572",
+                "referenced_uuid": "2661f2d5-f916-563e-8102-1c6a5a4efe41",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "59e5c334-1318-57fc-bb45-aa339fbf45a9",
+                "object_uuid": "4433b0a0-5257-5918-a094-12f02f0de572",
+                "referenced_uuid": "b16dc53a-eda7-5d07-9f16-c164fc6a0621",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "3de8719a-0511-533d-8633-74991a884d0e",
+                "object_uuid": "4433b0a0-5257-5918-a094-12f02f0de572",
+                "referenced_uuid": "b30965d8-c9c2-50fb-b42a-a25e2668d195",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "23edca61-896b-51ac-bcd6-e84e8b0a6139",
+                "object_uuid": "4433b0a0-5257-5918-a094-12f02f0de572",
+                "referenced_uuid": "19b3a627-c56b-5fb6-8811-67c1a1c31f0d",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "73b7dac2-f434-5681-8cf7-94681bf16eb5",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / fd0dcf97-33f4-47d7-84c7-9a1559929f3e",
+            "Attribute": [
+              {
+                "uuid": "7390f670-1b7a-5838-863a-23d510f2a2bd",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-708 Sable Hydra",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "4b2764d7-de7f-59a1-be31-791ec51c7a2e",
+                "object_uuid": "73b7dac2-f434-5681-8cf7-94681bf16eb5",
+                "referenced_uuid": "543b7094-8d53-5c3f-aed7-51c544741530",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "8832a44e-8d64-5385-b04c-d801a4c76288",
+                "object_uuid": "73b7dac2-f434-5681-8cf7-94681bf16eb5",
+                "referenced_uuid": "c32aa072-7e91-549d-b861-c5255ac58f65",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "f6285368-b526-5f71-99d6-51c091b2089a",
+                "object_uuid": "73b7dac2-f434-5681-8cf7-94681bf16eb5",
+                "referenced_uuid": "c2f1500a-753f-5d06-9074-89961347155b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "90d07e0c-cbae-5fc3-b040-bbfaf63cdf76",
+                "object_uuid": "73b7dac2-f434-5681-8cf7-94681bf16eb5",
+                "referenced_uuid": "5230fbdf-8493-562c-a058-fd6ff0ae9bec",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "6499443f-ec9e-564d-8380-030f0a31f0ea",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / f3d700cb-3106-46d6-8d3d-a7b6da24d107",
+            "Attribute": [
+              {
+                "uuid": "7af6c270-a126-5b4e-b92a-79f31eb95680",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-709 Copper Drift",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "f6fafc24-fb1d-5a69-bc03-3429719b5669",
+                "object_uuid": "6499443f-ec9e-564d-8380-030f0a31f0ea",
+                "referenced_uuid": "2671a979-6d38-53bd-b6d7-20c9719ac3ff",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "360a8921-6120-521d-848e-ea6bf6a6729b",
+                "object_uuid": "6499443f-ec9e-564d-8380-030f0a31f0ea",
+                "referenced_uuid": "273f5f17-ebfb-5adf-9903-f81b9a381fda",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "dd7993cf-2af9-5bc4-8db6-ba8f17b5fc13",
+                "object_uuid": "6499443f-ec9e-564d-8380-030f0a31f0ea",
+                "referenced_uuid": "f006c091-8c34-5606-b7b9-62aa839eb035",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "98a1e69d-a8c5-56bc-a027-15399eb0577c",
+                "object_uuid": "6499443f-ec9e-564d-8380-030f0a31f0ea",
+                "referenced_uuid": "2fd81837-a3bf-5df6-9333-dc5ca38c0191",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "91ad272c-d983-59fb-9755-db53534216d1",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / e69c8045-5c58-4c57-adca-050f8bfe6d9b",
+            "Attribute": [
+              {
+                "uuid": "b5a89bfd-d2b1-5617-8315-f27369faf5dd",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-710 Obsidian Jackal",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "da0d78d0-24d8-5d4d-917c-191a518455cb",
+                "object_uuid": "91ad272c-d983-59fb-9755-db53534216d1",
+                "referenced_uuid": "df30b301-6622-5a93-bf1d-affe11078026",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "88bc1054-e946-53f3-90d7-759c3f36d88e",
+                "object_uuid": "91ad272c-d983-59fb-9755-db53534216d1",
+                "referenced_uuid": "f6a97095-7262-57e8-ac6a-f57a8cc4f65a",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "a38d0afa-3b60-5393-acd5-fcdaf0b7cb02",
+                "object_uuid": "91ad272c-d983-59fb-9755-db53534216d1",
+                "referenced_uuid": "c62aa3c8-7fb3-543b-bf1d-e3c200bff85b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "82976cd2-3ab3-5fa1-bd5c-a18dcad43548",
+                "object_uuid": "91ad272c-d983-59fb-9755-db53534216d1",
+                "referenced_uuid": "e6aee13a-f629-5a0e-a7d9-df060be5d3cf",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "af8e47bc-2193-5365-8049-6de1f7c7b97e",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / aeb9675f-e0e6-4353-9773-d59aa3bfbc73",
+            "Attribute": [
+              {
+                "uuid": "18b9f68b-70f7-5a52-9d68-7ab96f58e22d",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-711 Silver Mantis",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "efa2f93b-913c-51f1-9ffe-8fbb3bce7ff5",
+                "object_uuid": "af8e47bc-2193-5365-8049-6de1f7c7b97e",
+                "referenced_uuid": "07dbee4a-0ad8-5048-804c-5183424b7b78",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "3d4868cb-a512-5ffd-8d41-115030bc4a31",
+                "object_uuid": "af8e47bc-2193-5365-8049-6de1f7c7b97e",
+                "referenced_uuid": "77cc9696-979a-5db7-94ec-757f0b629058",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "1748c77b-91bf-53f0-b5f6-afe21ddaf0de",
+                "object_uuid": "af8e47bc-2193-5365-8049-6de1f7c7b97e",
+                "referenced_uuid": "77794d04-9fc4-538e-919e-66b9be51e452",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "4fc9d5bf-6b4c-5589-b6d2-9425f0f31251",
+                "object_uuid": "af8e47bc-2193-5365-8049-6de1f7c7b97e",
+                "referenced_uuid": "21bebf54-700f-5a4c-beec-cdc0f094684f",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "ae6e9cf4-0d57-59dd-97be-d7610de96a66",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / a99082c4-860b-4dd2-8582-da152d27332c",
+            "Attribute": [
+              {
+                "uuid": "93c07ad4-2cc4-5d46-b514-2e8b1343282e",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-712 Crimson Rook",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "7f3a01b5-1cb0-54ee-9cef-97170b58d0ee",
+                "object_uuid": "ae6e9cf4-0d57-59dd-97be-d7610de96a66",
+                "referenced_uuid": "4d774479-f504-574c-a25d-30f269eea8e2",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "18167872-2a30-5a66-b6f5-55ea3bf2569f",
+                "object_uuid": "ae6e9cf4-0d57-59dd-97be-d7610de96a66",
+                "referenced_uuid": "c40993bc-f664-5194-9a11-fa24cdf7ca04",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "5c6caae3-f22f-5388-b925-76f4d87fb2d3",
+                "object_uuid": "ae6e9cf4-0d57-59dd-97be-d7610de96a66",
+                "referenced_uuid": "1b95a61d-5e6c-5e71-9884-b57a9101183b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "42481748-178c-5294-ba3b-cf1cd774123c",
+                "object_uuid": "ae6e9cf4-0d57-59dd-97be-d7610de96a66",
+                "referenced_uuid": "6ad24a28-a6d1-55fb-9d9a-8f664c221308",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "71ab8c6d-4f66-5bc2-b5be-5359c214ddae",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 81444ffd-67c9-43e7-9a5c-5dc3a9119778",
+            "Attribute": [
+              {
+                "uuid": "0d4faeda-ec99-5ece-8ab5-9ac4f978321c",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-713 Violet Hydra",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "7691f712-bb9f-5f23-ba13-14e8cfa1de64",
+                "object_uuid": "71ab8c6d-4f66-5bc2-b5be-5359c214ddae",
+                "referenced_uuid": "12ce4f43-f371-5adf-bf7c-5940943d08db",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "1ca753c2-43e2-510f-aec6-f8868ccb211a",
+                "object_uuid": "71ab8c6d-4f66-5bc2-b5be-5359c214ddae",
+                "referenced_uuid": "69dbe800-40c7-570a-9801-32ecde1bca98",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "94a64dbc-b0d3-5488-8202-dc7d6c06b87c",
+                "object_uuid": "71ab8c6d-4f66-5bc2-b5be-5359c214ddae",
+                "referenced_uuid": "5a8f9a7a-7d0d-52d4-ab5f-bcaa417040b0",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "a6a3c030-108e-5eca-b179-7fdbc83efdae",
+                "object_uuid": "71ab8c6d-4f66-5bc2-b5be-5359c214ddae",
+                "referenced_uuid": "31d5bcea-f0b0-5725-bf79-3c8ce0510613",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "3ff111b7-b90f-54d0-891b-41e2154401ad",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 5c0cc8ef-72b8-4794-bc5c-a9cb7c549f75",
+            "Attribute": [
+              {
+                "uuid": "6f68bd34-350c-57e0-b45f-af2d3f3114f3",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-714 Amber Drift",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "5a3706cc-dd75-5b7c-a9a0-79bece64d48e",
+                "object_uuid": "3ff111b7-b90f-54d0-891b-41e2154401ad",
+                "referenced_uuid": "c627b8a9-48da-5d7b-9765-15f22df31e54",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "58d4e04b-a855-55e4-a958-4bbc7e6d0f18",
+                "object_uuid": "3ff111b7-b90f-54d0-891b-41e2154401ad",
+                "referenced_uuid": "8b84bf4e-78b8-5a63-855a-49d7c67735fa",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "f646c761-5532-5435-b23d-65500556a94c",
+                "object_uuid": "3ff111b7-b90f-54d0-891b-41e2154401ad",
+                "referenced_uuid": "e5b6decc-a46e-59eb-9457-97d0fc5141f5",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "10bf743c-f83a-5c79-a3b6-279dc2bd63aa",
+                "object_uuid": "3ff111b7-b90f-54d0-891b-41e2154401ad",
+                "referenced_uuid": "40b8c9c3-c5b0-5d39-95b9-a3580e8e4bad",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "d9dd367a-8ab9-5ea2-aafa-d8b7bcbccfa8",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 5487d618-0462-4a0b-8b03-b16f1253ed20",
+            "Attribute": [
+              {
+                "uuid": "8f23b120-4be2-5f92-aac0-c6e6b422ade3",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-715 Cobalt Jackal",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "6269e43a-081a-5999-9114-43a29b5f1a93",
+                "object_uuid": "d9dd367a-8ab9-5ea2-aafa-d8b7bcbccfa8",
+                "referenced_uuid": "984614fb-8654-5488-b459-af9af538046c",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "d5dab9b7-da92-59e6-ade0-c2334d8b06d8",
+                "object_uuid": "d9dd367a-8ab9-5ea2-aafa-d8b7bcbccfa8",
+                "referenced_uuid": "8a332bb9-4d75-5b6d-b2ef-34553ce86047",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "78300520-58a1-5158-8770-d3d6bfc77ea9",
+                "object_uuid": "d9dd367a-8ab9-5ea2-aafa-d8b7bcbccfa8",
+                "referenced_uuid": "0b3e4046-6213-55d4-bdd4-583fa601e22b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "91f258d7-e101-55d3-83dc-3d4bc81c83f2",
+                "object_uuid": "d9dd367a-8ab9-5ea2-aafa-d8b7bcbccfa8",
+                "referenced_uuid": "ac435e99-9584-5dd7-a0ad-1dde9943ebaa",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "4b3798ce-7bcb-5adf-9d76-f0b0f4651bf3",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 9b878df9-4c6e-416f-8d48-2ef872055622",
+            "Attribute": [
+              {
+                "uuid": "79e0bab9-dd20-5b02-98bc-734c4adbf0e6",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-716 Onyx Mantis",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "2540db97-0561-542b-9c55-bec0053706f3",
+                "object_uuid": "4b3798ce-7bcb-5adf-9d76-f0b0f4651bf3",
+                "referenced_uuid": "203e07c2-c4fb-59bc-ab12-2b51df94f9e0",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "32d3117b-476c-5a0a-b8ae-cb973afa90f0",
+                "object_uuid": "4b3798ce-7bcb-5adf-9d76-f0b0f4651bf3",
+                "referenced_uuid": "c8737572-a002-5aba-a469-95fa7021dba2",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "fe9b5b10-39ff-54d1-bf13-1babf5a4bf40",
+                "object_uuid": "4b3798ce-7bcb-5adf-9d76-f0b0f4651bf3",
+                "referenced_uuid": "f7809f7a-e25b-54f0-bc27-64ce588f2531",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "c5c0fe1e-dcb0-5f2d-b7b7-982675df31c6",
+                "object_uuid": "4b3798ce-7bcb-5adf-9d76-f0b0f4651bf3",
+                "referenced_uuid": "b63b6376-12c7-585b-a66e-6c67ff9719bf",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "44bc44ca-008e-576d-9205-b1bc3bc14813",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 84d00f48-6a15-45fd-bc4a-0aa9c8dac8cf",
+            "Attribute": [
+              {
+                "uuid": "0d7ccc91-e84a-548d-9ad5-ca436564c601",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-717 Ivory Rook",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "ac20e2b7-5619-5c65-9a8a-4ac44b47a49c",
+                "object_uuid": "44bc44ca-008e-576d-9205-b1bc3bc14813",
+                "referenced_uuid": "2661f2d5-f916-563e-8102-1c6a5a4efe41",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "42f79a45-efde-5a25-87f5-d9bd07a6f1aa",
+                "object_uuid": "44bc44ca-008e-576d-9205-b1bc3bc14813",
+                "referenced_uuid": "b16dc53a-eda7-5d07-9f16-c164fc6a0621",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "e17af752-c015-59e1-947b-a932e7741f64",
+                "object_uuid": "44bc44ca-008e-576d-9205-b1bc3bc14813",
+                "referenced_uuid": "b30965d8-c9c2-50fb-b42a-a25e2668d195",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "a938efde-ea02-54e7-ac7b-15067d77cbf7",
+                "object_uuid": "44bc44ca-008e-576d-9205-b1bc3bc14813",
+                "referenced_uuid": "19b3a627-c56b-5fb6-8811-67c1a1c31f0d",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "00b3df49-2980-5f78-92bf-b28c98b5a59b",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 3a98840d-72f2-4f65-9781-bc02aee78193",
+            "Attribute": [
+              {
+                "uuid": "c32aab44-8a69-520e-b550-350fafc93b6c",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-718 Sable Hydra",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "119080bc-95a9-5948-a511-74e9ea944f1e",
+                "object_uuid": "00b3df49-2980-5f78-92bf-b28c98b5a59b",
+                "referenced_uuid": "543b7094-8d53-5c3f-aed7-51c544741530",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "7be6a2a6-776e-58ae-b31e-e473271f3649",
+                "object_uuid": "00b3df49-2980-5f78-92bf-b28c98b5a59b",
+                "referenced_uuid": "c32aa072-7e91-549d-b861-c5255ac58f65",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "19cc50c1-7a81-5804-8bab-a9c6747465b2",
+                "object_uuid": "00b3df49-2980-5f78-92bf-b28c98b5a59b",
+                "referenced_uuid": "c2f1500a-753f-5d06-9074-89961347155b",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "83361932-8490-55bd-97b4-e9a80ea4c150",
+                "object_uuid": "00b3df49-2980-5f78-92bf-b28c98b5a59b",
+                "referenced_uuid": "5230fbdf-8493-562c-a058-fd6ff0ae9bec",
+                "relationship_type": "operates-from"
+              }
+            ]
+          },
+          {
+            "uuid": "cbe84fd7-9b35-5b2d-8b80-68fa993aa2a1",
+            "name": "identity",
+            "meta-category": "misc",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Synthetic Exercise World / threat-actor / 82b93df3-2d87-4018-a5d4-cb93cad38cdc",
+            "Attribute": [
+              {
+                "uuid": "333ade85-d9f5-510f-b812-f0a13cce8b73",
+                "type": "text",
+                "object_relation": "name",
+                "category": "Other",
+                "value": "TA-719 Copper Drift",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "52b0bb30-0547-5700-8c19-689cc14d9cfb",
+                "object_uuid": "cbe84fd7-9b35-5b2d-8b80-68fa993aa2a1",
+                "referenced_uuid": "2671a979-6d38-53bd-b6d7-20c9719ac3ff",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "10fb752f-3eea-5ae9-b9cc-d902be0398c3",
+                "object_uuid": "cbe84fd7-9b35-5b2d-8b80-68fa993aa2a1",
+                "referenced_uuid": "273f5f17-ebfb-5adf-9903-f81b9a381fda",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "55958627-21b4-5f88-95ef-8018a51a2095",
+                "object_uuid": "cbe84fd7-9b35-5b2d-8b80-68fa993aa2a1",
+                "referenced_uuid": "f006c091-8c34-5606-b7b9-62aa839eb035",
+                "relationship_type": "targets"
+              },
+              {
+                "uuid": "e0835253-1953-5dce-97e4-1ffbbe8441f3",
+                "object_uuid": "cbe84fd7-9b35-5b2d-8b80-68fa993aa2a1",
+                "referenced_uuid": "2fd81837-a3bf-5df6-9333-dc5ca38c0191",
+                "relationship_type": "operates-from"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "5f0e703c-5cb7-525e-bc35-87aa3139cf83",
+        "info": "[EXERCISE] NACRE-03 · NovaCore invoice investigation",
+        "date": "2026-11-20",
+        "distribution": "0",
+        "threat_level_id": "4",
+        "analysis": "1",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "d0384ab4-698c-5d59-85b1-3b43cba15e76",
+            "name": "file",
+            "meta-category": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Synthetic sandbox summary S01 reports this file and hash.",
+            "Attribute": [
+              {
+                "uuid": "9dc09703-2850-5169-9dbf-ffd562017cb9",
+                "category": "Payload delivery",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "Invoice-N03-051.pdf.exe",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "4f4bc7ec-e37c-5dce-9942-49ed945a101b",
+                "category": "Payload delivery",
+                "type": "md5",
+                "object_relation": "md5",
+                "value": "8263d5c60fcf686d34eb45568f858e83",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ],
+            "ObjectReference": [
+              {
+                "uuid": "67dceece-bc51-58c1-b006-58b63e3d0bf6",
+                "object_uuid": "d0384ab4-698c-5d59-85b1-3b43cba15e76",
+                "referenced_uuid": "f8ec185a-8e4c-5b06-95a3-9c04fbe178b2",
+                "relationship_type": "downloaded-from",
+                "comment": "Proxy record P01 identifies the download."
+              },
+              {
+                "uuid": "343f70b3-f805-5495-bdd0-eee94a0795bb",
+                "object_uuid": "d0384ab4-698c-5d59-85b1-3b43cba15e76",
+                "referenced_uuid": "0b3020fe-f433-55ea-b152-07545aa8c995",
+                "relationship_type": "exfiltrates-to",
+                "comment": "Sandbox summary S01 reports this behavior in the synthetic sample."
+              }
+            ]
+          },
+          {
+            "uuid": "f8ec185a-8e4c-5b06-95a3-9c04fbe178b2",
+            "name": "url",
+            "meta-category": "network",
+            "description": "url object describes an url along with its normalized field (like extracted using faup parsing library) and its metadata.",
+            "template_uuid": "60efb77b-40b5-4c46-871b-ed1ed999fce5",
+            "template_version": "10",
+            "distribution": "5",
+            "comment": "Synthetic proxy record P01 reports the download URL.",
+            "Attribute": [
+              {
+                "uuid": "a8af4025-2c81-50f2-9b3d-d69291c346a0",
+                "category": "Network activity",
+                "type": "url",
+                "object_relation": "url",
+                "value": "https://invoices.novamatrix.example/Invoice-N03-051.pdf.exe",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "0b3020fe-f433-55ea-b152-07545aa8c995",
+            "name": "domain-ip",
+            "meta-category": "network",
+            "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
+            "template_uuid": "43b3b146-77eb-4931-b4cc-b66c60f28734",
+            "template_version": "11",
+            "distribution": "5",
+            "comment": "Sandbox summary S01 gives the domain and address at observation time.",
+            "Attribute": [
+              {
+                "uuid": "77e42d5e-a06c-5a88-8140-93a0dc5871f3",
+                "category": "Network activity",
+                "type": "domain",
+                "object_relation": "domain",
+                "value": "sync.invoice-documents.example",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "f5f9bde8-da18-502e-a1c0-bc14756c3daa",
+                "category": "Network activity",
+                "type": "ip-dst",
+                "object_relation": "ip",
+                "value": "198.51.100.42",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "c999e10b-2307-5821-ab3e-3c646651f256",
+        "info": "[EXERCISE] NACRE-03 · NovaNimbus invoice lure",
+        "date": "2026-11-20",
+        "distribution": "0",
+        "threat_level_id": "4",
+        "analysis": "1",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "73c3e6e9-5691-5598-b271-015462730337",
+            "name": "file",
+            "meta-category": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "NovaNimbus recorded this filename and specimen hash.",
+            "Attribute": [
+              {
+                "uuid": "dd18ef93-3d30-5a70-8995-a3e30c2dfadb",
+                "category": "Payload delivery",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "Invoice-N03-copy.pdf.exe",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "f3e87a3f-364f-5079-b46d-ced85d9fbb83",
+                "category": "Payload delivery",
+                "type": "md5",
+                "object_relation": "md5",
+                "value": "8263d5c60fcf686d34eb45568f858e83",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "ec37f149-8471-5d74-bbcf-a708e4f7d269",
+            "name": "domain-ip",
+            "meta-category": "network",
+            "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
+            "template_uuid": "43b3b146-77eb-4931-b4cc-b66c60f28734",
+            "template_version": "11",
+            "distribution": "5",
+            "comment": "NovaNimbus observed this domain and address in its sandbox.",
+            "Attribute": [
+              {
+                "uuid": "bf1bc137-a78e-5bed-a2d0-880ca981c3bb",
+                "category": "Network activity",
+                "type": "domain",
+                "object_relation": "domain",
+                "value": "upload.statement-sync.example",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "aaa08188-af91-5052-8211-f21c4fce1113",
+                "category": "Network activity",
+                "type": "ip-dst",
+                "object_relation": "ip",
+                "value": "192.0.2.83",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "f26bc88e-aac6-579e-ba73-5590ea1cce70",
+        "info": "[EXERCISE] NACRE-03 · NovaMatrix supplier payment phishing",
+        "date": "2026-11-20",
+        "distribution": "0",
+        "threat_level_id": "4",
+        "analysis": "1",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "8380b64a-4bbb-5d4e-a63a-024a9eafe952",
+            "name": "file",
+            "meta-category": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "NovaMatrix recorded a different example specimen.",
+            "Attribute": [
+              {
+                "uuid": "91f36c15-bb76-564c-9809-947742c8fd82",
+                "category": "Payload delivery",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "Payment-N03-notice.pdf.exe",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "1a0b0937-fdac-57b3-9466-8c71b018bfbf",
+                "category": "Payload delivery",
+                "type": "md5",
+                "object_relation": "md5",
+                "value": "0c821e8e75c77df0f659ad3784477aa5",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ]
+          },
+          {
+            "uuid": "393568d5-5f2b-582c-bd6d-6bab90fec263",
+            "name": "domain-ip",
+            "meta-category": "network",
+            "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
+            "template_uuid": "43b3b146-77eb-4931-b4cc-b66c60f28734",
+            "template_version": "11",
+            "distribution": "5",
+            "comment": "NovaMatrix recorded this destination address with a different domain.",
+            "Attribute": [
+              {
+                "uuid": "d134b0aa-1ba2-57f7-ae33-61ef383c999c",
+                "category": "Network activity",
+                "type": "domain",
+                "object_relation": "domain",
+                "value": "payments.supplier-check.example",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "14ea1030-73f1-5684-98db-6695338ae72b",
+                "category": "Network activity",
+                "type": "ip-dst",
+                "object_relation": "ip",
+                "value": "198.51.100.42",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
