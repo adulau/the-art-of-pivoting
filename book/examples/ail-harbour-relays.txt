@@ -8,40 +8,40 @@ https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 The pier reports and newsroom assignments were created for this exercise.
 
-Submit these four items AFTER the first four harbour bulletins.
+Submit these four items AFTER the first four Delta Port bulletins.
 Use the name inside each pair of brackets as the Source. Paste only
 the lines below that heading, including the complete Base64 line.
 The references and Telegram-style fields are fictional training data.
 Keep them as plain text. Do not follow the links.
 
-[harbour-wire]
-Dispatch 21 | 09:20 UTC
-North Pier display follow-up for CVE-2099-4101.
+[delta-wire]
+Dispatch 21 | Delta Dispatch | 09:20 UTC
+Delta Port, North Pier display follow-up for CVE-2099-5201.
 Distribution field
-tg://resolve?domain=ail_harbour_dispatch_training_2099
+tg://resolve?domain=nacre_delta_dispatch_2099
 Notice card (Base64)
-Tm9ydGggUGllciBkaXNwbGF5IHwgQ29weSBvZiBzaGlmdCBsb2cgMTc=
+RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==
 
-[harbour-kiosk]
-Kiosk 22 | 09:25 UTC
-Reprint the enclosed card on the passenger screen.
+[delta-port-kiosk]
+Kiosk 22 | Delta Port | 09:25 UTC
+Reprint this card on the Azure Ro-Pax passenger screen for Sound Harbor.
 Distribution field
-tg://resolve?domain=ail_harbour_passenger_training_2099
+tg://resolve?domain=nacre_azure_passengers_2099
 Notice card (Base64)
-Tm9ydGggUGllciBkaXNwbGF5IHwgQ29weSBvZiBzaGlmdCBsb2cgMTc=
+RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==
 
-[harbour-tickets]
-Dispatch 23 | 09:30 UTC
-South Pier printer follow-up for CVE-2099-4102.
+[delta-tickets]
+Dispatch 23 | Delta Dispatch | 09:30 UTC
+Delta Port, South Pier printer follow-up for CVE-2099-5202.
 Distribution field
-tg://resolve?domain=ail_harbour_dispatch_training_2099
+tg://resolve?domain=nacre_delta_dispatch_2099
 Notice card (Base64)
-U291dGggUGllciBwcmludGVyIHwgQ29weSBvZiBzaGlmdCBsb2cgMjA=
+RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==
 
-[harbour-panel]
-Panel 24 | 09:35 UTC
-Repeat the attached notice at the ticket counter.
+[delta-port-panel]
+Panel 24 | Delta Port | 09:35 UTC
+Repeat this notice at the Azure Ro-Pax ticket counter.
 Distribution field
-tg://resolve?domain=ail_harbour_passenger_training_2099
+tg://resolve?domain=nacre_azure_passengers_2099
 Notice card (Base64)
-U291dGggUGllciBwcmludGVyIHwgQ29weSBvZiBzaGlmdCBsb2cgMjA=
+RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==
