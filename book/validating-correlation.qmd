@@ -4,9 +4,9 @@ Not every correlation is equally useful. While correlation is essential for pivo
 
 Validation is not about disproving correlation, but about evaluating its **investigative value**. A correlation can be valid from a data perspective and still be irrelevant, misleading, or too generic to support further analysis. This section explores common correlation patterns that frequently produce noise, along with counter-examples where the same correlations become highly valuable.
 
-Consider the [Nacre exercise](misp-lab.qmd#nacre-explorer). The address `198.51.100.42` is a weak clue to who sent an invoice. It is also the only value connecting the NovaCore and NovaMatrix reports. Excluding it across MISP would prevent future matches that another analyst might need. Record the limitation in the case note and keep the address searchable.
+Consider the [Delta Port exercise](misp-lab.qmd#nacre-explorer). The filename `delta-port.txt` tells you little about which notice the kiosk reprinted. It is also the only automatic match between dispatches 21 and 23. An editor checking how the desk names its files needs that link. Record the limitation in the case note and keep the filename searchable.
 
-![An exact match in MISP’s Add Exclusion form. We discarded this draft and kept the correlation.](./img/decorrelation.png){fig-alt="The draft exclusion for 198.51.100.42 warns that suppressing the value would lose the only match between two reports."}
+![An exact match in MISP’s Add Exclusion form. We discarded this draft and kept the correlation.](./img/decorrelation.png){fig-alt="The draft explains that excluding delta-port.txt would hide the link between two dispatches about different piers."}
 
 ## Correlation Cardinality as a First Heuristic
 
@@ -38,9 +38,9 @@ Pivoting from these high-cardinality values allows analysts to **characterize no
 - Added to warning or exclusion mechanisms (e.g., warning lists)
 - Flagged as contextual-only data points rather than investigative leads
 
-In MISP’s **Top correlations**, the counts depend on the events loaded on the instance. Here the [passive DNS exercise](misp-lab.qmd#passive-dns-explorer) puts `198.51.100.27` in B, D and E. That produces three pairs (B–D, B–E and D–E). The invoice address `198.51.100.42` occurs in two events and produces one pair. Neither count tells you how many independent sources observed the address.
+In MISP’s **Top correlations**, the counts depend on the events loaded on the instance. Here the [passive DNS exercise](misp-lab.qmd#passive-dns-explorer) puts `198.51.100.27` in B, D and E. That produces three pairs (B–D, B–E and D–E). The filename `delta-port.txt` occurs in two events and produces one pair. Neither count tells you how many independent sources observed an incident.
 
-![Top correlations after importing the six web and DNS events and the four Nacre events.](./img/top-correlation.png){fig-alt="The ranking lists nine values. Four have three correlations each. The five with one each include the NovaCore file hash and IP address."}
+![Top correlations after importing the six web and DNS events and five Delta Port events.](./img/top-correlation.png){fig-alt="Four values have three correlations each. Seven have one each, including two filenames and the hashes of both notice cards."}
 
 MISP **warning lists**[^warning-list] can flag potentially misleading values for review while preserving their correlations. Revisit these decisions as the dataset and collection methods change.
 

@@ -2,8 +2,8 @@
   "response": [
     {
       "Event": {
-        "uuid": "5009d9d4-0b3a-4bac-b486-ca1bfcd3a58b",
-        "info": "Passive DNS D (training sensor)",
+        "uuid": "8629618d-8fbd-5192-bdbf-238f151d66c6",
+        "info": "Passive DNS D · Delta Port",
         "date": "2026-11-06",
         "distribution": "0",
         "analysis": "0",
@@ -11,7 +11,7 @@
         "published": false,
         "Object": [
           {
-            "uuid": "2d0f8efd-09f2-487f-abf3-c3fc362d1038",
+            "uuid": "11f42955-59ba-583f-9c12-e343e479e8d4",
             "name": "domain-ip",
             "meta-category": "network",
             "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
@@ -20,10 +20,10 @@
             "distribution": "5",
             "Attribute": [
               {
-                "uuid": "eba30335-3cec-42f4-a1fc-a15bc064ea0f",
+                "uuid": "fbc3e398-a1e5-5c1f-b5d5-090522143821",
                 "category": "Network activity",
                 "type": "domain",
-                "value": "portal-alpha.example",
+                "value": "delta-port.example",
                 "to_ids": false,
                 "distribution": "5",
                 "comment": "Synthetic passive DNS. Training sensor, single A answer D.",
@@ -32,7 +32,7 @@
                 "object_relation": "domain"
               },
               {
-                "uuid": "df021c11-fd1f-410e-9486-d81beb26036d",
+                "uuid": "2f75f0e1-a542-586c-995e-95103e511d96",
                 "category": "Network activity",
                 "type": "ip-dst",
                 "value": "198.51.100.27",
@@ -50,8 +50,8 @@
     },
     {
       "Event": {
-        "uuid": "9565fac6-9ad5-4d2c-b83f-44ca007b2b9c",
-        "info": "Passive DNS E (training sensor)",
+        "uuid": "f8f2b948-4d00-5b0c-88f8-015ce97268e7",
+        "info": "Passive DNS E · Delta Dispatch",
         "date": "2026-11-07",
         "distribution": "0",
         "analysis": "0",
@@ -59,7 +59,7 @@
         "published": false,
         "Object": [
           {
-            "uuid": "e1ac7d9c-fb16-4921-9d91-3dbee66573cf",
+            "uuid": "a47423d9-1599-5d2a-b545-53cba48b315f",
             "name": "domain-ip",
             "meta-category": "network",
             "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
@@ -68,10 +68,10 @@
             "distribution": "5",
             "Attribute": [
               {
-                "uuid": "a761452e-1645-4ca8-8ab2-2ad3f11d02e5",
+                "uuid": "0c13246b-ebd4-5960-8ca8-eaf407c2e2d0",
                 "category": "Network activity",
                 "type": "domain",
-                "value": "portal-beta.example",
+                "value": "delta-dispatch.example",
                 "to_ids": false,
                 "distribution": "5",
                 "comment": "Synthetic passive DNS. Training sensor, single A answer E.",
@@ -80,7 +80,7 @@
                 "object_relation": "domain"
               },
               {
-                "uuid": "c0463627-87ef-423c-98f2-0958e2e77f2f",
+                "uuid": "edef0fd8-c716-5848-818b-ddb4fdf1686b",
                 "category": "Network activity",
                 "type": "ip-dst",
                 "value": "198.51.100.27",
@@ -98,8 +98,8 @@
     },
     {
       "Event": {
-        "uuid": "1fec5e08-07bf-4cc4-ad35-838dee6daaa9",
-        "info": "Passive DNS F (training sensor)",
+        "uuid": "225b4e53-9d46-5225-80af-acbb71fb0f37",
+        "info": "Passive DNS F · Delta Port",
         "date": "2026-11-07",
         "distribution": "0",
         "analysis": "0",
@@ -107,7 +107,7 @@
         "published": false,
         "Object": [
           {
-            "uuid": "2e46fe07-de46-4214-bfca-c1e37040f450",
+            "uuid": "9371f7a8-580b-5508-826f-bd908e839757",
             "name": "domain-ip",
             "meta-category": "network",
             "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
@@ -116,10 +116,10 @@
             "distribution": "5",
             "Attribute": [
               {
-                "uuid": "27978aa7-29ec-4e29-b22c-59f3a92b7cbb",
+                "uuid": "076413cc-da68-54ba-a75f-256e2ac15e1d",
                 "category": "Network activity",
                 "type": "domain",
-                "value": "portal-alpha.example",
+                "value": "delta-port.example",
                 "to_ids": false,
                 "distribution": "5",
                 "comment": "Synthetic passive DNS. Training sensor, single A answer F.",
@@ -128,7 +128,7 @@
                 "object_relation": "domain"
               },
               {
-                "uuid": "3ceee0b8-f397-4cbb-b1a9-4156f76d2747",
+                "uuid": "1d6d04e8-20a8-522d-add7-275fb96c6057",
                 "category": "Network activity",
                 "type": "ip-dst",
                 "value": "192.0.2.40",
