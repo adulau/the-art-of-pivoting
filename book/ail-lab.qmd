@@ -192,6 +192,124 @@ The setting and comparison adapt the MISP Project’s [transport](https://github
 {{< pagebreak >}}
 :::
 
+## Continue the Delta Port pivot in MISP 3.0 {#ail-to-misp}
+
+Your colleague has the [five Delta Port events](misp-lab.qmd#nacre-explorer) in MISP. You have eight items in AIL. Can you trace `delta-wire` to the kiosk reprint? Decide which bytes to compare. The QR image, the full dispatch and the text on the card each have a different hash.
+
+### Take the eight items and their neighbours
+
+Use a dedicated training instance with only the eight exercise submissions. The export includes copies of the original texts, tags, sensor identifiers and decoded attachments. Check the contents before transferring the file. The JSON route below works without a connector or an API key.
+
+Open the `delta-wire` item in AIL and choose **Add to MISP Export**. The exporter opens in a new tab. Return to the item tabs and repeat for the other seven sources.
+
+![Start from the item page. The export button sits just below the investigation controls.](img/ail-lab/ail-add.png){width=90% fig-alt="The AIL item overview shows delta-wire as the source and Add to MISP Export at the lower right."}
+
+Use the last exporter tab. Check that each source appears once. Set **Level** to **1** on all eight items. Leave the blank row alone. Level 0 takes only the item. Level 1 also takes its direct neighbours, including any decoded card. You already chose the eight sources, so you need only one step from each.
+
+![The source names begin each object path. The dates and generated identifiers will differ on your instance.](img/ail-lab/export-levels.png){width=86% fig-alt="The MISP exporter lists the eight AIL items from cairn-radio to delta-wire. The level beside each selected item is 1."}
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Make a training copy
+
+Set **Event info** to `Nacre · Delta Port from AIL`. Use **7 November 2026** for the exercise date and **Your organisation only** for distribution. Leave the tags blank. Choose **JSON file → Download JSON** and save the download as `ail.json`.
+
+![The event date describes the exercise. AIL retains the submission dates on the objects.](img/ail-lab/export-download.png){width=87% fig-alt="The event is named Nacre · Delta Port from AIL. Your organisation only and JSON file are selected above Download JSON."}
+
+AIL marked six hash attributes for IDS in our export. These are training values. Run this Python 3 example beside `ail.json` to check the counts and save a separate unpublished copy with IDS off. Keep the original file for comparison.
+
+```python
+import json
+from pathlib import Path
+
+data = json.loads(Path("ail.json").read_text(encoding="utf-8"))
+event = data["Event"]
+objects = event["Object"]
+links = sum(len(o.get("ObjectReference", [])) for o in objects)
+print(len(objects), "objects,", links, "references")
+if (len(objects), links) != (14, 15) or str(event["distribution"]) != "0":
+    raise ValueError("Check the eight sources, levels and distribution in AIL")
+
+event["published"] = False
+for obj in objects:
+    for attr in obj["Attribute"]:
+        attr["to_ids"] = False
+
+Path("delta-port-ail.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
+```
+
+Look for **14 objects, 15 references**. Each submitted item becomes an `ail-leak` object. The two decoded cards become `file` objects. Two `vulnerability` objects carry the fictional CVE references and two `telegram-account` objects carry the usernames. The export records the 15 distinct links you counted in AIL. If the check fails, revisit the source list and levels before importing.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Import the event once
+
+Start with the [five Delta Port events](misp-lab.qmd#nacre-explorer) in your MISP 3.0 training instance. The AIL export adds a sixth event.
+
+::: {.content-visible when-format="html"}
+If you are starting in MISP, [download the prepared AIL event](examples/delta-port-ail.json).
+:::
+
+::: {.content-hidden when-format="html"}
+If you are starting in MISP, [download the prepared AIL event](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/delta-port-ail.json).
+:::
+
+Choose one copy to avoid duplicate matches. In **More actions → Import Event → MISP Export File**, select `delta-port-ail.json`. Leave **Publish imported events** cleared and choose **Import MISP file**.
+
+![Import the training copy with publication turned off.](img/ail-lab/misp-import.png){width=72% fig-alt="The MISP Export File form shows delta-port-ail.json selected and Publish imported events unchecked."}
+
+Open **Nacre · Delta Port from AIL**. Check that it is unpublished and restricted to your organisation. Expect **14 objects** and **0** on the **Attributes** tab. Expand the objects to see the 32 attributes inside them.
+
+### Find the North Pier file
+
+Choose **Pivot Explorer → Structure** and turn on **Cards**. Use **Fit and center**. For the screenshots we chose **Physics → Pause physics** and dragged the cards apart. Your layout can differ.
+
+![The digest at the top connects the two fault reports. Each file below it points to two AIL items.](img/ail-lab/ail-structure.png){width=90% fig-alt="Fourteen cards joined by fifteen references. On the left the display card links delta-wire and delta-port-kiosk. On the right the printer card links delta-tickets and delta-port-panel."}
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+Search for `delta-wire`. Read the arrowheads carefully. The `included-in` arrow points **from** the file **to** the item. Trace it backwards to the file whose SHA-1 starts with `b79b4015`, the decoded ID you saw in AIL. The second arrow from that file leads to `delta-port-kiosk`.
+
+Expand the file with the double chevron. Find the SHA-256 beginning `5e123d60`. Both digests describe the same 40 bytes of card text. Select the body of the file card and open **Pivot**. Check that **Origin** says **file**. Tick **Correlations** and choose **Fetch**.
+
+![The selected file has two correlations. Its SHA-1 identifies the decoded object in AIL. Its SHA-256 is the value the four notice events use for comparison.](img/ail-lab/ail-origin.png){fig-alt="Pivot shows file as the origin and estimates two matches. The selected file card shows SHA-1 beginning b79b4015 and SHA-256 beginning 5e123d60."}
+
+### Check the matches before adding them
+
+In **Review → Correlations**, expand both file rows. Pair each file with its event by **EVENT_ID**. Compare the full SHA-256 values with the one on your starting card. Which file was renamed?
+
+![Two matches produce four rows. Each event brings its own file object.](img/ail-lab/ail-review.png){fig-alt="Dispatch 21 contains delta-port.txt and kiosk 22 contains azure-ro-pax.txt. Both expanded files show the same SHA-256."}
+
+If these are the only four rows, choose **Ingest all 4**. Otherwise select just the two events and their two matching objects and use **Ingest selected**. Expand the two new files. Follow the dashed correlations out of the AIL file, then the solid lines to the source events.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+![The AIL file links the two original items on the left to two MISP file records on the right. Kiosk 22 saved the card as azure-ro-pax.txt.](img/ail-lab/ail-pivot.png){fig-alt="The central North Pier file points to delta-wire and delta-port-kiosk. Its SHA-256 matches the files in dispatch 21 and kiosk 22. An orange arrow joins the two events."}
+
+The orange `shares-card-sha256` arrow appears if you saved the [analyst relationship](definitions.qmd#manual-and-human-driven-correlation). It records a judgement about the same match. You can complete this pivot without that arrow.
+
+### Try the printer card as a control
+
+Stay on this canvas. Find the other imported file, with SHA-1 beginning `fb3ecf92`. Repeat the fetch and review, then add the two matching events and their files. Both branches use the same two filenames. Which field separates the faults?
+
+![After both pivots, the 14 imported objects sit between the two pairs of case events and their four files. The graph now shows 22 nodes.](img/ail-lab/ail-both.png){fig-alt="The display card on the left reaches dispatch 21 and kiosk 22. The printer card on the right reaches dispatch 23 and panel 24. Both pairs use the filenames delta-port.txt and azure-ro-pax.txt."}
+
+Record the answer in an organisation-only note on the imported event. Cite the full digests from the cards. The prefixes below help locate them.
+
+> The display text (`5e123d60…`) matches dispatch 21 and kiosk 22. The printer text (`74f7354a…`) matches dispatch 23 and panel 24. The same filenames appear on both branches. The matches confirm which card each desk copied. The North Pier account still traces to log 17, and the sailing of S02 remains unconfirmed.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
 ## Set up the training instance {#ail-lab-setup}
 
 The screenshots use [AIL Framework at revision `d0f3551`](https://github.com/ail-project/ail-framework/tree/d0f355109dd57ffe442c1b3e7252db734a746fcb) from 23 December 2026. The [AIL Project Docker](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4) checkout below pins an earlier revision by default. To build the version shown here, pass the framework revision to both image builds.
