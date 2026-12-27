@@ -1,0 +1,224 @@
+---
+format:
+  html:
+    lightbox: true
+---
+
+# Practising a pivot in AIL Framework
+
+You work for Delta Dispatch, a news agency in the Neruva Federation on [Nacre](misp-lab.qmd#nacre-explorer). At Delta Port, a departures board at North Pier went blank. The harbour desk, your service digest and Cairn Radio have all mentioned it. Your editor asks, *Can we say that three people saw the board fail?*
+
+Passengers are asking about the Azure Ro-Pax ferry to Sound Harbor. Use the four bulletins to count the witnesses and decide what you can say about route S02. Write down your first estimate. In a [second round](#ail-harbour-relays), four more messages let you compare a shared username with a shared notice card.
+
+![The Azure Ro-Pax route connects Delta Port in the Neruva Federation with Sound Harbor in Orinthia. Both pier reports come from the Delta Port end of the crossing.](img/ail-lab/delta-port.png){fig-alt="Regional map of Nacre. A dashed line marks ferry route S02 from Delta Port north to Sound Harbor. Beside it are the North Pier departures board, the South Pier ticket printer and the question of whether the ferry sailed."}
+
+### Before you open the graph
+
+::: {.content-visible when-format="html"}
+[Download the Delta Port bulletins (plain text)](examples/ail-harbour.txt).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the Delta Port bulletins (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour.txt).
+:::
+
+Read the four bulletins and trace S02 on the map. Imagine the departures board stays blank all morning but the ferry leaves on time. Which of the four bulletins would have to change? Keep that question beside your witness count.
+
+| Question for the editor | What to look for |
+|:---|:---|
+| Who saw the blank board? | A firsthand observation with a time and a place. |
+| Who repeated the story? | A credit to an earlier log, digest or script. |
+| Did the ferry sail? | A record of a departure at Delta Port or an arrival at Sound Harbor. |
+
+The map uses the MISP Project’s [Nacre atlas coordinates](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/geography/nacre.geojson) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It shows the scheduled route. The two piers are fictional additions for this exercise.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Submit four separate items {#ail-harbour}
+
+Use a standalone training instance with the submission and analysis workers running. The [setup at the end of this chapter](#ail-lab-setup) gives the tested AIL revision. All four texts are fictional. The two references follow the CVE naming pattern so that AIL can recognise them. They are invented labels for this exercise. Keep them out of operational feeds.
+
+1. Read the source key at the top of the file. Leave it out of AIL. In AIL, choose **Submit → Submit a text**.
+2. Enter `harbour-desk` in **Source**. Copy the three lines from *Shift log 17* through `CVE-2099-4101.` into the text box. Leave the tags empty and choose **Submit Item**.
+3. Under **Submitted Items**, open the generated item link in a new tab. Keep it open for the comparison.
+4. Repeat for `harbour-roundup`, `harbour-radio` and `harbour-south`. Use the name inside each pair of brackets as the source. Paste only the text under that heading.
+
+![The source names the desk. The text box contains one complete shift log.](img/ail-lab/submit.png){fig-alt="AIL Submit Item form with Submit a text selected, harbour-desk as the source and the North Pier shift log in the text box."}
+
+The boundary between items matters. Submitting the whole file at once would put both references in a single item and lose the distinction between the four sources.
+
+## Follow one reference back to the texts
+
+Return to `harbour-desk`. Wait for **Extracted Indicators** to show one hit. Refresh the item if the workers are still processing it. Click the value in **Extracted Values** and read the highlighted sentence in **Content**. What did the writer actually see?
+
+![AIL highlights the display reference in the sentence where the writer filed the report.](img/ail-lab/hit.png){fig-alt="The extracted value CVE-2099-4101 appears in shift log 17. The writer saw a blank departures board and says the ticket printer worked."}
+
+Choose **Correlations Graph** on the item page. Leave the object types and limit at their defaults. Select **Direct only**. The first step takes you from the item to `CVE-2099-4101`. To find other items mentioning it, set **Correlation depth** to **2 steps** and choose **Apply**.
+
+Open **Objects list → Nodes** below the graph. Read the start of each item ID. The source names should match yours. AIL generates the dates and identifiers when you submit the texts. Use the times in the logs to reconstruct the morning’s events.
+
+![Two steps reveal three items and one shared reference. One item is the starting log.](img/ail-lab/two.png){fig-alt="The Nodes table lists CVE-2099-4101, harbour-desk, harbour-radio and harbour-roundup. South Pier is absent."}
+
+Return to the Cairn Radio script and the Delta Dispatch digest. Find the words that tell you where each writer got the story. Which of the two texts introduces a second reference?
+
+## Why does South Pier appear?
+
+In the desk graph, apply **3 steps**. A second reference, `CVE-2099-4102`, appears. Find it in the digest and read the sentence on either side of it. Predict what you will find one step further out.
+
+![The digest puts two references in one item. The editor explicitly calls the printer report a separate entry.](img/ail-lab/bridge.png){fig-alt="Extracted Indicators lists 4101 and 4102. Digest 18 credits shift log 17 for the display report and places the printer fault at South Pier."}
+
+Choose **Custom…** under **Correlation depth**, enter **4** in **Steps** and choose **Apply**. The new item is `harbour-south`. Open its tab and check which device worked there.
+
+![Four steps from the desk load two references and four items.](img/ail-lab/depth.png){fig-alt="AIL graph controls show Custom, 4 steps and a limit of 300 objects. Select by type counts two CVEs and four items."}
+
+Use **Search** inside the graph to find `harbour-roundup`. Press **Enter**, then choose **Details → List** to check its two neighbours. Follow the upper path in the figure from left to right. Where would the path break if you removed the digest?
+
+![Only the digest connects the two references. The radio script branches off the display reference.](img/ail-lab/map.png){fig-alt="The path runs from harbour-desk through 4101, harbour-roundup and 4102 to harbour-south. Harbour-radio also links to 4101."}
+
+The labels in this figure are analyst annotations made with **Notes → Add Note**. To arrange your own view, pause the simulation under **Physics** and drag the nodes apart. The lines show which identifiers occur in which items. You need the wording of the bulletins to work out who copied whom.
+
+### Check the count against the original text
+
+Open **Objects list → Edges**. Find the two rows containing `harbour-desk`. Compare the **From** and **To** columns. How many times does the identifier occur in the original log?
+
+![The desk and 4101 appear in both directions in this view. Six displayed rows describe five distinct item and reference pairs.](img/ail-lab/edges.png){fig-alt="The table pairs 4101 with desk, radio and roundup, and 4102 with roundup and south. One extra row reverses the desk and 4101 pair."}
+
+For this question, count each item once per reference. Three items mention the display. Digest 18 credits log 17, and script 19 credits digest 18. The two copies lead back to **one firsthand account**. The printer report entered the graph because an editor put two notices together.
+
+## Save a finding another analyst can check
+
+Open **Investigations → Create Investigation**. Name the case *Delta Port | How many witnesses?*, set **View Level** to **My Organisation** and choose **Ongoing** under **Analysis status**. Use **Description** to record your answer and the next check, then choose **Create Investigation**.
+
+On each of the four item tabs, refresh the page, choose **Add to investigation**, select the case, enter a short **Comment** and choose **Add to Investigations**. Reopen the investigation and check that all four source names appear.
+
+![The investigation retains the South Pier log with a comment explaining why it was excluded from the witness count.](img/ail-lab/objects.png){fig-alt="Four item rows record the firsthand account, the radio copy, the digest that links both faults and the separate printer report."}
+
+Compare your finding with this one.
+
+> Shift log 17 is the only firsthand account of the blank board. Delta Dispatch cites it in digest 18 and Cairn Radio repeats the digest. Log 20 concerns a printer at South Pier. All four reports could still be true if S02 left on time. Check the display log at 08:10 UTC and ask Delta Port for the sailing record.
+
+A device log could corroborate the fault. To claim a second witness, you would still need another person’s independent account. Compare this with [checking the origin of two reports in MISP](misp-lab.qmd#check-report-lineage).
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Does the same username mean the same message? {#ail-harbour-relays}
+
+Four more messages arrive. Your editor at Delta Dispatch wants to know where the North Pier notice was reprinted. Two of the messages omit the incident reference entirely. Can you recover the reprint and rule out a different message that carries the same distribution name?
+
+::: {.content-visible when-format="html"}
+[Download the four Delta Port follow-ups (plain text)](examples/ail-harbour-relays.txt).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the four Delta Port follow-ups (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour-relays.txt).
+:::
+
+Keep the first four items. Use **Submit a text** once each for `harbour-wire`, `harbour-kiosk`, `harbour-tickets` and `harbour-panel`. Paste the entire block under each heading. Keep the fictional `tg://` field as plain text and leave the final `=` on the Base64 line. You can complete the exercise without opening Telegram.
+
+### Compare three routes out of one item
+
+Open **Correlations Graph** on `harbour-wire`. Expand **Direct correlations**. AIL found three objects in dispatch 21. The **CVE** identifies the subject, the **Username** comes from the distribution field and the **Decoded** object represents the bytes of a notice card. The identifier of the decoded object is the SHA-1 digest of those bytes.
+
+![Three direct correlations on the wire item. At two steps the graph already includes six items, counting the starting dispatch.](img/ail-lab/direct.png){fig-alt="The Direct correlations menu lists one CVE, one Decoded object and one Username. Select by type shows six items and one object of each other type."}
+
+The item page in this revision showed `ERROR` in the Telegram row’s **ID / Context** column. The username was visible under **Extracted Values**. The decoded card appeared in the graph even though the item table listed only the CVE and username. Check the three direct correlations before proceeding.
+
+1. Choose **2 steps**. Under **Include object types**, choose **Clear**, then select **Item** and **Decoded**. Choose **Apply** and open **Objects list → Nodes**. Which item shares the card whose ID begins with `1032573f`?
+2. Keep the same starting item and depth. Clear the type selection again, select **Item** and **Username**, then apply the filter. Which item replaces the first match? Read its text before deciding whether to include it.
+3. Repeat with **Item** and **CVE**. Compare the three other items with the original North Pier reports. Why is the kiosk missing?
+
+![Filtering for decoded content finds the kiosk, even though its text contains no incident reference.](img/ail-lab/decodednodes.png){fig-alt="The Nodes table contains the decoded object beginning 1032573f, harbour-kiosk and harbour-wire."}
+
+![Filtering for the distribution name instead finds the dispatch about the South Pier printer.](img/ail-lab/usernodes.png){fig-alt="The Nodes table contains the Telegram username ail_harbour_dispatch_training_2099, harbour-tickets and harbour-wire."}
+
+### Read the two cards
+
+Check what the cards say before treating a match as evidence. Run this short Python 3 example from the directory containing the second download. It reads the four padded Base64 lines in this file and prints their text locally.
+
+```python
+from base64 import b64decode
+from pathlib import Path
+
+for line in Path("ail-harbour-relays.txt").read_text().splitlines():
+    if line.startswith("[harbour-"):
+        source = line[1:-1]
+    if line.endswith("="):
+        print(source, b64decode(line, validate=True).decode())
+```
+
+| Decoded ID begins with | Card text | Sources |
+|:---|:---|:---|
+| `1032573f` | North Pier display \| Copy of shift log 17 | wire, kiosk |
+| `18a70400` | South Pier printer \| Copy of shift log 20 | tickets, panel |
+
+### Reconnect the branches
+
+Reopen **Correlations Graph** from `harbour-wire` to restore the default types. Choose **Custom… → 4 steps** and **Apply**. Look for **14 nodes** spanning eight items, two CVE references, two usernames and two decoded cards.
+
+![Start at the orange wire node. Follow the left column down to the kiosk, then compare the printer branch on the right. The green notes abbreviate the two usernames.](img/ail-lab/mixed.png){fig-alt="Wire and tickets share the dispatch username. Kiosk and panel share the passenger username. The display card joins wire to kiosk and the printer card joins tickets to panel. Above them, the digest links the two incident references."}
+
+Cover the top half of the graph. You can now get from the display dispatch to the printer dispatch without going through the digest. The shared dispatch name explains this second path. The passenger name also connects the two reprints. These distribution fields alone cannot establish authorship or delivery.
+
+Open **Edges** again. On the training instance, AIL listed 20 rows. Counting each item–object pair once, even when both directions appear, leaves **15 distinct links**. Seven connect items to CVE references, four to usernames and four to decoded cards.
+
+Add the four new items to your investigation. In the kiosk comment, record the matching card and its source. In the tickets comment, explain why the shared name led you away from the display story. Compare your revised finding with the example below.
+
+![The investigation now holds eight items. The comments record both the matches and the reasons for excluding unrelated reports.](img/ail-lab/all-items.png){fig-alt="The eight rows include four new items tagged base64. The wire and kiosk comments identify the display card. Tickets and panel concern the printer."}
+
+> At Delta Port, kiosk 22 carries the same display card as dispatch 21. Both cite shift log 17. Dispatch 23 uses the same distribution name as dispatch 21 but carries the printer card. We found another copy of the display notice. The number of firsthand accounts remains one.
+
+### Who used the Delta Dispatch name? {#ail-port-clearance}
+
+Try the same source check on a separate case from Nacre’s [PN-04 · Port clearance](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-posts/README.md). On 8 February 2025, Ena Quill shared a notice on Tidefolio saying Delta Port had reopened. Start with her post in the table. Follow each share back to its source. How many independent reports support reopening? Who asked for verification?
+
+| Post | Account and platform | What the record says |
+|:---|:---|:---|
+| `PS-04-4` | Ena Quill on Tidefolio | Shares `PS-04-2`. |
+| `PS-04-3` | Kiri Vale on Inkrelay | Asks about the time and flags a missing bulletin number on `PS-04-1`. |
+| `PS-04-2` | Fenn Ori on Reedcast | Shares `PS-04-1`. |
+| `PS-04-1` | Delta Dispatch (`SR-04`) on Inkrelay | Claims notice H17 confirms reopening. |
+
+On 9 February, **Delta Dispatch** denied issuing the slip. In the [post register](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-posts/clusters/exercise-world-social-posts.json), find `PS-04-1` and the correction, `PS-04-5`. For each post, copy the `dest-uuid` of its `published-by` link. Look up that UUID in the [account register](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-media/clusters/exercise-world-social-media.json). Would you merge the accounts by name?
+
+Ena copied Fenn, who copied `SR-04`. That leaves one claim and no independent confirmation. Kiri questioned it. Estuary Bulletin Co issued the correction through `SN-10` on LumaLoop. Both accounts displayed the same name. Keep their IDs separate, just as you kept the two cards separate when the AIL username matched.
+
+The setting and comparison adapt the MISP Project’s [transport](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/transport/README.md), [media](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/media/README.md) and [social posts](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/extensions/social-posts/README.md) records from the [Synthetic Exercise World](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The eight AIL messages and newsroom assignments were created for this chapter.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Set up the training instance {#ail-lab-setup}
+
+The screenshots use [AIL Framework at revision `d0f3551`](https://github.com/ail-project/ail-framework/tree/d0f355109dd57ffe442c1b3e7252db734a746fcb) from 23 December 2026. The [AIL Project Docker](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4) checkout below pins an earlier revision by default. To build the version shown here, pass the framework revision to both image builds.
+
+On a Linux host with Git, Docker Engine with BuildKit, Docker Compose v2.20 or newer, at least four CPUs and 16 GiB of RAM, start in a directory where you can create a fresh installation. Allow time and disk space for the first build.
+
+```bash
+git clone https://github.com/ail-project/ail-project-docker.git ail-harbour
+cd ail-harbour
+git checkout de95b531c06dd57aadfba95c08bce9aa9aad97d4
+rev=d0f355109dd57ffe442c1b3e7252db734a746fcb
+docker compose build --build-arg AIL_REVISION="$rev" configure web
+docker compose up --no-build --wait --wait-timeout 420
+```
+
+Follow the project’s [first login instructions](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4#start-ail) in a private terminal. Sign in at `https://localhost:7000/login` on the Docker host and change the initial password. Use `docker compose ps` to check the web and worker services before [submitting the bulletins](#ail-harbour).
+
+### If the graph looks different
+
+For the first round, check the four original item tabs before adding the follow-up messages. The desk, radio script and South Pier log should each have one extracted value. The digest should have two. A successful submission can appear before extraction finishes.
+
+| What you see | What to check |
+|:---|:---|
+| An item has no matches | Refresh the item. Check that the identifier starts with uppercase `CVE-` and contains ordinary hyphens. Check the worker status with `docker compose ps`. |
+| The graph stops at the first identifier | Return to the desk item. Choose **2 steps** and **Apply**. Check that both `item` and `cve` are included under **Include object types**. |
+| South Pier appears after only two steps | Check the starting item. From the digest, both identifiers are one step away. Starting at the desk adds two steps to the printer path. |
+| A card is missing in the second round | Check **Direct correlations** on the wire item. Look for **Decoded**, then check that the entire Base64 line, including the final `=`, was submitted. |
+| The graph contains extra items | Compare the full item IDs and the texts. A second submission can give the same bulletin another ID. Count independent accounts from the wording. |
+
+To pause this standalone lab, run `docker compose stop` in the installation directory. Start it again with `docker compose up --no-build --wait --wait-timeout 420`. Reopen the investigation to recover the saved items without submitting them again.
