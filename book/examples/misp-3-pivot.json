@@ -2,8 +2,8 @@
   "response": [
     {
       "Event": {
-        "uuid": "16099a96-ce53-40af-82fc-02939f6042e0",
-        "info": "Pivoting exercise A: seed portal",
+        "uuid": "f8d2bfc4-599e-5418-9231-79616d9da0e8",
+        "info": "Capture A · Delta Port",
         "date": "2026-11-07",
         "distribution": "0",
         "analysis": "0",
@@ -11,10 +11,10 @@
         "published": false,
         "Attribute": [
           {
-            "uuid": "110dfb92-3b74-476d-a95b-8f2c81f731ed",
+            "uuid": "2bacacbb-7e49-5c79-afb0-e9caea291fa6",
             "category": "Network activity",
             "type": "url",
-            "value": "https://portal-alpha.example/signin",
+            "value": "https://delta-port.example/departures",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture A.",
@@ -22,7 +22,7 @@
             "last_seen": "2026-11-07T08:10:00Z"
           },
           {
-            "uuid": "5acf4dfc-18dc-4164-84e5-00ec37232239",
+            "uuid": "03790927-eaf6-53ff-918a-38b9dd2dcf16",
             "category": "Network activity",
             "type": "favicon-mmh3",
             "value": "1357913579",
@@ -33,10 +33,10 @@
             "last_seen": "2026-11-07T08:10:00Z"
           },
           {
-            "uuid": "57be54d7-c2dc-4319-ad1f-af51b9fe5320",
+            "uuid": "b48e9a45-b4a6-5fd0-af40-3db70d0ddc75",
             "category": "Network activity",
             "type": "dom-hash",
-            "value": "450a5b80faeb6c6e481ebaed5c12471c",
+            "value": "c5bb21c277452bf4977c54f49eafccdb",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture A.",
@@ -44,10 +44,10 @@
             "last_seen": "2026-11-07T08:10:00Z"
           },
           {
-            "uuid": "9e62644c-2b61-40e3-a1b0-21db2d6b04fc",
+            "uuid": "0613a1d7-3970-55ce-93a6-ee04bb19df72",
             "category": "Network activity",
             "type": "cookie",
-            "value": "caseflow_session",
+            "value": "s02_session",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture A.",
@@ -57,7 +57,7 @@
         ],
         "Object": [
           {
-            "uuid": "52b233d0-02aa-4fb3-94f2-467869b5e515",
+            "uuid": "570a7c3f-7789-532b-b964-925ed59f41f5",
             "name": "domain-ip",
             "meta-category": "network",
             "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
@@ -66,10 +66,10 @@
             "distribution": "5",
             "Attribute": [
               {
-                "uuid": "8b02d1f4-545d-41f5-8505-66953b74d40c",
+                "uuid": "6335f496-266f-5e10-9df8-bf6c9d7a3f4a",
                 "category": "Network activity",
                 "type": "domain",
-                "value": "portal-alpha.example",
+                "value": "delta-port.example",
                 "to_ids": false,
                 "distribution": "5",
                 "comment": "Synthetic capture A.",
@@ -78,7 +78,7 @@
                 "object_relation": "domain"
               },
               {
-                "uuid": "8602ba5f-8b0c-495c-9fed-7e686047e41f",
+                "uuid": "825a2e67-633a-549a-ae70-0101412f433d",
                 "category": "Network activity",
                 "type": "ip-dst",
                 "value": "192.0.2.40",
@@ -96,8 +96,8 @@
     },
     {
       "Event": {
-        "uuid": "fbc26354-7e93-4cf7-ad77-c6ef8159f2b6",
-        "info": "Pivoting exercise B: candidate portal",
+        "uuid": "0b172fad-4fec-5e55-9613-d3a883f6b70b",
+        "info": "Capture B · Delta Dispatch",
         "date": "2026-11-07",
         "distribution": "0",
         "analysis": "0",
@@ -105,10 +105,10 @@
         "published": false,
         "Attribute": [
           {
-            "uuid": "b152a841-d446-4061-8b3d-653fae51e660",
+            "uuid": "ff699def-5045-5354-8e49-9c73474fa5be",
             "category": "Network activity",
             "type": "url",
-            "value": "https://portal-beta.example/signin",
+            "value": "https://delta-dispatch.example/departures",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture B.",
@@ -116,7 +116,7 @@
             "last_seen": "2026-11-07T08:20:00Z"
           },
           {
-            "uuid": "a7d02e10-7828-48f6-ad94-f1d1cd8c8b13",
+            "uuid": "7b216a4c-8e9b-5108-b854-11b2f6adab8a",
             "category": "Network activity",
             "type": "favicon-mmh3",
             "value": "1357913579",
@@ -127,10 +127,10 @@
             "last_seen": "2026-11-07T08:20:00Z"
           },
           {
-            "uuid": "d0ac9d74-055e-4b42-86ff-dda7d16be01b",
+            "uuid": "8da5ed74-d141-5f37-96e9-5728ca456af5",
             "category": "Network activity",
             "type": "dom-hash",
-            "value": "450a5b80faeb6c6e481ebaed5c12471c",
+            "value": "c5bb21c277452bf4977c54f49eafccdb",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture B.",
@@ -138,10 +138,10 @@
             "last_seen": "2026-11-07T08:20:00Z"
           },
           {
-            "uuid": "1aba461d-3a8c-4cf1-a15a-953f968e9828",
+            "uuid": "416c5e93-a0c8-5032-80b2-a3f6bd0ed351",
             "category": "Network activity",
             "type": "cookie",
-            "value": "caseflow_session",
+            "value": "s02_session",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture B.",
@@ -151,7 +151,7 @@
         ],
         "Object": [
           {
-            "uuid": "f22258a0-a83c-4f5a-9f38-b47f0b5e1c35",
+            "uuid": "4a968d70-dc2d-50c4-b50f-0ad0e3d868b1",
             "name": "domain-ip",
             "meta-category": "network",
             "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
@@ -160,10 +160,10 @@
             "distribution": "5",
             "Attribute": [
               {
-                "uuid": "d7e459ee-f155-4bd3-a7f6-4d6e8ca271a9",
+                "uuid": "b64d1690-b6c9-5c2d-8cdc-6eb2ec5178b6",
                 "category": "Network activity",
                 "type": "domain",
-                "value": "portal-beta.example",
+                "value": "delta-dispatch.example",
                 "to_ids": false,
                 "distribution": "5",
                 "comment": "Synthetic capture B.",
@@ -172,7 +172,7 @@
                 "object_relation": "domain"
               },
               {
-                "uuid": "3c3c4a34-593b-4026-8759-900f2cc982f3",
+                "uuid": "2f285b1a-5dc6-5c93-b32f-0fe374c96426",
                 "category": "Network activity",
                 "type": "ip-dst",
                 "value": "198.51.100.27",
@@ -190,8 +190,8 @@
     },
     {
       "Event": {
-        "uuid": "b79959c9-0f98-43a2-8058-8dd8659f3f6e",
-        "info": "Pivoting exercise C: shared-hosting control",
+        "uuid": "8f4f7601-5f44-53b5-9aec-d5d0f8ad8e1c",
+        "info": "Capture C · Cairn Radio",
         "date": "2026-11-01",
         "distribution": "0",
         "analysis": "0",
@@ -199,10 +199,10 @@
         "published": false,
         "Attribute": [
           {
-            "uuid": "3c93276f-95eb-4d63-90e4-328fec804da1",
+            "uuid": "030e809b-2231-5189-afed-8fa6afe0f4de",
             "category": "Network activity",
             "type": "url",
-            "value": "https://shared-host.example/signin",
+            "value": "https://cairn-radio.example/departures",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture C.",
@@ -210,7 +210,7 @@
             "last_seen": "2026-11-01T08:10:00Z"
           },
           {
-            "uuid": "628499a4-68eb-4d7c-a52e-0fdfb0011375",
+            "uuid": "7570b8dd-1ea4-5a52-a7f6-2876b8cce719",
             "category": "Network activity",
             "type": "favicon-mmh3",
             "value": "1357913579",
@@ -221,10 +221,10 @@
             "last_seen": "2026-11-01T08:10:00Z"
           },
           {
-            "uuid": "47b07ce3-87b7-4b60-9a6c-d87566ca2b6a",
+            "uuid": "b1ae605a-4e81-54f6-8c39-104435842d56",
             "category": "Network activity",
             "type": "dom-hash",
-            "value": "06c8be37a550e61d2b24169ba31b00bb",
+            "value": "6f6cf61db92d1a6bf6bcaab25aef918b",
             "to_ids": false,
             "distribution": "5",
             "comment": "Synthetic capture C.",
@@ -232,7 +232,7 @@
             "last_seen": "2026-11-01T08:10:00Z"
           },
           {
-            "uuid": "f69cf3e2-ae50-4573-82f3-4549f0fa3f08",
+            "uuid": "74e1099f-6ba1-5847-b375-0f54df627944",
             "category": "Network activity",
             "type": "cookie",
             "value": "generic_session",
@@ -245,7 +245,7 @@
         ],
         "Object": [
           {
-            "uuid": "6a89d0fc-e5c1-4478-8ebd-0340b1cc7c23",
+            "uuid": "09361712-ef9c-5954-9a34-90824fe48ccf",
             "name": "domain-ip",
             "meta-category": "network",
             "description": "A domain/hostname and IP address seen as a tuple in a specific time frame.",
@@ -254,10 +254,10 @@
             "distribution": "5",
             "Attribute": [
               {
-                "uuid": "f99d6158-468a-4cf5-ae83-7e6603cb3723",
+                "uuid": "ce7d7cca-08c0-5c6e-ac6f-5a77d1216afa",
                 "category": "Network activity",
                 "type": "domain",
-                "value": "shared-host.example",
+                "value": "cairn-radio.example",
                 "to_ids": false,
                 "distribution": "5",
                 "comment": "Synthetic capture C.",
@@ -266,7 +266,7 @@
                 "object_relation": "domain"
               },
               {
-                "uuid": "1b440b56-8897-4c23-a098-ab3ade0f6c63",
+                "uuid": "05b1ea04-efaa-5408-9282-17826d4c6083",
                 "category": "Network activity",
                 "type": "ip-dst",
                 "value": "192.0.2.40",

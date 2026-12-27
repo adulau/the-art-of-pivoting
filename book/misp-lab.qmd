@@ -6,7 +6,7 @@ format:
 
 # Practising a pivot in MISP 3.0
 
-Three saved web captures sit on your desk. Capture A is a portal under review. You have time to compare its page with one other capture. Which would you choose if your question were *did these pages reuse a template*? Write down your choice after the first pivot and see whether it changes as you work.
+You have saved pages from Delta Port, Delta Dispatch and Cairn Radio in the [Nacre newsroom exercise](rethinking-pivoting.qmd#ail-standalone). Your editor wants to know whether two sites use the same page template. You have time to compare Delta Port with just one other site. Write down your choice after the first pivot and see whether it changes as you work.
 
 This lab uses MISP 3.0’s **Value Intelligence** view. Each occurrence is a place where a value was recorded. Following an occurrence back to its event lets you recover the observation time, source and other attributes that give the match meaning.
 
@@ -20,35 +20,35 @@ This lab uses MISP 3.0’s **Value Intelligence** view. Each occurrence is a pla
 [Download the three training events as a MISP JSON file](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-3-pivot.json).
 :::
 
-Use a training instance running **MISP 3.0 or later** and an account that can import events and read all three captures. From the event list open **More actions** beside **Add Event** and choose **Import Event**. In **MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
+Start with an empty training instance running **MISP 3.0 or later** and an account that can import events and read all three captures. From the event list open **More actions** beside **Add Event** and choose **Import Event**. In **MISP Export File**, select the JSON file, leave **Publish imported events** cleared, and choose **Import MISP file**. Look for the following events by title. MISP assigns the numeric event IDs on your instance.
 
 | Event | Captured domain | Observation window (UTC) |
 |---|---|---|
-| Pivoting exercise A: seed portal | `portal-alpha.example` | 7 November 2026, 08:00–08:10 |
-| Pivoting exercise B: candidate portal | `portal-beta.example` | 7 November 2026, 08:05–08:20 |
-| Pivoting exercise C: shared-hosting control | `shared-host.example` | 1 November 2026, 08:00–08:10 |
+| Capture A · Delta Port | `delta-port.example` | 7 November 2026, 08:00–08:10 |
+| Capture B · Delta Dispatch | `delta-dispatch.example` | 7 November 2026, 08:05–08:20 |
+| Capture C · Cairn Radio | `cairn-radio.example` | 1 November 2026, 08:00–08:10 |
 
 Each event contains a domain and its observed IP in a `domain-ip` object, plus four attributes for the URL, favicon hash, DOM hash and cookie name. All three events use organization-only distribution and all 18 attributes have **IDS** off. The domains and addresses are reserved examples. Everything you need is in the saved records. You can also work through the questions using the screenshots alone.
 
 ## Start with an address
 
-Open A and find the address `192.0.2.40` in its `domain-ip` object. Open **Data points → Value Intelligence**, look up that address and select **Occurrences**. Under **Columns**, display **First seen** and **Last seen**. Read the event title and both times on each row. Which other capture contains the address? Did the two observation windows overlap?
+Open A and find the address `192.0.2.40` in its `domain-ip` object. Open **Data points → Value Intelligence**, look up that address and select **Occurrences**. Choose **Last seen** above the histogram. Use the event numbers to open the records and compare their full observation windows with the table. Which other capture contains this address? Did the two windows overlap?
 
-![Two occurrences of 192.0.2.40. The rows identify the source events and show the address in a domain-ip object in each.](img/misp-3/misp3-ip-occurrences.png)
+![Filter for `Synthetic capture` to isolate the web records. Here the total includes a third occurrence from the later DNS import.](img/misp-3/misp3-ip-occurrences.png){fig-alt="The filtered rows show capture A at Delta Port on 7 November and capture C at Cairn Radio on 1 November."}
 
-A and C contain the same address six days apart. That is a useful answer to a hosting-history question. It supplies little evidence for choosing a page to compare with A. Keep the address observation and change the selector.
+Clear the filter before the next lookup. A and C contain the same address six days apart. That is a useful answer to a hosting-history question. It supplies little evidence for choosing a page to compare with A. Keep the address observation and change the selector.
 
 ## Compare the favicon and the page structure
 
 1. In A, find the `favicon-mmh3` attribute. Look up its value, `1357913579`, in **Value Intelligence → Occurrences**. List the exercise events you see. This integer is a synthetic example of a favicon fingerprint.
-2. Return to A and repeat the lookup with its `dom-hash`, `450a5b80faeb6c6e481ebaed5c12471c`. This fingerprint represents the sequence of HTML tags. Which event drops out when you switch from the icon to the structure?
+2. Return to A and repeat the lookup with its `dom-hash`, `c5bb21c277452bf4977c54f49eafccdb`. This fingerprint represents the sequence of HTML tags. Which event drops out when you switch from the icon to the structure?
 3. Open the remaining candidate and compare its cookie **name** and observation window with A. Decide whether these observations justify spending your next hour comparing the saved pages.
 
-![All three exercise events contain the favicon value. The event column lets you recover the candidate on a different address.](img/misp-3/misp3-favicon-occurrences.png)
+![All three exercise events contain the favicon value. The event numbers let you recover the candidate on a different address.](img/misp-3/misp3-favicon-occurrences.png){fig-alt="Value Intelligence lists the favicon in captures B, C and A."}
 
-![The DOM hash occurs in A and B. Their observation windows overlap between 08:05 and 08:10 UTC.](img/misp-3/misp3-dom-occurrences.png)
+![The DOM hash occurs in A and B. Their observation windows overlap between 08:05 and 08:10 UTC.](img/misp-3/misp3-dom-occurrences.png){fig-alt="The DOM hash for Delta Port and Delta Dispatch has two occurrences, last seen at 08:10 and 08:20 UTC."}
 
-The icon retrieves both candidates. The DOM fingerprint narrows the set to B, which also records the cookie name `caseflow_session`. A copied template could carry the icon, HTML structure and cookie name together. Counting them as three independent confirmations would overstate the evidence.
+The icon retrieves both candidates. The DOM hashes come from the same three HTML fragments as the [AIL page comparison](rethinking-pivoting.qmd#ail-standalone). The DOM fingerprint narrows the set to B, which also records the cookie name `s02_session`. A copied template could carry the icon, HTML structure and cookie name together. Counting them as three independent confirmations would overstate the evidence.
 
 If your counts differ from the screenshots, check which events your account can see, clear the occurrence filters and compare the three exercise titles. Other events on the instance may also contain these values. **Occurrences** counts records visible in that view. Several matching rows can belong to a single event.
 
@@ -56,11 +56,15 @@ If your counts differ from the screenshots, check which events your account can 
 
 Write an Analyst Data **Note** on event A. Give the next analyst the candidate to compare, one alternative explanation and a reason to stop following the other candidate. Set the note’s distribution to **Your organisation only**. Compare your reasoning with this example from the exercise.
 
-![An event-level analyst note retains B for a comparison of templates and records why the analyst parked C.](img/misp-3/misp3-hypothesis-note.png)
+![An event-level analyst note retains B for a comparison of templates and records why the analyst parked C.](img/misp-3/misp3-hypothesis-note.png){fig-alt="The analyst notes a possible copied template at Delta Dispatch. Cairn Radio has a different DOM hash and an earlier address match."}
 
 Now change the question to *which two captures used the same IP address?* C becomes the relevant comparison again. The records stayed the same. The question changed which pivot was worth following. This is the [accept, refine or reject decision](validating-correlation.qmd#analyst-validation-accept-refine-or-reject) in practice.
 
-## Did the two portals share an address at the same time? {#passive-dns-explorer}
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Did the two sites share an address at the same time? {#passive-dns-explorer}
 
 A colleague thinks A and B once used the same address. Their web captures show different IPs. Could both observations be right? Check the history before adding a hosting claim to your note.
 
@@ -78,27 +82,27 @@ Import this second file as before, leaving the events unpublished. Each event co
 
 | Event | November 2026 (UTC) | Question name | A answer |
 |---|---|---|---|
-| D | 6 Nov 17:30 | `portal-alpha.example` | `198.51.100.27` |
-| E | 7 Nov 08:07 | `portal-beta.example` | `198.51.100.27` |
-| F | 7 Nov 08:04 | `portal-alpha.example` | `192.0.2.40` |
+| D | 6 Nov 17:30 | `delta-port.example` | `198.51.100.27` |
+| E | 7 Nov 08:07 | `delta-dispatch.example` | `198.51.100.27` |
+| F | 7 Nov 08:04 | `delta-port.example` | `192.0.2.40` |
 
 ### Start with the pair in capture A
 
 Open A’s **Pivot Explorer** tab. Choose **Structure** above the canvas and turn on **Cards**. On an empty canvas choose **Browse event elements**. If the canvas already contains nodes, use **Pivot → Event elements**.
 
-Search for `portal-alpha.example` and wait for the candidate count to update. Choose **Fetch**. In the **Review** panel at the bottom, expand the triangle beside `domain-ip`. Check the name and address inside it. Select the object row, leave the sign-in URL unchecked and choose **Ingest selected (1)**. This adds the pair to the canvas. The URL also contains the name, but the sensor records DNS answers and has no information about the path `/signin`.
+Search for `delta-port.example` and wait for the candidate count to update. Choose **Fetch**. In the **Review** panel at the bottom, expand the triangle beside `domain-ip`. Check the name and address inside it. Select the object row, leave the departures URL unchecked and choose **Ingest selected (1)**. This adds the pair to the canvas. The URL also contains the name, but the sensor records DNS answers and has no information about the path `/departures`.
 
-![The search matches two rows. Only the selected object contains both the domain and its address.](img/misp-3/pdns-object.png){fig-alt="Review shows the URL unchecked and the domain-ip object selected. Its children are portal-alpha.example and 192.0.2.40."}
+![The search matches two rows. Only the selected object contains both the domain and its address.](img/misp-3/pdns-object.png){fig-alt="Review shows the URL unchecked and the domain-ip object selected. Its children are delta-port.example and 192.0.2.40."}
 
 ### Follow the name to two DNS answers
 
-Collapse the bottom panel. Expand the card with its double chevron and click the body of the card to set the pivot origin. Open **Pivot** if the panel is closed. Under **Correlations**, tick only `domain: portal-alpha.example` and choose **Fetch**. Leaving the IP unchecked keeps the earlier shared-hosting capture C out of this search.
+Collapse the bottom panel. Expand the card with its double chevron and click the body of the card to set the pivot origin. Open **Pivot** if the panel is closed. Under **Correlations**, tick only `domain: delta-port.example` and choose **Fetch**. Leaving the IP unchecked keeps the earlier Cairn Radio capture C out of this search.
 
 ![A’s object has four correlations. Selecting the domain limits this pivot to two.](img/misp-3/pdns-domain.png){fig-alt="The Pivot panel shows the domain checked, the IP unchecked and two matches beside each field."}
 
 In **Review**, choose **Correlations** and expand both `domain-ip` rows. Match each object to its event using **EVENT_ID**. You should find D and F. Why does the panel show four results? Each answer brings its object and its parent event. **Review (5)** also counts the URL left over from the first search.
 
-![D pairs alpha with 198.51.100.27. F pairs it with 192.0.2.40, the address recorded in A.](img/misp-3/pdns-answers.png){fig-alt="Four rows in Correlations show event D and its expanded object, then event F and its expanded object. The two objects contain the same domain and different IPs."}
+![D pairs Delta Port with 198.51.100.27. F pairs it with 192.0.2.40, the address recorded in A.](img/misp-3/pdns-answers.png){fig-alt="Four rows in Correlations show event D and its expanded object, then event F and its expanded object. The two objects contain the same domain and different IPs."}
 
 Check the times in the sensor log. F falls inside A’s capture window. D gives you an earlier address to follow. With just these four rows in **Correlations**, choose **Ingest all 4**. On a busier instance select only the two exercise events and their objects, then use **Ingest selected**.
 
@@ -106,9 +110,9 @@ Check the times in the sensor log. F falls inside A’s capture window. D gives 
 
 Stay on A’s canvas. Collapse the panel, choose **Fit and center** and expand the two new object cards. Find the card connected to **Passive DNS D** by a solid line. Click its body. Under **Pivot → Correlations**, tick only `ip: 198.51.100.27` and choose **Fetch**. This reverse pivot searches saved answers by address. It makes no PTR query.
 
-Expand the objects in **Review**. Which domain do they share? Ingest the event and object rows for B and E, then fit the graph and expand their cards. Both show `portal-beta.example`. Only E is a passive DNS answer. B is a web capture. Check whether E’s observation falls within B’s capture window before reading the case note below.
+Expand the objects in **Review**. Which domain do they share? Ingest the event and object rows for B and E, then fit the graph and expand their cards. Both show `delta-dispatch.example`. Only E is a passive DNS answer. B is a web capture. Check whether E’s observation falls within B’s capture window before reading the case note below.
 
-![Start at A on the left. The dashed arrows follow the name to F and D, then D’s address to E and B. Solid lines connect objects to their source events.](img/misp-3/pdns-graph.png){fig-alt="Pivot Explorer shows A linked to F and D by portal-alpha.example. D links to E and B through 198.51.100.27. E and B both contain portal-beta.example."}
+![Start at A on the left. The dashed arrows follow the name to F and D, then D’s address to E and B. Solid lines connect objects to their source events.](img/misp-3/pdns-graph.png){fig-alt="Pivot Explorer shows A linked to F and D by delta-port.example. D links to E and B through 198.51.100.27. E and B both contain delta-dispatch.example."}
 
 As a control, select F’s object and fetch correlations for `192.0.2.40` alone. A is already on the canvas. The new event is C, a web capture six days earlier. Which sensor row places C there on 7 November?
 
@@ -118,58 +122,84 @@ If a branch is missing, check the exact value in **Value Intelligence → Occurr
 
 Add the following finding to A’s organisation-only note, citing the event UUIDs from your import so a reviewer can recover the rows.
 
-> The training sensor saw alpha at 198.51.100.27 on 6 November at 17:30 UTC (D) and beta there 14 hours 37 minutes later (E). At 08:04 UTC on 7 November it saw alpha at 192.0.2.40 (F), three minutes before the beta answer. The records support historical address reuse. Simultaneous use remains unresolved. Shared hosting or reassignment could explain the match.
+> The training sensor saw Delta Port at 198.51.100.27 on 6 November at 17:30 UTC (D) and Delta Dispatch there 14 hours 37 minutes later (E). At 08:04 UTC on 7 November it saw Delta Port at 192.0.2.40 (F), three minutes before the Delta Dispatch answer. The records support historical address reuse. Simultaneous use remains unresolved. Shared hosting or reassignment could explain the match.
 
 E falls inside B’s capture window of 08:05–08:20 UTC. No sensor row places C there on 7 November. Keep B for the template comparison and stop the hosting investigation here. To reopen it, ask for observations of both names during the same interval from a sensor with known coverage. A gap between answers tells you nothing about when an address stopped being served.
 
-## Can a graph identify the sender of an invoice? {#nacre-explorer}
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
 
-Finance at NovaCore Systems received a link to an invoice that appeared to come from NovaMatrix Systems. Someone followed the link. A colleague suggests **TA-700 Obsidian Jackal** because the group targets NovaCore. Before you read on, decide what evidence would let you distinguish that group from another one targeting the same company.
+## How many witnesses are in the graph? {#nacre-explorer}
+
+Cairn Radio has read out a report of a blank departures board at Delta Port. A passenger wants to know whether the Azure Ro-Pax ferry to Sound Harbor sailed. Your editor at Delta Dispatch has eight messages and two printed labels. Which records would you cite in the next bulletin?
+
+The [route map and original bulletins](ail-lab.qmd) place both piers at the Delta Port end of route S02. You can start here without running AIL or importing the web and DNS events.
 
 ::: {.content-visible when-format="html"}
-[Download the four Nacre events for MISP](examples/misp-nacre.json).
+[Download the five Delta Port events for MISP](examples/misp-delta-port.json).
 :::
 
 ::: {.content-hidden when-format="html"}
-[Download the four Nacre events for MISP](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-nacre.json).
+[Download the five Delta Port events for MISP](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-delta-port.json).
 :::
 
-This exercise stands on its own. In a MISP 3.0 training instance, open **More actions → Import Event → MISP Export File**. Select the file, leave **Publish imported events** cleared and choose **Import MISP file**. Look for one Nacre reference map and three NACRE-03 incident reports. All four are fictional, restricted to your organisation and have IDS disabled. No additional galaxy import is needed.
+Choose **More actions → Import Event → MISP Export File**. Leave **Publish imported events** cleared and choose **Import MISP file**. Expect one bulletin trail and four separate events for notices 21–24. All five are fictional and restricted to your organisation. IDS is off throughout. The CVE numbers and distribution fields are training text. Leave them offline.
 
-### Read the whole map
+### Read the bulletin trail
 
-Open **Nacre · Who targets NovaCore? → Pivot Explorer**. Choose **Structure** and turn on **Cards**. Use **Fit and center** to see the whole event. Count the separate groups before zooming in. How many paths can you follow from NovaCore to companies outside its group?
+Open **Nacre · Delta Port bulletin trail → Pivot Explorer**. Choose **Structure**, turn on **Cards** and use **Fit and center**. Find the three organisations around the outside of the graph. Follow the `part-of` arrows into Delta Port. Four source names lead there. Which two belong to desks that wrote shift logs? Which two reprint notices for passengers?
 
-![Ten separate groups in Pivot Explorer. Each contains two actors, three companies and one country. The cards have been arranged for comparison.](img/misp-3/nacre-world.png){fig-alt="The Structure view shows ten groups in two rows of five. Each has two identity cards pointing to the same four cards. The legend counts 60 objects and 80 object references."}
+![Delta Dispatch is on the left, Cairn Radio at the top and Delta Port on the right. Follow the upper branch for the display and the lower branch for the printer.](img/misp-3/nacre-world.png){fig-alt="Pivot Explorer shows 36 objects and 47 directed references. Service digest 18 mentions both faults. The North Pier cards lead to log 17 and the South Pier cards lead to log 20."}
 
-Check the **object** and **object-reference** counts in the legend. The map contains 60 objects and 80 directed references. The dock counts 120 nodes because each object also contains one attribute. Each arrow comes from the exercise catalogue. The **Correlation** tab can show zero matches even while **Structure** shows all 80 arrows.
+Check the legend for **36 objects and 47 references**. The dock counts **94 nodes** because it includes 58 attributes inside the objects. The arrows record relationships supplied with the exercise. The map has automatic correlation disabled. This keeps its copies of the notices out of the four case events’ correlation results.
 
-### Follow the arrows into NovaCore
+In the event’s **Objects** tab, filter for `publication` and press **Enter**. Each comment gives the source name used in AIL and the time in UTC. Expand the first four publications and read their **content**. Which one reports seeing the board, and which one credits a source that in turn credits someone else?
 
-In the graph’s **Search**, enter `NovaCore Systems` and press **Enter**. Zoom in until you can read the labels. If cards overlap, choose **Physics → Pause physics** and drag the two identity cards apart. Start at the company and trace both `targets` arrows back to their sources.
+![Eight publications, from shift log 17 to panel 24. Read the times in the comments. Log 20 predates both the digest and the radio script.](img/misp-3/nacre-publications.png){fig-alt="The eight source names are delta-port-north, delta-dispatch, cairn-radio, delta-port-south, delta-wire, delta-port-kiosk, delta-tickets and delta-port-panel."}
 
-The name **Obsidian Jackal** appears twice. In **Objects**, filter for `Obsidian Jackal` and press **Enter**. Compare the source UUIDs in the two comments.
+### Work backwards from the radio script
 
-![Both identities have four outgoing references. Their source identifiers differ.](img/misp-3/nacre-identities.png){fig-alt="The filtered list shows TA-700 with a source UUID beginning 6c922d71 and TA-710 with one beginning e69c8045."}
+Return to **Pivot Explorer**. Search for `Radio script 19` and zoom in. Choose **Physics → Pause physics** to move overlapping cards apart. Start at the script and follow each `credits` arrow. Then follow the `mentions` arrows to `CVE-2099-5201`. Why do three mentions lead back to a single witness?
 
-![Two records point to NovaCore. Following their other arrows reveals the same two additional targets and the same country.](img/misp-3/nacre-detail.png){fig-alt="TA-700 and TA-710 Obsidian Jackal each target NovaCore Systems, NovaMatrix Systems and NovaNimbus Systems. Both operate from the Asterin Union."}
+![Cairn Radio credits service digest 18. The digest credits shift log 17. All three publications mention the same display report.](img/misp-3/nacre-detail.png){fig-alt="Two credits arrows run from script 19 through digest 18 to log 17. Three mentions arrows converge on the North Pier reference."}
 
-Keep the records separate. If you look up the two UUIDs in the [source catalogue](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/relationships/world.json), you will find different assessments of sophistication. TA-700 is listed as minimal and TA-710 as advanced. The graph shows identical neighbours and no path to another group. It gives you no way to choose between the two actors for this invoice.
+Shift log 17 records the blank display at 08:10 UTC. At 08:35 the South Pier desk saw a working display and a printer feeding blank paper. Find the second `mentions` arrow from digest 18. It explains how a search for the display can lead you to a printer fault at a different pier. The digest names South Pier without citing a log number. Check log 20 before connecting the observations.
 
-### Test the hypothesis against the invoice
+### Find the copy with a different filename
 
-Open **NovaCore invoice investigation** in **Pivot Explorer → Structure**. Expand the three cards using the chevrons. Both arrows leave the file. The proxy record P01 supports the download. The sandbox summary S01 describes what the file did in a simulation. Which record shows execution on the employee’s workstation?
+Open **Nacre · Dispatch 21 · Delta Dispatch → Pivot Explorer → Structure**. Turn on **Cards** and expand the two files. Read the [two arrows into the text file](definitions.qmd#manual-and-human-driven-correlation). The dispatch carries a card. The QR image encodes it. Which SHA-256 would you use to find a reprint made with a different QR image?
 
-Switch to **Correlation** and expand both rows under **Correlated events**. Open the two events and compare their file and domain-IP objects with NovaCore’s.
+Switch to **Correlation** and expand both rows under **Correlated events**. Each has one match. Compare the matched fields before opening the events.
 
-| Report | Match with NovaCore | What changes? |
+| From dispatch 21 | Matching field | What the other record contains |
 |:---|:---|:---|
-| NovaNimbus invoice lure | Same file MD5 | The filename is now `Invoice-N03-copy.pdf.exe` and the address is different. |
-| NovaMatrix supplier payment phishing | Same address, `198.51.100.42` | Both the file MD5 and the domain differ. |
+| Kiosk 22 | Card SHA-256 beginning `5e123d60` | `azure-ro-pax.txt` carries the same North Pier text as `delta-port.txt`. |
+| Dispatch 23 | Filename `delta-port.txt` | The content is the South Pier printer notice. Its SHA-256 starts with `74f7354a`. |
 
-Record your decision in an organisation-only note on the NovaCore event. A reviewer should be able to tell which lead you would follow first and what would change your mind.
+Open dispatch 23 and follow its card hash. You should reach panel 24. Now follow the panel’s filename back to kiosk 22. Sketch the four links and label each with the field that produced it. Which two links would you keep if the editor asked only for reprints?
 
-> Compare the NovaNimbus file first. The matching MD5 warrants checking the samples or obtaining stronger hashes. Keep NovaMatrix as an infrastructure lead. Neither report identifies the sender. P01 shows a download and S01 describes sandbox behaviour. Check endpoint process records around the download time before claiming that the file ran on the workstation. Leave attribution open.
+The four case events correlate the text files by name and SHA-256. To check a digest, decode the Base64 line in the [corresponding AIL submission](ail-lab.qmd#ail-harbour-relays) and hash the resulting bytes without adding a newline. The North Pier text is `Delta Port | North Pier display | Log 17`. Hashing the Base64 line or the PNG gives a different result.
+
+For a final check, return to the bulletin trail and search for `DELTA-PORT-17`. Follow the two `encodes` arrows back to the printed labels. Compare their sources with the [barcode view in AIL](inventory.qmd#graphically-encoded-information-qr-codes-barcodes-and-visual-payloads). Would either label change your witness count?
+
+Record your decision as an organisation-only note on dispatch 21. Give the editor one source for the board failure, the reprint you found and the record you still need.
+
+> North Pier logged a blank board at 08:10 UTC. Delta Dispatch and Cairn Radio repeated that report. Kiosk 22 reproduces dispatch 21’s card. The printer report concerns South Pier. We have one firsthand account of the blank board. Check the S02 departure register or the Sound Harbor arrival log before reporting whether the ferry sailed.
+
+### Optional comparison with the company graph
+
+::: {.content-visible when-format="html"}
+[Download the original four Nacre company and invoice events](examples/misp-nacre.json).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the original four Nacre company and invoice events](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-nacre.json).
+:::
+
+Use a separate training instance to preserve the counts above. Import the file unpublished and open **Nacre · Who targets NovaCore? → Pivot Explorer → Structure**. Turn on **Cards** and fit the 60 objects and 80 references. Search for `NovaCore Systems` and follow the two `targets` arrows backwards. In **Objects**, filter for `Obsidian Jackal`. TA-700 and TA-710 share a name, three targets and a country. Compare the source UUIDs in the comments before deciding whether to combine the records.
+
+Open **NovaCore invoice investigation → Correlation**. NovaNimbus shares the file MD5 and NovaMatrix shares only an IP address. Compare the files first. The evidence leaves the identity of the sender open, just as a departures board alone leaves the sailing question open.
 
 ## Try it with the attachment reports
 
@@ -214,12 +244,18 @@ Now suppose a feed publishes an advisory the following day. Its rule cites a CVE
 
 [^stix-times]: STIX 2.1 §4.14 distinguishes the first and last observation times of Observed Data from object creation and modification times. Its Indicator object (§4.7) describes a detection pattern with a validity interval. [STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html).
 
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
 ## Exercise and screenshot credits
 
-The four Pivot Explorer screenshots in the passive DNS exercise were captured on an isolated MISP 3.0.2 instance using the web capture and passive DNS training files. Both imports used an administrator account and left all six events unpublished. The cards were expanded and arranged by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for more on the graph controls.
+The MISP screenshots in this chapter, the definitions and the correlation checks come from an isolated MISP 3.0.2 instance. We imported the three web captures, three passive DNS observations and five Delta Port events as unpublished events. We arranged the cards by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for the controls.
 
-The three web captures and four original MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.
+The web exercise adapts the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Delta Port adaptation changes the sites, URLs, cookies, DOM fingerprints and record identifiers. The training sensor observations and newsroom records were written for this book.
 
 The Nacre exercise adapts the MISP Project’s [Synthetic Exercise World](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [NACRE-03 invoice exercise](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/misp-exercise/invoice-investigation.md) credits Koen Van Impe’s MISP user training.
 
-The map converts the 60 entries in `world.json` (credited to the MISP Project and GPT-5.3-Codex) to identity, organization and geolocation objects. It preserves the source UUIDs in comments and the explicit `related` links as 60 `targets` and 20 `operates-from` references. Automatic correlation is disabled on the map’s text fields. The three invoice events retain the [example objects and references](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/misp-exercise/examples) with new record UUIDs and organisation-only distribution. The adaptation omits upstream reports, standalone links and creator organisations. The Nacre screenshots throughout the book come from this import on MISP 3.0.2.
+The optional company map converts the 60 entries in `world.json` (credited to the MISP Project and GPT-5.3-Codex) to identity, organization and geolocation objects. It preserves the source UUIDs in comments and the explicit `related` links as 60 `targets` and 20 `operates-from` references. Automatic correlation is disabled on the map’s text fields. The three invoice events retain the [example objects and references](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/misp-exercise/examples) with new record UUIDs and organisation-only distribution. The adaptation omits upstream reports, standalone links and creator organisations.
+
+The Delta Port graph uses the eight AIL submissions as publications, with line breaks replaced by spaces. The source comments preserve the AIL names and times. The filenames, QR images and printed labels come from the standalone AIL exercise.

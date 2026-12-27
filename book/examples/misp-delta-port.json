@@ -1,0 +1,1863 @@
+{
+  "response": [
+    {
+      "Event": {
+        "uuid": "aedbd40c-0ffc-590f-a302-37d9db71cd7b",
+        "info": "Nacre · Delta Port bulletin trail",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "1",
+        "threat_level_id": "4",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "e8494344-6752-5538-a441-2c8f85fb47fb",
+            "name": "organization",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Nacre newsroom exercise",
+            "Attribute": [
+              {
+                "uuid": "3837734b-0353-51c9-a558-8ec0155fe31c",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "Delta Port",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "980414c2-586d-5744-ae4b-38917a1a80f7",
+            "name": "organization",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Nacre newsroom exercise",
+            "Attribute": [
+              {
+                "uuid": "5b8332d4-ee93-5b5b-9f9c-7b7de41cdd4e",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "Delta Dispatch",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "a8b45aeb-3553-5f56-953c-1cdc93137f10",
+            "name": "organization",
+            "description": "An object which describes an organization.",
+            "template_uuid": "f750e12b-127a-432c-b022-b3f9153c4e2a",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "Nacre newsroom exercise",
+            "Attribute": [
+              {
+                "uuid": "236a7df4-44ea-5053-81e2-e1bb14430c30",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "Cairn Radio",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "2ceb189b-4538-5d4d-b62f-a9d2e8d2b8df",
+            "name": "geolocation",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "North Pier, Delta Port",
+            "Attribute": [
+              {
+                "uuid": "612bd825-f707-55b9-8782-50765145270d",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "address",
+                "value": "North Pier",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "72803be9-922a-5582-88f4-860df803faf5",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "city",
+                "value": "Delta Port",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "ea6eebe3-f393-5c4a-b3bc-0f189213df81",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "country",
+                "value": "Neruva Federation",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "ad87f969-3473-597b-9192-669461fbbf92",
+            "name": "annotation",
+            "description": "An annotation object allowing analysts to add annotations, comments, executive summary to a MISP event, objects or attributes.",
+            "template_uuid": "5d8dc046-15a1-4ca3-a09f-ed4ede7c4487",
+            "template_version": "3",
+            "distribution": "5",
+            "comment": "Fictional training reference",
+            "Attribute": [
+              {
+                "uuid": "6f62024f-d778-56fe-94a8-6829fc8f8ae1",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "text",
+                "value": "CVE-2099-5201",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "55f6ec20-21d1-54c3-8d60-4fa2300c39b8",
+            "name": "geolocation",
+            "description": "An object to describe a geographic location.",
+            "template_uuid": "cd6f2238-ba55-4888-82c4-104e6e1acf21",
+            "template_version": "9",
+            "distribution": "5",
+            "comment": "South Pier, Delta Port",
+            "Attribute": [
+              {
+                "uuid": "0197b4a2-20cc-56c6-97ca-5cbd73a0cb85",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "address",
+                "value": "South Pier",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "ee0d840d-5da0-5900-9b32-9910ff24a151",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "city",
+                "value": "Delta Port",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "474d728d-e5f2-556e-a543-9cd773328023",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "country",
+                "value": "Neruva Federation",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "14dfe85a-cc02-51d3-ac68-8375b42c997e",
+            "name": "annotation",
+            "description": "An annotation object allowing analysts to add annotations, comments, executive summary to a MISP event, objects or attributes.",
+            "template_uuid": "5d8dc046-15a1-4ca3-a09f-ed4ede7c4487",
+            "template_version": "3",
+            "distribution": "5",
+            "comment": "Fictional training reference",
+            "Attribute": [
+              {
+                "uuid": "a7f2a91d-0a93-5ab0-a72e-62938a02384b",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "text",
+                "value": "CVE-2099-5202",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "e82febf6-0760-5d3e-8463-cfa9f769180a",
+            "name": "annotation",
+            "description": "An annotation object allowing analysts to add annotations, comments, executive summary to a MISP event, objects or attributes.",
+            "template_uuid": "5d8dc046-15a1-4ca3-a09f-ed4ede7c4487",
+            "template_version": "3",
+            "distribution": "5",
+            "comment": "Distribution field only",
+            "Attribute": [
+              {
+                "uuid": "bf57a53b-d52a-571a-b489-a1d96dd5d858",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "text",
+                "value": "nacre_delta_dispatch_2099",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "ebf87a58-3783-553f-a1d3-ac90fc74b689",
+            "name": "annotation",
+            "description": "An annotation object allowing analysts to add annotations, comments, executive summary to a MISP event, objects or attributes.",
+            "template_uuid": "5d8dc046-15a1-4ca3-a09f-ed4ede7c4487",
+            "template_version": "3",
+            "distribution": "5",
+            "comment": "Distribution field only",
+            "Attribute": [
+              {
+                "uuid": "2373159d-84e6-5b2c-8008-88fe2ca25dd4",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "text",
+                "value": "nacre_azure_passengers_2099",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "9f6b7ea0-e75e-522e-bcd8-087af2267e3e",
+            "name": "annotation",
+            "description": "An annotation object allowing analysts to add annotations, comments, executive summary to a MISP event, objects or attributes.",
+            "template_uuid": "5d8dc046-15a1-4ca3-a09f-ed4ede7c4487",
+            "template_version": "3",
+            "distribution": "5",
+            "comment": "Code 128 label value",
+            "Attribute": [
+              {
+                "uuid": "23b854b1-ffa4-54a4-a48c-5c97ace610f8",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "text",
+                "value": "DELTA-PORT-17",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc"
+          },
+          {
+            "uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-port-north / 08:10 UTC",
+            "Attribute": [
+              {
+                "uuid": "80671c6b-4480-59f3-a99b-25243ff63049",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Shift log 17",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "d6401649-cea3-5197-98b2-4b04a4f72bf4",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Shift log 17 | Delta Port, North Pier | 08:10 UTC I saw a blank departures board after the Azure Ro-Pax timetable change. The ticket printer worked. I filed the display report as CVE-2099-5201.",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "06c04f07-b124-5b2c-91cc-72ff37dd5db1",
+                "object_uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "065c9b83-bc4f-583f-b715-8c72e3c6e762"
+              },
+              {
+                "uuid": "9eaf4e40-1582-5858-b34d-f6ea92eb976a",
+                "object_uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7",
+                "relationship_type": "observed-at",
+                "referenced_uuid": "2ceb189b-4538-5d4d-b62f-a9d2e8d2b8df"
+              },
+              {
+                "uuid": "b9adba7c-59e2-54c7-84bf-65d0eaab92b5",
+                "object_uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7",
+                "relationship_type": "mentions",
+                "referenced_uuid": "ad87f969-3473-597b-9192-669461fbbf92"
+              }
+            ]
+          },
+          {
+            "uuid": "065c9b83-bc4f-583f-b715-8c72e3c6e762",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Shift log 17",
+            "Attribute": [
+              {
+                "uuid": "2e97c962-048d-520f-adfc-6ba05c8d1921",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-port-north",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "0e51ed5d-a95c-52d8-ba26-c9d94ae26445",
+                "object_uuid": "065c9b83-bc4f-583f-b715-8c72e3c6e762",
+                "relationship_type": "part-of",
+                "referenced_uuid": "e8494344-6752-5538-a441-2c8f85fb47fb"
+              }
+            ]
+          },
+          {
+            "uuid": "64542f87-108f-58e9-ae1c-7c04a8438340",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-dispatch / 09:00 UTC",
+            "Attribute": [
+              {
+                "uuid": "72ce2662-b737-588c-b436-740bddd94a51",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Service digest 18",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "ca1049fe-8c8f-56b8-8845-40079fa664bc",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Service digest 18 | Delta Dispatch | 09:00 UTC We took the North Pier display report (CVE-2099-5201) from Delta Port shift log 17. In a separate entry, South Pier reported a printer fault (CVE-2099-5202).",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "df61c272-3e0f-5632-8dac-d025968db9bf",
+                "object_uuid": "64542f87-108f-58e9-ae1c-7c04a8438340",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "d89da044-8273-5f87-8ed2-df57d8bd2309"
+              },
+              {
+                "uuid": "1c439f3f-1aa4-519c-a7cd-a7bed2b466de",
+                "object_uuid": "64542f87-108f-58e9-ae1c-7c04a8438340",
+                "relationship_type": "mentions",
+                "referenced_uuid": "ad87f969-3473-597b-9192-669461fbbf92"
+              },
+              {
+                "uuid": "9d03a4ce-4e04-5f47-8ac3-382c0c498ec5",
+                "object_uuid": "64542f87-108f-58e9-ae1c-7c04a8438340",
+                "relationship_type": "mentions",
+                "referenced_uuid": "14dfe85a-cc02-51d3-ac68-8375b42c997e"
+              },
+              {
+                "uuid": "07e70d2c-cb71-5736-b7d5-36da980a16bc",
+                "object_uuid": "64542f87-108f-58e9-ae1c-7c04a8438340",
+                "relationship_type": "credits",
+                "referenced_uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7"
+              }
+            ]
+          },
+          {
+            "uuid": "d89da044-8273-5f87-8ed2-df57d8bd2309",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Service digest 18",
+            "Attribute": [
+              {
+                "uuid": "ada49997-212f-50ab-bd76-16e2f75d8e51",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-dispatch",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "23206663-467c-5483-b05d-b675d5341498",
+                "object_uuid": "d89da044-8273-5f87-8ed2-df57d8bd2309",
+                "relationship_type": "part-of",
+                "referenced_uuid": "980414c2-586d-5744-ae4b-38917a1a80f7"
+              }
+            ]
+          },
+          {
+            "uuid": "4b5edf77-29f6-5c1d-a0ec-68cd333232dc",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "cairn-radio / 09:15 UTC",
+            "Attribute": [
+              {
+                "uuid": "1a98cab8-42ac-52ff-82de-8d7fbc1cf415",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Radio script 19",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "716aceb4-de8d-598d-b343-777c07a82473",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Radio script 19 | Cairn Radio | 09:15 UTC Read out the blank board notice for Delta Port, North Pier, CVE-2099-5201. Our source is Delta Dispatch service digest 18. We have no reporter at the pier.",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "5faa1cc5-a122-5913-a8f7-b2caef5d4498",
+                "object_uuid": "4b5edf77-29f6-5c1d-a0ec-68cd333232dc",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "8536099c-a788-5771-9c63-70ea09e488c8"
+              },
+              {
+                "uuid": "997065a1-6a10-5833-aa57-35cf7d8ddba1",
+                "object_uuid": "4b5edf77-29f6-5c1d-a0ec-68cd333232dc",
+                "relationship_type": "mentions",
+                "referenced_uuid": "ad87f969-3473-597b-9192-669461fbbf92"
+              },
+              {
+                "uuid": "7990f4f4-a137-5e60-9595-4fca63a5d30f",
+                "object_uuid": "4b5edf77-29f6-5c1d-a0ec-68cd333232dc",
+                "relationship_type": "credits",
+                "referenced_uuid": "64542f87-108f-58e9-ae1c-7c04a8438340"
+              }
+            ]
+          },
+          {
+            "uuid": "8536099c-a788-5771-9c63-70ea09e488c8",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Radio script 19",
+            "Attribute": [
+              {
+                "uuid": "6bcc1e58-4e76-5466-9389-c0274a2702e8",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "cairn-radio",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "84b8363a-6399-584c-9797-50cbc27d2d80",
+                "object_uuid": "8536099c-a788-5771-9c63-70ea09e488c8",
+                "relationship_type": "part-of",
+                "referenced_uuid": "a8b45aeb-3553-5f56-953c-1cdc93137f10"
+              }
+            ]
+          },
+          {
+            "uuid": "fb38e729-647e-5181-a5f5-fb081e8980a1",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-port-south / 08:35 UTC",
+            "Attribute": [
+              {
+                "uuid": "cee57ebf-50fa-54d1-b437-0ef1cf545bac",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Shift log 20",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "f6ef09ea-b770-57d4-9344-074b5bff50a7",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Shift log 20 | Delta Port, South Pier | 08:35 UTC I saw the ticket printer feed blank paper. The departures board was working. I filed the printer report as CVE-2099-5202.",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "ba2aba95-d021-51ec-9381-3c3f0d74f9b7",
+                "object_uuid": "fb38e729-647e-5181-a5f5-fb081e8980a1",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "a09ead2c-5417-5e5f-b2b3-32b4f10591d9"
+              },
+              {
+                "uuid": "8116dedd-7376-521f-a50e-6fef82c13c6e",
+                "object_uuid": "fb38e729-647e-5181-a5f5-fb081e8980a1",
+                "relationship_type": "observed-at",
+                "referenced_uuid": "55f6ec20-21d1-54c3-8d60-4fa2300c39b8"
+              },
+              {
+                "uuid": "f67ef99d-1085-550a-a92a-5ca259d7759f",
+                "object_uuid": "fb38e729-647e-5181-a5f5-fb081e8980a1",
+                "relationship_type": "mentions",
+                "referenced_uuid": "14dfe85a-cc02-51d3-ac68-8375b42c997e"
+              }
+            ]
+          },
+          {
+            "uuid": "a09ead2c-5417-5e5f-b2b3-32b4f10591d9",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Shift log 20",
+            "Attribute": [
+              {
+                "uuid": "91c363dc-46e8-5979-a004-648a0f1ea6da",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-port-south",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "1aabad6e-a039-5c99-8e21-a0d3c68286dc",
+                "object_uuid": "a09ead2c-5417-5e5f-b2b3-32b4f10591d9",
+                "relationship_type": "part-of",
+                "referenced_uuid": "e8494344-6752-5538-a441-2c8f85fb47fb"
+              }
+            ]
+          },
+          {
+            "uuid": "d6990422-c942-517d-8307-46566ab82cd7",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-wire / 09:20 UTC",
+            "Attribute": [
+              {
+                "uuid": "719cbeac-5749-56cd-8c76-96ea80e42fa8",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Dispatch 21",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "c970363a-9974-522f-adce-8682114533a1",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Dispatch 21 | Delta Dispatch | 09:20 UTC Delta Port, North Pier display follow-up for CVE-2099-5201. Distribution field tg://resolve?domain=nacre_delta_dispatch_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "093240ff-5c1c-5ed2-9f00-d58acb2f365b",
+                "object_uuid": "d6990422-c942-517d-8307-46566ab82cd7",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "cda90c46-ee25-5c2a-ae7c-d98accf73bd5"
+              },
+              {
+                "uuid": "852881f8-7be6-5b1c-85ff-a06fb9a98a98",
+                "object_uuid": "d6990422-c942-517d-8307-46566ab82cd7",
+                "relationship_type": "mentions",
+                "referenced_uuid": "ad87f969-3473-597b-9192-669461fbbf92"
+              },
+              {
+                "uuid": "360a5078-30be-57ce-9784-a760c23cfbc7",
+                "object_uuid": "d6990422-c942-517d-8307-46566ab82cd7",
+                "relationship_type": "carries",
+                "referenced_uuid": "22f34096-43d4-505a-8f89-229ebcfd43bc"
+              },
+              {
+                "uuid": "4767ef19-6cd9-5e7c-905e-a8594a69a67f",
+                "object_uuid": "d6990422-c942-517d-8307-46566ab82cd7",
+                "relationship_type": "lists",
+                "referenced_uuid": "e82febf6-0760-5d3e-8463-cfa9f769180a"
+              },
+              {
+                "uuid": "0da3dd9e-e11c-5d0f-8dbe-c8882b5ffaff",
+                "object_uuid": "d6990422-c942-517d-8307-46566ab82cd7",
+                "relationship_type": "has-label",
+                "referenced_uuid": "b59d99fe-3f4d-50b7-adc2-cbcd12a9baf8"
+              }
+            ]
+          },
+          {
+            "uuid": "cda90c46-ee25-5c2a-ae7c-d98accf73bd5",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Dispatch 21",
+            "Attribute": [
+              {
+                "uuid": "a01c1631-122f-5fc3-8b39-0fa662b85f31",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-wire",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "ebf20de7-a918-55d3-a89e-47c8f5591666",
+                "object_uuid": "cda90c46-ee25-5c2a-ae7c-d98accf73bd5",
+                "relationship_type": "part-of",
+                "referenced_uuid": "980414c2-586d-5744-ae4b-38917a1a80f7"
+              }
+            ]
+          },
+          {
+            "uuid": "22f34096-43d4-505a-8f89-229ebcfd43bc",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | North Pier display | Log 17",
+            "Attribute": [
+              {
+                "uuid": "f546d268-d252-5f09-9500-dbecbf99cbd2",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port.txt",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "ef551009-a5b2-50c9-8938-c3f8082ad4fd",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "5e123d60a2f3e8597a19d0e2d7b75a9faedbcb4f6e8b0354013aedda7a91061c",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "25f91eef-1fa7-5910-8055-f74560068cba",
+                "object_uuid": "22f34096-43d4-505a-8f89-229ebcfd43bc",
+                "relationship_type": "cites",
+                "referenced_uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7"
+              }
+            ]
+          },
+          {
+            "uuid": "9d5c9f8b-e19d-5d13-a154-b58f7abdc41e",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Dispatch 21",
+            "Attribute": [
+              {
+                "uuid": "8a87cf83-8721-57cf-ad52-7551ee2426c5",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-wire.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "a4b5390f-fab7-5538-9bb0-5a4204db16aa",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "bff4b28ebd03302deed3cd945880c4b344edae88e34ae4adfa8ad7bd49f74480",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "3f328d6e-1d56-5ad1-96a5-0166e7159bbd",
+                "object_uuid": "9d5c9f8b-e19d-5d13-a154-b58f7abdc41e",
+                "relationship_type": "encodes",
+                "referenced_uuid": "22f34096-43d4-505a-8f89-229ebcfd43bc"
+              }
+            ]
+          },
+          {
+            "uuid": "b59d99fe-3f4d-50b7-adc2-cbcd12a9baf8",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Printed label for Dispatch 21",
+            "Attribute": [
+              {
+                "uuid": "06d1649b-4a7e-5c09-a019-edb993dc1473",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "label-1.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "d20a4b10-37d1-544e-8fcb-16390c6f0635",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "e71f8138a8338f33f164f4d51bfaa4caaf7ec71526bac504d8e662e302b5724e",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "58733a83-af75-564f-a0f8-8b6871f5b24b",
+                "object_uuid": "b59d99fe-3f4d-50b7-adc2-cbcd12a9baf8",
+                "relationship_type": "encodes",
+                "referenced_uuid": "9f6b7ea0-e75e-522e-bcd8-087af2267e3e"
+              }
+            ]
+          },
+          {
+            "uuid": "addfb07f-a3ae-50de-9ceb-10c10faf3718",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-port-kiosk / 09:25 UTC",
+            "Attribute": [
+              {
+                "uuid": "0d10d7e7-bb25-5fbc-b826-5edb4629b45c",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Kiosk 22",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "0fecc0ea-8f89-5e86-979a-294e51e2f1bf",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Kiosk 22 | Delta Port | 09:25 UTC Reprint this card on the Azure Ro-Pax passenger screen for Sound Harbor. Distribution field tg://resolve?domain=nacre_azure_passengers_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "3c367de4-7fc9-5bda-a2e9-3d6883036e5e",
+                "object_uuid": "addfb07f-a3ae-50de-9ceb-10c10faf3718",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "9d62ad0c-fa9f-5879-99a0-94b8d9e50d5f"
+              },
+              {
+                "uuid": "97448ff6-aa31-58ad-9c7a-ec4b0350e954",
+                "object_uuid": "addfb07f-a3ae-50de-9ceb-10c10faf3718",
+                "relationship_type": "carries",
+                "referenced_uuid": "4fa0607c-f120-5254-ab7c-92a271e8efcf"
+              },
+              {
+                "uuid": "475e231e-6039-5036-8a1f-3dedb7f9fa5c",
+                "object_uuid": "addfb07f-a3ae-50de-9ceb-10c10faf3718",
+                "relationship_type": "lists",
+                "referenced_uuid": "ebf87a58-3783-553f-a1d3-ac90fc74b689"
+              },
+              {
+                "uuid": "8e76ea86-b430-5b7c-b006-fbde726f7a9f",
+                "object_uuid": "addfb07f-a3ae-50de-9ceb-10c10faf3718",
+                "relationship_type": "has-label",
+                "referenced_uuid": "c0479564-cc65-5c33-a221-25fdf7ef134d"
+              }
+            ]
+          },
+          {
+            "uuid": "9d62ad0c-fa9f-5879-99a0-94b8d9e50d5f",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Kiosk 22",
+            "Attribute": [
+              {
+                "uuid": "57d71235-fa73-540a-a491-e199316904aa",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-port-kiosk",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "753ae2a5-dd7c-5ef1-aead-1f4fbdfadbf6",
+                "object_uuid": "9d62ad0c-fa9f-5879-99a0-94b8d9e50d5f",
+                "relationship_type": "part-of",
+                "referenced_uuid": "e8494344-6752-5538-a441-2c8f85fb47fb"
+              }
+            ]
+          },
+          {
+            "uuid": "4fa0607c-f120-5254-ab7c-92a271e8efcf",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | North Pier display | Log 17",
+            "Attribute": [
+              {
+                "uuid": "66ef9d91-e55a-5324-92e6-55941c6d23ee",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "azure-ro-pax.txt",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "76998046-0c7d-51ff-baa9-b420da7a3b1d",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "5e123d60a2f3e8597a19d0e2d7b75a9faedbcb4f6e8b0354013aedda7a91061c",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "02d3b3cb-0b2e-5f03-bbd0-793d14c4baa9",
+                "object_uuid": "4fa0607c-f120-5254-ab7c-92a271e8efcf",
+                "relationship_type": "cites",
+                "referenced_uuid": "6b44406e-d2d0-5474-be74-a3968d0d83a7"
+              }
+            ]
+          },
+          {
+            "uuid": "540d0e60-9e24-5e7f-8800-8343f43b91ab",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Kiosk 22",
+            "Attribute": [
+              {
+                "uuid": "1f47d783-d70d-5bbf-8638-58e12bc59ef2",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port-kiosk.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "d5e0c73d-98b2-51f1-bc52-8d3139bba968",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "a3ab6eda603672dbbc66965dd511f4202c5a3a7211950d483c2e88fb3257425c",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "89aa22cc-c382-54af-98f0-85e1fc2160eb",
+                "object_uuid": "540d0e60-9e24-5e7f-8800-8343f43b91ab",
+                "relationship_type": "encodes",
+                "referenced_uuid": "4fa0607c-f120-5254-ab7c-92a271e8efcf"
+              }
+            ]
+          },
+          {
+            "uuid": "c0479564-cc65-5c33-a221-25fdf7ef134d",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Printed label for Kiosk 22",
+            "Attribute": [
+              {
+                "uuid": "e4517642-7f65-5c64-9c8c-ce2afc7f6b98",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "label-2.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "0aa913f8-8212-5c86-854d-f9005a8ed916",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "9fb22099b9d0544ac2efb4a7153d4248e05cfe88bdcc031fefa7a0d44d8a86db",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "93ea9933-1320-5c91-b91a-dcbf10386f08",
+                "object_uuid": "c0479564-cc65-5c33-a221-25fdf7ef134d",
+                "relationship_type": "encodes",
+                "referenced_uuid": "9f6b7ea0-e75e-522e-bcd8-087af2267e3e"
+              }
+            ]
+          },
+          {
+            "uuid": "63435965-c065-5a34-9d17-2a6074ab72e2",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-tickets / 09:30 UTC",
+            "Attribute": [
+              {
+                "uuid": "8d01ce91-22fe-580f-8e6b-18d435bdb26e",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Dispatch 23",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "aef0f942-901b-5b11-853e-8b04e2c1b234",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Dispatch 23 | Delta Dispatch | 09:30 UTC Delta Port, South Pier printer follow-up for CVE-2099-5202. Distribution field tg://resolve?domain=nacre_delta_dispatch_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "e4cc4563-81ee-5f5f-b3fc-cf1c284614d9",
+                "object_uuid": "63435965-c065-5a34-9d17-2a6074ab72e2",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "0712801b-1633-5913-b75c-2d82ab37ee7c"
+              },
+              {
+                "uuid": "9924afa5-f836-50fb-9af0-884df2cadd42",
+                "object_uuid": "63435965-c065-5a34-9d17-2a6074ab72e2",
+                "relationship_type": "mentions",
+                "referenced_uuid": "14dfe85a-cc02-51d3-ac68-8375b42c997e"
+              },
+              {
+                "uuid": "df59abdb-a760-5c51-a348-c77e7eecf4fb",
+                "object_uuid": "63435965-c065-5a34-9d17-2a6074ab72e2",
+                "relationship_type": "carries",
+                "referenced_uuid": "95f6a61a-feee-5cb1-a9a8-912de215cbb4"
+              },
+              {
+                "uuid": "ad01133c-c959-5a85-a65b-2b7abbfc53bc",
+                "object_uuid": "63435965-c065-5a34-9d17-2a6074ab72e2",
+                "relationship_type": "lists",
+                "referenced_uuid": "e82febf6-0760-5d3e-8463-cfa9f769180a"
+              }
+            ]
+          },
+          {
+            "uuid": "0712801b-1633-5913-b75c-2d82ab37ee7c",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Dispatch 23",
+            "Attribute": [
+              {
+                "uuid": "55709ebe-fa9a-5659-affc-1b9d03188d5f",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-tickets",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "b449d0b9-13e2-50c1-8a8d-2705a87aed44",
+                "object_uuid": "0712801b-1633-5913-b75c-2d82ab37ee7c",
+                "relationship_type": "part-of",
+                "referenced_uuid": "980414c2-586d-5744-ae4b-38917a1a80f7"
+              }
+            ]
+          },
+          {
+            "uuid": "95f6a61a-feee-5cb1-a9a8-912de215cbb4",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | South Pier printer | Log 20",
+            "Attribute": [
+              {
+                "uuid": "9efc2785-b9fe-5df1-93b8-c84acd9542f4",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port.txt",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "42ffee63-b144-5bcd-aa3f-eb7aa0c5f5b8",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "74f7354ab16bbbe4260d184894a429430e91438f8939dd4c44dfd891355736f0",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "e923bd0a-8b7f-5601-a09d-2f75e8304806",
+                "object_uuid": "95f6a61a-feee-5cb1-a9a8-912de215cbb4",
+                "relationship_type": "cites",
+                "referenced_uuid": "fb38e729-647e-5181-a5f5-fb081e8980a1"
+              }
+            ]
+          },
+          {
+            "uuid": "c33d49e4-bb13-5a56-b7d8-f45b5f414dec",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Dispatch 23",
+            "Attribute": [
+              {
+                "uuid": "a4965223-5149-598a-9aed-00d1ba79b1b8",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-tickets.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "3903d8fc-aa18-5d02-8818-e315914fb268",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "5cda5f8130f5bf86f09c83756eea08ba95266638e776fd67000a041265d5d232",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "ddc9a604-2704-5c9d-b87b-1fe06b565358",
+                "object_uuid": "c33d49e4-bb13-5a56-b7d8-f45b5f414dec",
+                "relationship_type": "encodes",
+                "referenced_uuid": "95f6a61a-feee-5cb1-a9a8-912de215cbb4"
+              }
+            ]
+          },
+          {
+            "uuid": "c22f73ef-b61b-5ea0-a786-48c5c3542956",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-port-panel / 09:35 UTC",
+            "Attribute": [
+              {
+                "uuid": "ac844669-cbc2-54be-bf5f-9a933d075beb",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Panel 24",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "d84e8fb9-66a6-592b-89c8-bf5e99943d2a",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Panel 24 | Delta Port | 09:35 UTC Repeat this notice at the Azure Ro-Pax ticket counter. Distribution field tg://resolve?domain=nacre_azure_passengers_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "aa0f4094-c859-5a1c-9ebc-135d1daf1bc7",
+                "object_uuid": "c22f73ef-b61b-5ea0-a786-48c5c3542956",
+                "relationship_type": "reported-by",
+                "referenced_uuid": "2a82aac1-99e6-5d73-9264-73b4e24f2a6a"
+              },
+              {
+                "uuid": "a86822c4-0983-5e62-8756-f24301f1331c",
+                "object_uuid": "c22f73ef-b61b-5ea0-a786-48c5c3542956",
+                "relationship_type": "carries",
+                "referenced_uuid": "4ce304cf-fbb5-5ea2-a0d8-87b7faef56f0"
+              },
+              {
+                "uuid": "9d1692d4-77fa-5031-aed5-a22249f6afa9",
+                "object_uuid": "c22f73ef-b61b-5ea0-a786-48c5c3542956",
+                "relationship_type": "lists",
+                "referenced_uuid": "ebf87a58-3783-553f-a1d3-ac90fc74b689"
+              }
+            ]
+          },
+          {
+            "uuid": "2a82aac1-99e6-5d73-9264-73b4e24f2a6a",
+            "name": "identity",
+            "description": "Identities can represent actual individuals, organizations, or groups (e.g., ACME, Inc.) as well as classes of individuals, organizations, systems or groups (e.g., the finance sector).  The Identity SDO can capture basic identifying information, contact information, and the sectors that the Identity belongs to. Identity is used in STIX to represent, among other things, targets of attacks, information sources, object creators, and threat actor identities. (ref. STIX 2.1 - 4.5)",
+            "template_uuid": "ae85b960-b507-4de2-a32c-9cfb8f25f990",
+            "template_version": "1",
+            "distribution": "5",
+            "comment": "Source of Panel 24",
+            "Attribute": [
+              {
+                "uuid": "4eed68b7-cffe-5a8f-b0c4-d4be109b5bb4",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "delta-port-panel",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "2ca9d409-f123-5b04-a6df-11e7a5931516",
+                "object_uuid": "2a82aac1-99e6-5d73-9264-73b4e24f2a6a",
+                "relationship_type": "part-of",
+                "referenced_uuid": "e8494344-6752-5538-a441-2c8f85fb47fb"
+              }
+            ]
+          },
+          {
+            "uuid": "4ce304cf-fbb5-5ea2-a0d8-87b7faef56f0",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | South Pier printer | Log 20",
+            "Attribute": [
+              {
+                "uuid": "c464dabd-3473-5158-a2d3-6e1bfd9b78e0",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "azure-ro-pax.txt",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "dcc4a510-767c-58ee-b151-45db6abb6695",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "74f7354ab16bbbe4260d184894a429430e91438f8939dd4c44dfd891355736f0",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "416651cd-957a-5376-8abc-4a28587e0542",
+                "object_uuid": "4ce304cf-fbb5-5ea2-a0d8-87b7faef56f0",
+                "relationship_type": "cites",
+                "referenced_uuid": "fb38e729-647e-5181-a5f5-fb081e8980a1"
+              }
+            ]
+          },
+          {
+            "uuid": "67980c43-6509-52a3-a88a-4e958a385d9d",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Panel 24",
+            "Attribute": [
+              {
+                "uuid": "d56cd96f-5f91-5333-9026-81feebed4213",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port-panel.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "c7730ebb-7505-5db4-8067-1a2a9c0d069f",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "90f90ba8c51a3ef3f83db8b1d8735025db49a48c4ffe0f24e7e62194f8c87f35",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "5279995e-def2-50ee-a838-a2374413046e",
+                "object_uuid": "67980c43-6509-52a3-a88a-4e958a385d9d",
+                "relationship_type": "encodes",
+                "referenced_uuid": "4ce304cf-fbb5-5ea2-a0d8-87b7faef56f0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "4292bc3b-f6df-5668-a9a3-4032904ff70f",
+        "info": "Nacre · Dispatch 21 · Delta Dispatch",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "1",
+        "threat_level_id": "4",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "2ebb0818-ba64-51dc-9f8b-a55d98041caf",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-wire / 09:20 UTC",
+            "Attribute": [
+              {
+                "uuid": "376856f0-3f16-5fac-be02-96ca3082f231",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Dispatch 21",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "a37c24d2-a96a-5132-87f7-748b3901f03e",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Dispatch 21 | Delta Dispatch | 09:20 UTC Delta Port, North Pier display follow-up for CVE-2099-5201. Distribution field tg://resolve?domain=nacre_delta_dispatch_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "385ac9bb-cacb-540a-835d-a7ecf7ada16e",
+                "object_uuid": "2ebb0818-ba64-51dc-9f8b-a55d98041caf",
+                "relationship_type": "carries",
+                "referenced_uuid": "dd4ab138-edcd-599a-a788-72453bbdb695"
+              }
+            ]
+          },
+          {
+            "uuid": "dd4ab138-edcd-599a-a788-72453bbdb695",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | North Pier display | Log 17",
+            "Attribute": [
+              {
+                "uuid": "f19f0dad-2604-5be7-b125-a027f36551ab",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port.txt",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "b0045781-6ff0-5762-b0d8-b98bc952c202",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "5e123d60a2f3e8597a19d0e2d7b75a9faedbcb4f6e8b0354013aedda7a91061c",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file"
+          },
+          {
+            "uuid": "317ccbc4-0bb7-59dc-923f-bd8a1a866d8a",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Dispatch 21",
+            "Attribute": [
+              {
+                "uuid": "f1fc08a5-e21e-5185-96b2-411eb39ff1c5",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-wire.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "184e3266-d50d-5d70-8492-f1ff64895197",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "bff4b28ebd03302deed3cd945880c4b344edae88e34ae4adfa8ad7bd49f74480",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "948f1366-dddc-5f6c-82b8-eb3ee4ff321b",
+                "object_uuid": "317ccbc4-0bb7-59dc-923f-bd8a1a866d8a",
+                "relationship_type": "encodes",
+                "referenced_uuid": "dd4ab138-edcd-599a-a788-72453bbdb695"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "0f098b2f-e118-5833-9a1e-58bd52b56a62",
+        "info": "Nacre · Kiosk 22 · Delta Port",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "1",
+        "threat_level_id": "4",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "49bcade1-4f02-506c-b23e-e9d71431d689",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-port-kiosk / 09:25 UTC",
+            "Attribute": [
+              {
+                "uuid": "3ee19e76-0f99-53cc-a8d8-1bfb3a080762",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Kiosk 22",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "b9405c75-c60d-52c2-94a6-960d28eedf87",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Kiosk 22 | Delta Port | 09:25 UTC Reprint this card on the Azure Ro-Pax passenger screen for Sound Harbor. Distribution field tg://resolve?domain=nacre_azure_passengers_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "91fd565a-9359-50d8-a40d-e19b81def9d1",
+                "object_uuid": "49bcade1-4f02-506c-b23e-e9d71431d689",
+                "relationship_type": "carries",
+                "referenced_uuid": "e4a75351-5979-560f-bf38-e226ba8a6073"
+              }
+            ]
+          },
+          {
+            "uuid": "e4a75351-5979-560f-bf38-e226ba8a6073",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | North Pier display | Log 17",
+            "Attribute": [
+              {
+                "uuid": "356b43a4-7e7f-54d8-b3b6-a761cf8300fa",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "azure-ro-pax.txt",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "61ab3e97-80f7-5c92-b7f0-74dafef84711",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "5e123d60a2f3e8597a19d0e2d7b75a9faedbcb4f6e8b0354013aedda7a91061c",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file"
+          },
+          {
+            "uuid": "dd950cba-94ca-58e9-ada8-5707b1acad26",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Kiosk 22",
+            "Attribute": [
+              {
+                "uuid": "4700a7f0-7d2d-5734-9048-e107d2ee752a",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port-kiosk.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "604d01f5-9e25-5e35-a5c6-e0b38ecd21bc",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "a3ab6eda603672dbbc66965dd511f4202c5a3a7211950d483c2e88fb3257425c",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "1c65faae-a11e-5dee-83c9-5ef90aff2285",
+                "object_uuid": "dd950cba-94ca-58e9-ada8-5707b1acad26",
+                "relationship_type": "encodes",
+                "referenced_uuid": "e4a75351-5979-560f-bf38-e226ba8a6073"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "a3efc721-e7ca-5ee8-84ff-c36903a37d90",
+        "info": "Nacre · Dispatch 23 · Delta Dispatch",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "1",
+        "threat_level_id": "4",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "05464f10-56a3-5e41-84c6-a3418d41b280",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-tickets / 09:30 UTC",
+            "Attribute": [
+              {
+                "uuid": "97474b49-8d80-5d57-8ce5-b7d8b711c17a",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Dispatch 23",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "452e1928-9e11-5bf5-9f94-df15b512bf9f",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Dispatch 23 | Delta Dispatch | 09:30 UTC Delta Port, South Pier printer follow-up for CVE-2099-5202. Distribution field tg://resolve?domain=nacre_delta_dispatch_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "f257f803-9356-5904-be10-17dbe442544d",
+                "object_uuid": "05464f10-56a3-5e41-84c6-a3418d41b280",
+                "relationship_type": "carries",
+                "referenced_uuid": "96d968b3-0106-5ade-8d04-c1d5fd5c0c45"
+              }
+            ]
+          },
+          {
+            "uuid": "96d968b3-0106-5ade-8d04-c1d5fd5c0c45",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | South Pier printer | Log 20",
+            "Attribute": [
+              {
+                "uuid": "85cf8c7d-7b88-5085-b7da-0064992eeee7",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port.txt",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "68aa68f9-7113-59ed-bca1-494a52bdaeea",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "74f7354ab16bbbe4260d184894a429430e91438f8939dd4c44dfd891355736f0",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file"
+          },
+          {
+            "uuid": "8a5ba2a6-992d-5005-8a64-444b5beed545",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Dispatch 23",
+            "Attribute": [
+              {
+                "uuid": "9d50764f-c053-5b28-98d1-c973caa230cc",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-tickets.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "24c8d5d1-e810-55d3-b255-4e2f620338be",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "5cda5f8130f5bf86f09c83756eea08ba95266638e776fd67000a041265d5d232",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "8c5de6bb-41f9-5c0b-be0c-359d58cf71c0",
+                "object_uuid": "8a5ba2a6-992d-5005-8a64-444b5beed545",
+                "relationship_type": "encodes",
+                "referenced_uuid": "96d968b3-0106-5ade-8d04-c1d5fd5c0c45"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "ceb1656b-cd4a-5844-85bc-a5363d7a4fdc",
+        "info": "Nacre · Panel 24 · Delta Port",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "1",
+        "threat_level_id": "4",
+        "published": false,
+        "Object": [
+          {
+            "uuid": "8199fd1b-69d8-5f52-a9d5-c097dec70891",
+            "name": "publication",
+            "description": "An object to describe a book, journal, or academic publication.",
+            "template_uuid": "8a86b056-7f2c-4c1b-b04e-a6bac4443068",
+            "template_version": "2",
+            "distribution": "5",
+            "comment": "delta-port-panel / 09:35 UTC",
+            "Attribute": [
+              {
+                "uuid": "f2621bea-5f31-543c-b953-f3679d9eb886",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "title",
+                "value": "Panel 24",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "238e1ed3-4f37-55d7-aa48-5bb6b1cc1914",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "content",
+                "value": "Panel 24 | Delta Port | 09:35 UTC Repeat this notice at the Azure Ro-Pax ticket counter. Distribution field tg://resolve?domain=nacre_azure_passengers_2099 Notice card (Base64) RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "misc",
+            "ObjectReference": [
+              {
+                "uuid": "ebd4944a-f32f-5f90-a65f-8050918ccfc2",
+                "object_uuid": "8199fd1b-69d8-5f52-a9d5-c097dec70891",
+                "relationship_type": "carries",
+                "referenced_uuid": "7e793021-ee1b-57d4-9eaf-4e75988198ce"
+              }
+            ]
+          },
+          {
+            "uuid": "7e793021-ee1b-57d4-9eaf-4e75988198ce",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "Delta Port | South Pier printer | Log 20",
+            "Attribute": [
+              {
+                "uuid": "84a53d73-0879-509f-90dc-ec9578a950d8",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "azure-ro-pax.txt",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              },
+              {
+                "uuid": "1c26ee0b-1727-511e-aae2-7d9d513368bb",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "74f7354ab16bbbe4260d184894a429430e91438f8939dd4c44dfd891355736f0",
+                "to_ids": false,
+                "disable_correlation": false,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file"
+          },
+          {
+            "uuid": "31456e4d-5feb-5a7f-ad1f-202100127c8b",
+            "name": "file",
+            "description": "File object describing a file with meta-information",
+            "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+            "template_version": "25",
+            "distribution": "5",
+            "comment": "QR image for Panel 24",
+            "Attribute": [
+              {
+                "uuid": "42ec9c4d-c87e-5d3b-9509-ce0396cdc94f",
+                "category": "Artifacts dropped",
+                "type": "filename",
+                "object_relation": "filename",
+                "value": "delta-port-panel.png",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              },
+              {
+                "uuid": "489fb656-a82e-5242-9ee2-0dcf70bef337",
+                "category": "Artifacts dropped",
+                "type": "sha256",
+                "object_relation": "sha256",
+                "value": "90f90ba8c51a3ef3f83db8b1d8735025db49a48c4ffe0f24e7e62194f8c87f35",
+                "to_ids": false,
+                "disable_correlation": true,
+                "distribution": "5"
+              }
+            ],
+            "meta-category": "file",
+            "ObjectReference": [
+              {
+                "uuid": "8584c843-b598-5a76-9467-d49ac1b5ad0a",
+                "object_uuid": "31456e4d-5feb-5a7f-ad1f-202100127c8b",
+                "relationship_type": "encodes",
+                "referenced_uuid": "7e793021-ee1b-57d4-9eaf-4e75988198ce"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
