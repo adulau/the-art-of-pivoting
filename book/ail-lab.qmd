@@ -1,0 +1,118 @@
+---
+format:
+  html:
+    lightbox: true
+---
+
+# Practising a pivot in AIL Framework
+
+A departures board at North Pier went blank. By the time the morning radio bulletin aired, the harbour desk, a service digest and the radio team had all mentioned it. Your editor asks, *Can we say that three people saw the board fail?*
+
+You have four short texts. Use AIL to find which ones mention the display, how a printer at South Pier entered the story and how many witnesses you can cite. Write down your first estimate before opening the graph.
+
+## Submit four separate items {#ail-harbour}
+
+::: {.content-visible when-format="html"}
+[Download the harbour bulletins (plain text)](examples/ail-harbour.txt).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the harbour bulletins (plain text)](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/ail-harbour.txt).
+:::
+
+Use a standalone training instance with the submission and analysis workers running. The [setup at the end of this chapter](#ail-lab-setup) gives the tested AIL revision. All four texts are fictional. The two references follow the CVE naming pattern so that AIL can recognise them. They are invented labels for this exercise. Keep them out of operational feeds.
+
+1. Open the text file in an editor. In AIL, choose **Submit → Submit a text**.
+2. Enter `harbour-desk` in **Source**. Copy the three lines from *Shift log 17* through `CVE-2099-4101.` into the text box. Leave the tags empty and choose **Submit Item**.
+3. Under **Submitted Items**, open the generated item link in a new tab. Keep it open for the comparison.
+4. Repeat for `harbour-roundup`, `harbour-radio` and `harbour-south`. Use the name inside each pair of brackets as the source. Paste only the text under that heading.
+
+![The source names the desk. The text box contains one complete shift log.](img/ail-lab/submit.png){fig-alt="AIL Submit Item form with Submit a text selected, harbour-desk as the source and the North Pier shift log in the text box."}
+
+The boundary between items matters. Submitting the whole file at once would put both references in a single item and lose the distinction between the four sources.
+
+## Follow one reference back to the texts
+
+Return to `harbour-desk`. Wait for **Extracted Indicators** to show one hit. Refresh the item if the workers are still processing it. Click the value in **Extracted Values** and read the highlighted sentence in **Content**. What did the writer actually see?
+
+![AIL highlights the display reference in the sentence where the writer filed the report.](img/ail-lab/hit.png){fig-alt="The extracted value CVE-2099-4101 appears in shift log 17. The writer saw a blank departures board and says the ticket printer worked."}
+
+Choose **Correlations Graph** on the item page. Leave the object types and limit at their defaults. Select **Direct only**. The first step takes you from the item to `CVE-2099-4101`. To find other items mentioning it, set **Correlation depth** to **2 steps** and choose **Apply**.
+
+Open **Objects list → Nodes** below the graph. Read the start of each item ID. The source names should match yours. AIL generates the dates and identifiers when you submit the texts. Use the times in the logs to reconstruct the morning’s events.
+
+![Two steps reveal three items and one shared reference. One item is the starting log.](img/ail-lab/two.png){fig-alt="The Nodes table lists CVE-2099-4101, harbour-desk, harbour-radio and harbour-roundup. South Pier is absent."}
+
+Return to the radio and digest tabs. Find the words that tell you where each writer got the story. Which of the two texts introduces a second reference?
+
+## Why does South Pier appear?
+
+In the desk graph, apply **3 steps**. A second reference, `CVE-2099-4102`, appears. Find it in the digest and read the sentence on either side of it. Predict what you will find one step further out.
+
+![The digest puts two references in one item. The editor explicitly calls the printer report a separate entry.](img/ail-lab/bridge.png){fig-alt="Extracted Indicators lists 4101 and 4102. Digest 18 credits shift log 17 for the display report and places the printer fault at South Pier."}
+
+Choose **Custom…** under **Correlation depth**, enter **4** in **Steps** and choose **Apply**. The new item is `harbour-south`. Open its tab and check which device worked there.
+
+![Four steps from the desk load two references and four items.](img/ail-lab/depth.png){fig-alt="AIL graph controls show Custom, 4 steps and a limit of 300 objects. Select by type counts two CVEs and four items."}
+
+Use **Search** inside the graph to find `harbour-roundup`. Press **Enter**, then choose **Details → List** to check its two neighbours. Follow the upper path in the figure from left to right. Where would the path break if you removed the digest?
+
+![Only the digest connects the two references. The radio script branches off the display reference.](img/ail-lab/map.png){fig-alt="The path runs from harbour-desk through 4101, harbour-roundup and 4102 to harbour-south. Harbour-radio also links to 4101."}
+
+The labels in this figure are analyst annotations made with **Notes → Add Note**. To arrange your own view, pause the simulation under **Physics** and drag the nodes apart. The lines show which identifiers occur in which items. You need the wording of the bulletins to work out who copied whom.
+
+### Check the count against the original text
+
+Open **Objects list → Edges**. Find the two rows containing `harbour-desk`. Compare the **From** and **To** columns. How many times does the identifier occur in the original log?
+
+![The desk and 4101 appear in both directions in this view. Six displayed rows describe five distinct item and reference pairs.](img/ail-lab/edges.png){fig-alt="The table pairs 4101 with desk, radio and roundup, and 4102 with roundup and south. One extra row reverses the desk and 4101 pair."}
+
+For this question, count each item once per reference. Three items mention the display. Digest 18 credits log 17, and script 19 credits digest 18. The two copies lead back to **one firsthand account**. The printer report entered the graph because an editor put two notices together.
+
+## Save a finding another analyst can check
+
+Open **Investigations → Create Investigation**. Name the case *North Pier | How many witnesses?*, set **View Level** to **My Organisation** and choose **Ongoing** under **Analysis status**. Use **Description** to record your answer and the next check, then choose **Create Investigation**.
+
+On each of the four item tabs, refresh the page, choose **Add to investigation**, select the case, enter a short **Comment** and choose **Add to Investigations**. Reopen the investigation and check that all four source names appear.
+
+![The investigation retains the South Pier log with a comment explaining why it was excluded from the witness count.](img/ail-lab/objects.png){fig-alt="Four item rows record the firsthand account, the radio copy, the digest that links both faults and the separate printer report."}
+
+Compare your finding with this one.
+
+> Shift log 17 is the only firsthand account of the blank board. Digest 18 quotes it and script 19 repeats the digest. Log 20 concerns a printer at South Pier. Check the North Pier display log at 08:10 UTC.
+
+A device log could corroborate the fault. To claim a second witness, you would still need another person’s independent account. Compare this with [checking the origin of two reports in MISP](misp-lab.qmd#check-report-lineage).
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Set up the training instance {#ail-lab-setup}
+
+The screenshots use [AIL Framework at revision `d0f3551`](https://github.com/ail-project/ail-framework/tree/d0f355109dd57ffe442c1b3e7252db734a746fcb) from 23 December 2026. The [AIL Project Docker](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4) checkout below pins an earlier revision by default. To build the version shown here, pass the framework revision to both image builds.
+
+On a Linux host with Git, Docker Engine with BuildKit, Docker Compose v2.20 or newer, at least four CPUs and 16 GiB of RAM, start in a directory where you can create a fresh installation. Allow time and disk space for the first build.
+
+```bash
+git clone https://github.com/ail-project/ail-project-docker.git ail-harbour
+cd ail-harbour
+git checkout de95b531c06dd57aadfba95c08bce9aa9aad97d4
+rev=d0f355109dd57ffe442c1b3e7252db734a746fcb
+docker compose build --build-arg AIL_REVISION="$rev" configure web
+docker compose up --no-build --wait --wait-timeout 420
+```
+
+Follow the project’s [first login instructions](https://github.com/ail-project/ail-project-docker/tree/de95b531c06dd57aadfba95c08bce9aa9aad97d4#start-ail) in a private terminal. Sign in at `https://localhost:7000/login` on the Docker host and change the initial password. Use `docker compose ps` to check the web and worker services before [submitting the bulletins](#ail-harbour).
+
+### If the graph looks different
+
+Start by checking the item tabs. The desk, radio script and South Pier log should each have one extracted value. The digest should have two. A successful submission can appear before extraction finishes.
+
+| What you see | What to check |
+|:---|:---|
+| An item has no matches | Refresh the item. Check that the identifier starts with uppercase `CVE-` and contains ordinary hyphens. Check the worker status with `docker compose ps`. |
+| The graph stops at the first identifier | Return to the desk item. Choose **2 steps** and **Apply**. Check that both `item` and `cve` are included under **Include object types**. |
+| South Pier appears after only two steps | Check the starting item. From the digest, both identifiers are one step away. Starting at the desk adds two steps to the printer path. |
+| The graph contains extra items | Compare the full item IDs and the texts. A second submission can give the same bulletin another ID. Count independent accounts from the wording. |
+
+To pause this standalone lab, run `docker compose stop` in the installation directory. Start it again with `docker compose up --no-build --wait --wait-timeout 420`. Reopen the investigation to recover the four items without submitting them again.

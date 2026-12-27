@@ -1,0 +1,26 @@
+Harbour exercise for AIL Framework
+All notices and CVE-shaped identifiers below are fictional.
+Submit four separate texts. Use the source name in brackets as the
+Source field. Paste only the paragraph below it into the text box.
+
+[harbour-desk]
+Shift log 17 | North Pier | 08:10 UTC
+I saw a blank departures board after the timetable change. The ticket
+printer still worked. I filed the display report as CVE-2099-4101.
+
+[harbour-roundup]
+Service digest 18 | Editorial desk | 09:00 UTC
+We copied the North Pier display report (CVE-2099-4101) from shift
+log 17. In a separate entry, South Pier reported a printer fault
+(CVE-2099-4102). These are the two notices in today's roundup.
+
+[harbour-radio]
+Radio script 19 | Morning service | 09:15 UTC
+Read out the blank board notice for North Pier, CVE-2099-4101.
+Source for this script is service digest 18. We have no reporter
+at the pier.
+
+[harbour-south]
+Shift log 20 | South Pier | 08:35 UTC
+I saw the ticket printer feed blank paper. The departures board
+was working. I filed the printer report as CVE-2099-4102.

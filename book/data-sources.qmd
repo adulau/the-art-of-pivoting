@@ -176,7 +176,7 @@ When a source has useful fields beyond those listed here, give each candidate it
 2. **Keep the raw value and the comparison value.** Record any decoding, normalization, or hashing, including the input and method. Hashing an attachment and hashing its enclosing message compare different objects.
 3. **Write what the match supports.** A reused template connects page structure. A matching digest connects file contents. Record alternative explanations and seek an independent observation before drawing a conclusion about ownership or control.[^competing-hypotheses]
 
-The [inventory](inventory.qmd) explains the less common fingerprints in more depth. The [MISP lab](misp-lab.qmd) lets you practise comparing observations from a case file.
+The [inventory](inventory.qmd) explains the less common fingerprints in more depth. The [MISP lab](misp-lab.qmd) lets you practise comparing observations from a case file. In the [AIL lab](ail-lab.qmd), follow a reference through four bulletins and count the firsthand accounts.
 
 ## Did the same attachment appear twice?
 
