@@ -122,6 +122,55 @@ Add the following finding to A’s organisation-only note, citing the event UUID
 
 E falls inside B’s capture window of 08:05–08:20 UTC. No sensor row places C there on 7 November. Keep B for the template comparison and stop the hosting investigation here. To reopen it, ask for observations of both names during the same interval from a sensor with known coverage. A gap between answers tells you nothing about when an address stopped being served.
 
+## Can a graph identify the sender of an invoice? {#nacre-explorer}
+
+Finance at NovaCore Systems received a link to an invoice that appeared to come from NovaMatrix Systems. Someone followed the link. A colleague suggests **TA-700 Obsidian Jackal** because the group targets NovaCore. Before you read on, decide what evidence would let you distinguish that group from another one targeting the same company.
+
+::: {.content-visible when-format="html"}
+[Download the four Nacre events for MISP](examples/misp-nacre.json).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the four Nacre events for MISP](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-nacre.json).
+:::
+
+This exercise stands on its own. In a MISP 3.0 training instance, open **More actions → Import Event → MISP Export File**. Select the file, leave **Publish imported events** cleared and choose **Import MISP file**. Look for one Nacre reference map and three NACRE-03 incident reports. All four are fictional, restricted to your organisation and have IDS disabled. No additional galaxy import is needed.
+
+### Read the whole map
+
+Open **Nacre · Who targets NovaCore? → Pivot Explorer**. Choose **Structure** and turn on **Cards**. Use **Fit and center** to see the whole event. Count the separate groups before zooming in. How many paths can you follow from NovaCore to companies outside its group?
+
+![Ten separate groups in Pivot Explorer. Each contains two actors, three companies and one country. The cards have been arranged for comparison.](img/misp-3/nacre-world.png){fig-alt="The Structure view shows ten groups in two rows of five. Each has two identity cards pointing to the same four cards. The legend counts 60 objects and 80 object references."}
+
+Check the **object** and **object-reference** counts in the legend. The map contains 60 objects and 80 directed references. The dock counts 120 nodes because each object also contains one attribute. Each arrow comes from the exercise catalogue. The **Correlation** tab can show zero matches even while **Structure** shows all 80 arrows.
+
+### Follow the arrows into NovaCore
+
+In the graph’s **Search**, enter `NovaCore Systems` and press **Enter**. Zoom in until you can read the labels. If cards overlap, choose **Physics → Pause physics** and drag the two identity cards apart. Start at the company and trace both `targets` arrows back to their sources.
+
+The name **Obsidian Jackal** appears twice. In **Objects**, filter for `Obsidian Jackal` and press **Enter**. Compare the source UUIDs in the two comments.
+
+![Both identities have four outgoing references. Their source identifiers differ.](img/misp-3/nacre-identities.png){fig-alt="The filtered list shows TA-700 with a source UUID beginning 6c922d71 and TA-710 with one beginning e69c8045."}
+
+![Two records point to NovaCore. Following their other arrows reveals the same two additional targets and the same country.](img/misp-3/nacre-detail.png){fig-alt="TA-700 and TA-710 Obsidian Jackal each target NovaCore Systems, NovaMatrix Systems and NovaNimbus Systems. Both operate from the Asterin Union."}
+
+Keep the records separate. If you look up the two UUIDs in the [source catalogue](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/relationships/world.json), you will find different assessments of sophistication. TA-700 is listed as minimal and TA-710 as advanced. The graph shows identical neighbours and no path to another group. It gives you no way to choose between the two actors for this invoice.
+
+### Test the hypothesis against the invoice
+
+Open **NovaCore invoice investigation** in **Pivot Explorer → Structure**. Expand the three cards using the chevrons. Both arrows leave the file. The proxy record P01 supports the download. The sandbox summary S01 describes what the file did in a simulation. Which record shows execution on the employee’s workstation?
+
+Switch to **Correlation** and expand both rows under **Correlated events**. Open the two events and compare their file and domain-IP objects with NovaCore’s.
+
+| Report | Match with NovaCore | What changes? |
+|:---|:---|:---|
+| NovaNimbus invoice lure | Same file MD5 | The filename is now `Invoice-N03-copy.pdf.exe` and the address is different. |
+| NovaMatrix supplier payment phishing | Same address, `198.51.100.42` | Both the file MD5 and the domain differ. |
+
+Record your decision in an organisation-only note on the NovaCore event. A reviewer should be able to tell which lead you would follow first and what would change your mind.
+
+> Compare the NovaNimbus file first. The matching MD5 warrants checking the samples or obtaining stronger hashes. Keep NovaMatrix as an infrastructure lead. Neither report identifies the sender. P01 shows a download and S01 describes sandbox behaviour. Check endpoint process records around the download time before claiming that the file ran on the workstation. Leave attribution open.
+
 ## Try it with the attachment reports
 
 Return to the [three attachment reports](data-sources.qmd#did-the-same-attachment-appear-twice). Create three separate organization-only training events titled *Report 17*, *Report 23* and *Report 31*. In each, add the supplied filename as a `filename` attribute and the corresponding digest as a separate `sha256` attribute. Leave IDS off. Use the following practice digests for the A and B labels in the original exercise. They represent two harmless sample byte strings.
@@ -167,6 +216,10 @@ Now suppose a feed publishes an advisory the following day. Its rule cites a CVE
 
 ## Exercise and screenshot credits
 
-The four Pivot Explorer screenshots in the passive DNS exercise were captured on an isolated MISP 3.0.2 instance using the two training files above. Both imports used an administrator account and left all six events unpublished. The cards were expanded and arranged by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for more on the graph controls.
+The four Pivot Explorer screenshots in the passive DNS exercise were captured on an isolated MISP 3.0.2 instance using the web capture and passive DNS training files. Both imports used an administrator account and left all six events unpublished. The cards were expanded and arranged by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for more on the graph controls.
 
 The three web captures and four original MISP screenshots come from the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting), adapted here under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The screenshots show MISP 3.0.0. The training file recreates the observations with its own record identifiers. The upstream [capture manifest](https://github.com/MISP/misp-book/blob/df3ec9a6a7628ed7adb77b84a57a011620e517e7/assets/pivoting-screenshots.json) records the screenshot checksums and observation values.
+
+The Nacre exercise adapts the MISP Project’s [Synthetic Exercise World](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [NACRE-03 invoice exercise](https://github.com/MISP/Synthetic-Exercise-World-Format/blob/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/misp-exercise/invoice-investigation.md) credits Koen Van Impe’s MISP user training.
+
+The map converts the 60 entries in `world.json` (credited to the MISP Project and GPT-5.3-Codex) to identity, organization and geolocation objects. It preserves the source UUIDs in comments and the explicit `related` links as 60 `targets` and 20 `operates-from` references. Automatic correlation is disabled on the map’s text fields. The three invoice events retain the [example objects and references](https://github.com/MISP/Synthetic-Exercise-World-Format/tree/0ba3f3cdf86c571692e4a886ab6119109f8ffd7e/misp-exercise/examples) with new record UUIDs and organisation-only distribution. The adaptation omits upstream reports, standalone links and creator organisations. The Nacre screenshots throughout the book come from this import on MISP 3.0.2.
