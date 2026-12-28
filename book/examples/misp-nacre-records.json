@@ -1,0 +1,1083 @@
+{
+  "response": [
+    {
+      "Event": {
+        "uuid": "3b6783b7-a114-5164-a322-53758addb6c9",
+        "info": "Nacre · R1 · Delta Port radio log",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "ais-observation",
+            "meta-category": "marine",
+            "description": "Observation object for AIS telemetry and security anomalies, including spoofing and other AIS attacks. This template complements ais (baseline vessel data) and ais-info (source/provenance markings).",
+            "uuid": "9ff05ba7-b105-5335-97b4-c22672994642",
+            "template_uuid": "7aef2fc4-6d89-4293-94f2-f2010b7e3ad0",
+            "template_version": "2",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "95745fcb-c515-5e76-8134-99b546131fba",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "MMSI",
+                "value": "000000017",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "c4b11cd7-5a34-57d9-87c1-c6fce491fd15",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "receiver-id",
+                "value": "DP-RX-04",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "c7d6a53e-5460-5746-8c9d-64913ecc7026",
+                "category": "Other",
+                "type": "datetime",
+                "object_relation": "first-seen",
+                "value": "2026-11-07T08:09:00Z",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "bfef241b-d721-5460-9c82-24836b283c3d",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "destination",
+                "value": "SOUND HARBOR",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "1a8f8732-c8a1-59bf-91d3-8f8b2a87c578",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "observation-type",
+                "value": "telemetry-snapshot",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              }
+            ],
+            "comment": "Synthetic receiver log. The nine-digit training label is a placeholder for a maritime identity. No vessel position or departure was recorded."
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "5246eed1-751c-5519-9327-30af6254eafa",
+        "info": "Nacre · R2 · Harbour radio log",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "ais-observation",
+            "meta-category": "marine",
+            "description": "Observation object for AIS telemetry and security anomalies, including spoofing and other AIS attacks. This template complements ais (baseline vessel data) and ais-info (source/provenance markings).",
+            "uuid": "a1535204-d9bb-54fc-8ee9-2ab9b07480d1",
+            "template_uuid": "7aef2fc4-6d89-4293-94f2-f2010b7e3ad0",
+            "template_version": "2",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "2cfa445b-9d62-5f13-a154-622ff69707a5",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "MMSI",
+                "value": "000000017",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "cbfbe0cb-7f97-518d-8d37-45b9bf041a74",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "receiver-id",
+                "value": "DP-RX-09",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "53b3e7e0-735a-545c-a8f5-c3ee42d3b766",
+                "category": "Other",
+                "type": "datetime",
+                "object_relation": "first-seen",
+                "value": "2026-11-07T08:14:00Z",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "f214d61d-280d-5e47-9f39-cff452d251bf",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "destination",
+                "value": "SOUND HARBOR",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "ccb572a9-e0be-5be9-ab0d-baeb103fe1e8",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "observation-type",
+                "value": "telemetry-snapshot",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              }
+            ],
+            "comment": "Synthetic receiver log. The nine-digit training label is a placeholder for a maritime identity. No vessel position or departure was recorded."
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "69f3ded1-7524-55bd-8dd7-221b5ab82786",
+        "info": "Nacre · R3 · Second reception at the quay",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "ais-observation",
+            "meta-category": "marine",
+            "description": "Observation object for AIS telemetry and security anomalies, including spoofing and other AIS attacks. This template complements ais (baseline vessel data) and ais-info (source/provenance markings).",
+            "uuid": "2b90843a-b5d0-5995-8972-93d0a989a056",
+            "template_uuid": "7aef2fc4-6d89-4293-94f2-f2010b7e3ad0",
+            "template_version": "2",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "2123eb98-26fe-57e8-942c-7db469e1a2e7",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "MMSI",
+                "value": "000000020",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "258c937c-d97c-55a1-9850-05c38026fec7",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "receiver-id",
+                "value": "DP-RX-04",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "7f562317-1c29-5b54-b827-a90d6c101eb8",
+                "category": "Other",
+                "type": "datetime",
+                "object_relation": "first-seen",
+                "value": "2026-11-07T08:15:00Z",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "63a7f19a-0c0e-5548-94f4-3bafa456c75b",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "destination",
+                "value": "SOUND HARBOR",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "949a6f4e-30d0-5d02-b66d-64e59aaf4b7c",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "observation-type",
+                "value": "telemetry-snapshot",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              }
+            ],
+            "comment": "Synthetic receiver log. The nine-digit training label is a placeholder for a maritime identity. No vessel position or departure was recorded."
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "b978685d-e66c-537e-bf8a-ab200f25e6de",
+        "info": "Nacre · C1 · Port notice",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "cap-alert",
+            "meta-category": "misc",
+            "description": "Common Alerting Protocol Version (CAP) alert object",
+            "uuid": "07f8ac80-9baa-577f-9982-897f5ae01011",
+            "template_uuid": "03b107bb-133d-4180-87ff-e3dbe731f828",
+            "template_version": "1",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "ff7b181b-09f5-5422-90b1-43ca37cdbe9c",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "sender",
+                "value": "port.example",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "cc27af55-9ad4-549b-a86e-57fcc2b9c535",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "identifier",
+                "value": "17",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "d87e4b52-541f-5098-9942-5007657ac9b6",
+                "category": "Other",
+                "type": "datetime",
+                "object_relation": "sent",
+                "value": "2026-11-07T09:00:00-00:00",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "7a4766d1-3fe9-547b-8d4a-5da1e6215417",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "msgType",
+                "value": "Alert",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "01d8f2f2-78f9-5b26-bed5-0d1ec2e4a60b",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "status",
+                "value": "Exercise",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "f635a71c-1bd6-5cb2-a5f2-7ed846e17ff0",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "scope",
+                "value": "Public",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "336fc9ba-5485-5fb3-a72e-a520ed573c03",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "note",
+                "value": "North Pier display unavailable.",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              }
+            ],
+            "comment": "Extract from a fictional exercise message. Scope describes the simulated notice. Keep the MISP event organisation-only."
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "af90c744-244f-511f-a8f6-4343bb35bc32",
+        "info": "Nacre · C2 · Terminal notice",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "cap-alert",
+            "meta-category": "misc",
+            "description": "Common Alerting Protocol Version (CAP) alert object",
+            "uuid": "3847f1b0-ea57-5ce0-b996-c757ea47cf7a",
+            "template_uuid": "03b107bb-133d-4180-87ff-e3dbe731f828",
+            "template_version": "1",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "d46949d9-f1dd-53cd-bd8a-bb21441d239b",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "sender",
+                "value": "terminal.example",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "427462f9-7d18-5c34-8ac1-0498b29c7a57",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "identifier",
+                "value": "17",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "61cb9124-3b76-5991-adc2-0997202df60e",
+                "category": "Other",
+                "type": "datetime",
+                "object_relation": "sent",
+                "value": "2026-11-07T09:00:00-00:00",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "8ca1c8f6-39b1-5d47-ae88-046404d7228c",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "msgType",
+                "value": "Alert",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "899dd93b-2bde-52ab-83ad-7803666cb880",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "status",
+                "value": "Exercise",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "7597df7f-260d-5c98-a6e7-7d27d48e1200",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "scope",
+                "value": "Public",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "11a9e764-c1ee-540b-a135-c533e33ded62",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "note",
+                "value": "South Pier printer unavailable.",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              }
+            ],
+            "comment": "Extract from a fictional exercise message. Scope describes the simulated notice. Keep the MISP event organisation-only."
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "fd145e47-79ab-5b58-bc98-d0bbcef6729a",
+        "info": "Nacre · C3 · Port correction",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "cap-alert",
+            "meta-category": "misc",
+            "description": "Common Alerting Protocol Version (CAP) alert object",
+            "uuid": "c3046352-a836-5c40-8e6f-b06bf99acd6a",
+            "template_uuid": "03b107bb-133d-4180-87ff-e3dbe731f828",
+            "template_version": "1",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "a7352c9e-a8b0-59c4-b8d6-314059de55b8",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "sender",
+                "value": "port.example",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "05c2e6aa-efaf-50e3-903f-b6462d32c962",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "identifier",
+                "value": "18",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "1439c923-d824-5691-8802-e451ebec1a10",
+                "category": "Other",
+                "type": "datetime",
+                "object_relation": "sent",
+                "value": "2026-11-07T09:20:00-00:00",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "f150b6ed-76c0-5c18-b8cb-11e70d97f9c1",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "msgType",
+                "value": "Update",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "9d069ec8-8e18-54d3-8203-5429824ff9a1",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "status",
+                "value": "Exercise",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "9aad8e24-8682-51cc-bdd9-9420bdfb11a2",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "scope",
+                "value": "Public",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "4e21aa9b-dd77-54b2-88c9-f8fde2fd3d9e",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "note",
+                "value": "North Pier will announce departures by loudspeaker.",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "e58b942d-6f9c-523a-80af-20d8266612ba",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "references",
+                "value": "port.example,17,2026-11-07T09:00:00-00:00",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              }
+            ],
+            "comment": "Extract from a fictional exercise message. Scope describes the simulated notice. Keep the MISP event organisation-only."
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "29dcf191-f63a-501b-a4aa-86f619b8db2c",
+        "info": "Nacre · S1 · Display build manifest",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "software-component",
+            "meta-category": "misc",
+            "description": "A component in a software bill of materials, including its package URL, version, license, integrity and a dependency relation to another component. Based on OCSF 1.9.0: https://schema.ocsf.io/1.9.0/objects/software_component.",
+            "uuid": "1cbe24c2-9ded-580c-9197-edb1ea16da4b",
+            "template_uuid": "3e3e3d98-98da-443f-8751-db8703abd30e",
+            "template_version": "1",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "4c7ae12d-5e53-56bd-a0fe-68156f6a35f1",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "nacre-board",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "646d1072-18b3-56dd-ad25-5d85ac523c64",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "version",
+                "value": "3.1.0",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "34af6c32-1479-598f-9846-06b4d429221a",
+                "category": "Network activity",
+                "type": "uri",
+                "object_relation": "purl",
+                "value": "pkg:generic/nacre-board@3.1.0",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "91f73f83-5f14-50a8-b393-193e05a4f0e5",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "relationship",
+                "value": "Depends On",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "1801d3ba-82eb-57a1-9fa3-7ccb2219722e",
+                "category": "Network activity",
+                "type": "uri",
+                "object_relation": "related-component",
+                "value": "pkg:generic/nacre-signs@2.4.0",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "381687cb-296a-5992-8510-f2afbb499c26",
+        "info": "Nacre · S2 · Library manifest",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Object": [
+          {
+            "name": "software-component",
+            "meta-category": "misc",
+            "description": "A component in a software bill of materials, including its package URL, version, license, integrity and a dependency relation to another component. Based on OCSF 1.9.0: https://schema.ocsf.io/1.9.0/objects/software_component.",
+            "uuid": "869f557e-a281-56c6-8d96-c1c6f3e05d7b",
+            "template_uuid": "3e3e3d98-98da-443f-8751-db8703abd30e",
+            "template_version": "1",
+            "distribution": "5",
+            "Attribute": [
+              {
+                "uuid": "a893fac5-5962-5f51-b13d-1033334dec7e",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "name",
+                "value": "nacre-signs",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "8ec6f35d-4883-5a01-a790-ae02f4910efd",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "version",
+                "value": "2.4.0",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "39e9f255-386d-529b-8302-db5c18db0c58",
+                "category": "Network activity",
+                "type": "uri",
+                "object_relation": "purl",
+                "value": "pkg:generic/nacre-signs@2.4.0",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              },
+              {
+                "uuid": "d869bc8b-772d-550d-b9fc-707caccfb885",
+                "category": "Other",
+                "type": "text",
+                "object_relation": "relationship",
+                "value": "Depends On",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": true
+              },
+              {
+                "uuid": "9cc12e2d-1429-5a8f-a0b9-8aede2dbc89e",
+                "category": "Network activity",
+                "type": "uri",
+                "object_relation": "related-component",
+                "value": "pkg:generic/nacre-font@1.2.0",
+                "distribution": "5",
+                "to_ids": false,
+                "disable_correlation": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Event": {
+        "uuid": "c5d5ae8a-f4f5-5e0f-8343-7356e63b4651",
+        "info": "Nacre · S3 · Kiosk inventory",
+        "date": "2026-11-07",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "Tag": [
+          {
+            "name": "exercise:synthetic-model=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scope=\"exercise-only\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:handover=\"hold\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:setting=\"nacre\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:mode=\"hands-on\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:level=\"technical\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:scenario=\"custom\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:depth=\"entities\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:role=\"inject\"",
+            "exportable": true
+          },
+          {
+            "name": "sewf:extension=\"transport\"",
+            "exportable": true
+          }
+        ],
+        "published": false,
+        "Attribute": [
+          {
+            "uuid": "96d576e5-6c0c-53d0-9609-05082117ba16",
+            "category": "External analysis",
+            "type": "purl",
+            "value": "pkg:generic/nacre-signs@2.4.1",
+            "distribution": "5",
+            "to_ids": false,
+            "disable_correlation": false,
+            "comment": "Recorded in the synthetic kiosk inventory. No deployment identifier supplied."
+          },
+          {
+            "uuid": "8786d833-a580-573e-8545-3637fdaa934f",
+            "category": "External analysis",
+            "type": "purl",
+            "value": "pkg:generic/nacre-font@1.2.0",
+            "distribution": "5",
+            "to_ids": false,
+            "disable_correlation": false,
+            "comment": "Recorded in the synthetic kiosk inventory. No deployment identifier supplied."
+          }
+        ]
+      }
+    }
+  ]
+}
