@@ -1,0 +1,762 @@
+{
+  "Event": {
+    "uuid": "3bb5625b-7b37-4f38-a438-fbd4a4cd0992",
+    "Object": [
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "0039cc94-6190-47ed-af0a-ad3e48b88a08",
+        "Attribute": [
+          {
+            "data": "H4sIABw4MWsC/zWOsQqDMBRFd8F/uB9QJaQItat1cBO03WN9ajCY8Hzi0o9vOnS+5x5Ot9hJ4PwMrfDBg5wYtJ7lgs4fsqC1xHFQt/u1wLOv0qTBbk7IQhD7XkkQ2G4SqYloxODMtiKYQJyjj9BIwbAcTDsGb3hMk9PsOD2vdptzNJisi7+f7y9iCrEAEatedaZVWWaFVjr/Ahu9+DetAAAA",
+            "uuid": "f63531f9-27fd-58ed-8f1f-470d9407b8fd",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-port-south/2026/12/27/submitted_b8f98e41-a806-4316-95ac-45c88d4c4858.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "505fb1e6-8d43-51ec-957b-c0dc450822f4",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "8c663f82-8281-4dc7-9b2c-f8dac986ab68",
+        "Attribute": [
+          {
+            "data": "H4sIAA44MWsC/x2OMQ6CQBREexLuMAcQAiRGsTNqQWOIov2H/ciGlSXLN6jx8K42U8zMm8y5063A2BvSFT7YsxFCaZ0scPTaodTsfJCsN2mCS7ULgwITzSDUhoYeikdy8nA8obbkFKgVT0jH2L69jZONSnpC9J2FasNoOhpuHIdB5Tuim54Fo9PDD5ut61nFKNBqw+o/o/Q0GnrB8egfgSbsrocoS/I8WmZJGn8BqLn3acMAAAA=",
+            "uuid": "bbd2981d-1045-5cd7-98d5-8bdc9c3fcee6",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-port-north/2026/12/27/submitted_250ffd87-ba55-402c-9179-c85d0e00576c.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "b4bc4737-8cf0-5dd4-ba1b-bbe312d2ff83",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "f530c288-7726-458b-bf25-0ff30508cb13",
+        "ObjectReference": [
+          {
+            "uuid": "25018999-2624-4e8f-bb21-608d8fe1a5d1",
+            "object_uuid": "f530c288-7726-458b-bf25-0ff30508cb13",
+            "referenced_uuid": "84e58cfa-2afa-48d8-9c34-ca0eccfb2d5c",
+            "relationship_type": "included-in",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "7d312feb-1485-4aa8-ac19-b372c77c54ac",
+            "object_uuid": "f530c288-7726-458b-bf25-0ff30508cb13",
+            "referenced_uuid": "69f58e7d-6459-4508-87c1-6c5f6e24b145",
+            "relationship_type": "included-in",
+            "comment": "ail correlation"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "b170cee9-14ea-5691-92e0-f950dc93e28e",
+            "object_relation": "sha1",
+            "value": "fb3ecf928059bf0f3029b413cc58b4d551c45827",
+            "type": "sha1",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "b7a03b9e-0138-5abc-b58e-40b66873164e",
+            "object_relation": "mimetype",
+            "value": "text/plain",
+            "type": "mime-type",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Artifacts dropped"
+          },
+          {
+            "uuid": "4c62d5b4-b221-5d9e-91ed-7aa7f0c0611e",
+            "object_relation": "size-in-bytes",
+            "value": "40",
+            "type": "size-in-bytes",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "aebcaffd-d5aa-5b6c-a26f-29a9f84d2e5e",
+            "object_relation": "md5",
+            "value": "29c61b6008f5d49208fd86cae18459f7",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "461d87a7-8c89-508e-97f3-ea382ae12bec",
+            "object_relation": "sha256",
+            "value": "74f7354ab16bbbe4260d184894a429430e91438f8939dd4c44dfd891355736f0",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Payload delivery"
+          },
+          {
+            "data": "RGVsdGEgUG9ydCB8IFNvdXRoIFBpZXIgcHJpbnRlciB8IExvZyAyMA==",
+            "uuid": "68b75829-a125-5ac1-93af-4a9f3a320dff",
+            "object_relation": "attachment",
+            "value": "fb3ecf928059bf0f3029b413cc58b4d551c45827",
+            "type": "attachment",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "External analysis"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "vulnerability",
+        "meta-category": "vulnerability",
+        "template_uuid": "81650945-f186-437b-8945-9f31715d32da",
+        "description": "Vulnerability object describing a common vulnerability enumeration which can describe published, unpublished, under review or embargo vulnerability for software, equipments or hardware.",
+        "template_version": "12",
+        "uuid": "2bbb7d74-4fe7-42e4-abcf-ed2e3ad70b54",
+        "ObjectReference": [
+          {
+            "uuid": "df326aa3-5680-4cb5-9125-dc1b09269563",
+            "object_uuid": "2bbb7d74-4fe7-42e4-abcf-ed2e3ad70b54",
+            "referenced_uuid": "8c663f82-8281-4dc7-9b2c-f8dac986ab68",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "26fa2967-18e6-4b05-8a77-6484045391a0",
+            "object_uuid": "2bbb7d74-4fe7-42e4-abcf-ed2e3ad70b54",
+            "referenced_uuid": "00970b0e-2692-4cd9-a43c-3bb67b947549",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "36182265-57ed-48f3-af6f-d179d76f6c8c",
+            "object_uuid": "2bbb7d74-4fe7-42e4-abcf-ed2e3ad70b54",
+            "referenced_uuid": "4855ddd9-78af-4ef0-9c80-6261d48a30e3",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "d87e73c2-1608-4826-9158-1ce5bc2d35f3",
+            "object_uuid": "2bbb7d74-4fe7-42e4-abcf-ed2e3ad70b54",
+            "referenced_uuid": "6e512fe9-267a-4740-a8d8-26b1812a7053",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "fa2e6c72-554a-5179-9aba-e4aac414eb88",
+            "object_relation": "id",
+            "value": "CVE-2099-5201",
+            "type": "vulnerability",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "External analysis"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "vulnerability",
+        "meta-category": "vulnerability",
+        "template_uuid": "81650945-f186-437b-8945-9f31715d32da",
+        "description": "Vulnerability object describing a common vulnerability enumeration which can describe published, unpublished, under review or embargo vulnerability for software, equipments or hardware.",
+        "template_version": "12",
+        "uuid": "2128a164-3687-405d-9b4a-f6d4094560e7",
+        "ObjectReference": [
+          {
+            "uuid": "bc5b3f5c-1010-4cda-abaf-6137d5b97565",
+            "object_uuid": "2128a164-3687-405d-9b4a-f6d4094560e7",
+            "referenced_uuid": "0039cc94-6190-47ed-af0a-ad3e48b88a08",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "617cf705-a498-4360-91bf-9b65eb9aec07",
+            "object_uuid": "2128a164-3687-405d-9b4a-f6d4094560e7",
+            "referenced_uuid": "4855ddd9-78af-4ef0-9c80-6261d48a30e3",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "6dc19bfb-c7cd-4895-b3de-f3b1985c10d3",
+            "object_uuid": "2128a164-3687-405d-9b4a-f6d4094560e7",
+            "referenced_uuid": "69f58e7d-6459-4508-87c1-6c5f6e24b145",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "21b9050f-b1cf-5bcb-aed8-da6787543bc5",
+            "object_relation": "id",
+            "value": "CVE-2099-5202",
+            "type": "vulnerability",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "External analysis"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "file",
+        "meta-category": "file",
+        "template_uuid": "688c46fb-5edb-40a3-8273-1af7923e2215",
+        "description": "File object describing a file with meta-information",
+        "template_version": "25",
+        "uuid": "ce726743-4f99-492f-9b24-097de617c46a",
+        "ObjectReference": [
+          {
+            "uuid": "11f7eee0-47ec-418a-b9b1-e6d673ace5bd",
+            "object_uuid": "ce726743-4f99-492f-9b24-097de617c46a",
+            "referenced_uuid": "6e512fe9-267a-4740-a8d8-26b1812a7053",
+            "relationship_type": "included-in",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "73411b0a-0901-4990-a497-6a43d4b59175",
+            "object_uuid": "ce726743-4f99-492f-9b24-097de617c46a",
+            "referenced_uuid": "07b0f6cd-bb1b-4193-9533-5054f266bb2b",
+            "relationship_type": "included-in",
+            "comment": "ail correlation"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "75b2f406-46ab-5f3b-929f-4af277b224fb",
+            "object_relation": "sha1",
+            "value": "b79b4015851704ca957248505384266905d21910",
+            "type": "sha1",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "61a43bad-e522-5067-99d9-186f0797f85d",
+            "object_relation": "mimetype",
+            "value": "text/plain",
+            "type": "mime-type",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Artifacts dropped"
+          },
+          {
+            "uuid": "db42f257-26e1-5557-8432-671314e03df4",
+            "object_relation": "size-in-bytes",
+            "value": "40",
+            "type": "size-in-bytes",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          },
+          {
+            "uuid": "436b976c-bcfe-587d-b6b9-bd77f8d7cb8e",
+            "object_relation": "md5",
+            "value": "2e93759cea7f6f3989f07424f3964d37",
+            "type": "md5",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Payload delivery"
+          },
+          {
+            "uuid": "4963e573-69ac-53f3-b7bb-1a6e098fcdec",
+            "object_relation": "sha256",
+            "value": "5e123d60a2f3e8597a19d0e2d7b75a9faedbcb4f6e8b0354013aedda7a91061c",
+            "type": "sha256",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Payload delivery"
+          },
+          {
+            "data": "RGVsdGEgUG9ydCB8IE5vcnRoIFBpZXIgZGlzcGxheSB8IExvZyAxNw==",
+            "uuid": "4e543121-ab64-5282-aa2d-78796b7eed53",
+            "object_relation": "attachment",
+            "value": "b79b4015851704ca957248505384266905d21910",
+            "type": "attachment",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "External analysis"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "00970b0e-2692-4cd9-a43c-3bb67b947549",
+        "Attribute": [
+          {
+            "data": "H4sIABg4MWsC/y2OuwqDQBREe8F/mA9QUUGIaU3aRCSP+ureZJeIK3dXKz8+m0czxcCZMx0pY+EGMbNHUWNDQ0YmdN9+Q17viwrXSxNHHZOCXTy8ZvQjTS/0lkRhst4MjIcVHHj0hNaKT3AKqdEalgTN7ZiWeV2nVZkXWRydF4GziwTMuD91MG4mP2g4lvUzqMyTXXi1y3BnaFo5qCA8h2GWOKLflTkYsje5p7+wyAAAAA==",
+            "uuid": "3847081b-d537-5bb4-a7d3-3cc9deabe67f",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "cairn-radio/2026/12/27/submitted_fb52da32-3b19-453d-994b-582a5d9e1e3f.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "136db237-8e84-50e8-b4d6-af9f95a4a97b",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "84e58cfa-2afa-48d8-9c34-ca0eccfb2d5c",
+        "Attribute": [
+          {
+            "data": "H4sIAEo5MWsC/yWOzUrDQBRG94G8w13WhbbUKqYQStKfGMESgpXSTbiducah05kwcxMa8eGN7fJw4DtfgYY0TGfwCyvSjFBYxwNMovnjE+w+lmFQUkPIwN/Kg7GsBMEVCZKf1hGU9r7ACwziRAzCtobJPYTBSnl26tiysga+FGkZBlzPx2NH3uqOFtKeUZnYoHBU4f9W1aD3ZGpyvppOoigMtregQCdhlKKn59ndcCn79DJb17ss6uUyfck3207uS5tv0uawz2vx+tYcTamFGtz60h36pH9P4vgPoKGXFe4AAAA=",
+            "uuid": "21edc1f1-a4c7-587d-a07c-3e30842e9d98",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-port-panel/2026/12/27/submitted_dd34df9f-571b-45b9-9e43-104eecf68579.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "3c723ce7-7b02-51f6-8b7f-f32e02150dd1",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "telegram-account",
+        "meta-category": "misc",
+        "template_uuid": "06f02ecf-5afb-42c5-9cb0-b362e222f52c",
+        "description": "Information related to a telegram account",
+        "template_version": "2",
+        "uuid": "f247cd2f-192c-4dce-bd1d-0ef5a5a5e6f4",
+        "ObjectReference": [
+          {
+            "uuid": "618c7df1-e6d6-4b13-b101-a77b410d3921",
+            "object_uuid": "f247cd2f-192c-4dce-bd1d-0ef5a5a5e6f4",
+            "referenced_uuid": "6e512fe9-267a-4740-a8d8-26b1812a7053",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "5148338f-d8a1-4fe0-9840-b7f0db4d8148",
+            "object_uuid": "f247cd2f-192c-4dce-bd1d-0ef5a5a5e6f4",
+            "referenced_uuid": "69f58e7d-6459-4508-87c1-6c5f6e24b145",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "0495614b-04d6-5d51-a5ec-36fcafb4977f",
+            "object_relation": "username",
+            "value": "nacre_delta_dispatch_2099",
+            "type": "text",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "4855ddd9-78af-4ef0-9c80-6261d48a30e3",
+        "Attribute": [
+          {
+            "data": "H4sIABU4MWsC/1WNTQuCQBiE74L/YY4JKasQZVft0CUE+zgv+qpL5i67r4HQj2+hOnR9ZuaZmuxTNYRW9eQY6Q4vlDSyRKmckdwMHoh8LwQu5yIMbgTW+g4eCCdteUClyPq5M6NcYMl4iFVxPcSZyPN4k4k0Qmf146utfB4GblAdY9Q90m2C4wQJR0ZayQSa2C5r1Hr+2T9Wan3LWDWxR52cR+/5O8qi5A2My492zwAAAA==",
+            "uuid": "8af1ad06-a6cf-5e06-8d18-f62eb64a1e01",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-dispatch/2026/12/27/submitted_83f02c09-5d37-4003-9e1d-999727237b0a.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "b5054021-f00d-5e8c-926b-26eb62c2da67",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "telegram-account",
+        "meta-category": "misc",
+        "template_uuid": "06f02ecf-5afb-42c5-9cb0-b362e222f52c",
+        "description": "Information related to a telegram account",
+        "template_version": "2",
+        "uuid": "6b13ccb4-5e9b-4a2f-9094-4903cf9c0b0e",
+        "ObjectReference": [
+          {
+            "uuid": "19451fe9-536b-4c98-a86a-0fcab2f1c689",
+            "object_uuid": "6b13ccb4-5e9b-4a2f-9094-4903cf9c0b0e",
+            "referenced_uuid": "84e58cfa-2afa-48d8-9c34-ca0eccfb2d5c",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          },
+          {
+            "uuid": "b2097557-c910-4352-8a69-783520817346",
+            "object_uuid": "6b13ccb4-5e9b-4a2f-9094-4903cf9c0b0e",
+            "referenced_uuid": "07b0f6cd-bb1b-4193-9533-5054f266bb2b",
+            "relationship_type": "extracted-from",
+            "comment": "ail correlation"
+          }
+        ],
+        "Attribute": [
+          {
+            "uuid": "5f3af946-6384-5d85-aa5d-332166a03353",
+            "object_relation": "username",
+            "value": "nacre_azure_passengers_2099",
+            "type": "text",
+            "disable_correlation": false,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "6e512fe9-267a-4740-a8d8-26b1812a7053",
+        "Attribute": [
+          {
+            "data": "H4sIAEA5MWsC/zVOXWuDMBR9F/wP93GFulpZxyzImB8Lvkjp1jJ8kSy51UBqJEmtjv74Kd1eDofzce9JhemoZQ0Ea7hBitJSSP+1G/jhNvDh8Jm4zt3bKW2XUEzYwE6gBj6FJR3hpKRUV+/STUxDcsy8wA9DbxP468epLIzV4vtihWrhJFBy17H1drXSaJTs8ZWrMxVt1FKmseLzq4r/zajmQ65TKCsYAqOaw0NMDT4/LVxnT46Gk6w+kHDkSfySZ5uetXuVv8dd+ZXXJZE/jAwNfsze0Jfj21Bco+gX5csFAPgAAAA=",
+            "uuid": "088d6cf2-19eb-578c-95b5-837ecd585e6d",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-wire/2026/12/27/submitted_1bb78af6-3971-40a4-9287-a9a1a9a48156.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "1c6cbee9-6d42-5b60-b523-257499110afc",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "69f58e7d-6459-4508-87c1-6c5f6e24b145",
+        "Attribute": [
+          {
+            "data": "H4sIAEc5MWsC/zVOW2vCMBh9L/Q/fI8brFrqNlahDHux62AinYr4UmIS6wdZEpK0W8Efb2Xb0zmcw7nkaDVx9AzRDC6Qc+EI5P/aBcJ4Pgthu8l879dbK+Me4FN17gxr5Aa0QelGPCkh1HfQ6ZEZyHZFEIVxHDxFYTQZw2idwWPnUEk4IRfM91w7n04Nt0r0/JWpL4IykYQa3rDbVMP+bjS3It9bKYeUAyWGwV1KLH9+vPe9utxZVhbttowHlqUv1XLVs32tqmWqD/uqpW/v+ihrQXH0ip/+MCyGj0WSXAGdoe2Q+AAAAA==",
+            "uuid": "5608f5d5-806d-5730-a8fa-f1697b9e4b0b",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-tickets/2026/12/27/submitted_d33992ca-7432-4e32-8a3d-3ff396f9a0c0.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "a7cf27b3-8f35-5345-ac93-2f1e826c0e37",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"cve\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      },
+      {
+        "name": "ail-leak",
+        "meta-category": "misc",
+        "template_uuid": "dc6a8fa2-0a43-4a0c-a5aa-b1a5336ca80e",
+        "description": "An information leak as defined by the AIL Analysis Information Leak framework.",
+        "template_version": "9",
+        "uuid": "07b0f6cd-bb1b-4193-9533-5054f266bb2b",
+        "Attribute": [
+          {
+            "data": "H4sIAEM5MWsC/z3OwWrCQBSF4X0g73CX7aJVQi2NEMSonYaCSKxFsgnjzDUOTeeGO5M0Sh/eSKHLnwMf592Q+4Iogl9YYu0lbIj9EON4Gk1g97EIgxwbNtaDPxkHSrIGskMgzC8tI+T0sJE9NNI5tBUyOMWIFo7EsKXWaniTfCB+DIOlcZ7NofVmEI4Gax0GvpqORoyO6g5nmr6lsYmVA1HKG1/+u66MxnEcBmvyRuHfkbtUOnx+uh9Oik+nxaraifisF+lLtpp0yuaUvaZNsc+qQtQXJfoTbm9b3xXneb/+SZIrjN0dVAABAAA=",
+            "uuid": "4777729c-db5f-52be-8011-3f8880280afc",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              }
+            ],
+            "object_relation": "raw-data",
+            "value": "delta-port-kiosk/2026/12/27/submitted_deb25e00-ba28-4a27-a0ab-f3d58c135d1c.gz",
+            "type": "attachment",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "External analysis"
+          },
+          {
+            "uuid": "02bedd9e-331e-5415-8119-8a0376ee7781",
+            "Tag": [
+              {
+                "name": "infoleak:submission=\"manual\""
+              },
+              {
+                "name": "infoleak:automatic-detection=\"base64\""
+              }
+            ],
+            "object_relation": "sensor",
+            "value": "0d73e66c-85bd-4fdd-8a04-76a0e8ef8285",
+            "type": "text",
+            "disable_correlation": true,
+            "to_ids": false,
+            "category": "Other"
+          }
+        ],
+        "distribution": "5",
+        "sharing_group_id": "0",
+        "first_seen": "2026-12-27T00:00:00+00:00",
+        "last_seen": "2026-12-27T00:00:00+00:00"
+      }
+    ],
+    "date": "2026-11-07",
+    "info": "Nacre \u00b7 Delta Port from AIL",
+    "distribution": "0",
+    "published": false
+  }
+}

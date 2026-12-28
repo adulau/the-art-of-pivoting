@@ -187,6 +187,8 @@ Record your decision as an organisation-only note on dispatch 21. Give the edito
 
 > North Pier logged a blank board at 08:10 UTC. Delta Dispatch and Cairn Radio repeated that report. Kiosk 22 reproduces dispatch 21’s card. The printer report concerns South Pier. We have one firsthand account of the blank board. Check the S02 departure register or the Sound Harbor arrival log before reporting whether the ferry sailed.
 
+Once you have compared the four notices, [bring the original AIL items into Pivot Explorer](ail-lab.qmd#ail-to-misp). Can you recover the same two pairs from the decoded cards alone?
+
 ### Optional comparison with the company graph
 
 ::: {.content-visible when-format="html"}
