@@ -10,6 +10,34 @@ You have saved pages from Delta Port, Delta Dispatch and Cairn Radio in the [Nac
 
 This lab uses MISP 3.0’s **Value Intelligence** view. Each occurrence is a place where a value was recorded. Following an occurrence back to its event lets you recover the observation time, source and other attributes that give the match meaning.
 
+## Keep the lab events inside the exercise {#sewf-lab}
+
+Use an isolated instance. Leave **Push** and **Pull** off and disconnect production feeds, notifications and detection tools. Enable the **exercise** and [**sewf** taxonomies](https://github.com/MISP/misp-taxonomies/tree/main/sewf) and their tags before importing. If **sewf** is missing, update the taxonomy catalogue first.
+
+After each import, open the event and check **Unpublished**, **Your organisation only** and the global event tags. Look for these six on every Nacre download, including the [training copy from AIL](ail-lab.qmd#ail-to-misp).
+
+```text
+exercise:synthetic-model="nacre"
+sewf:scope="exercise-only"
+sewf:handover="hold"
+sewf:setting="nacre"
+sewf:mode="hands-on"
+sewf:level="technical"
+```
+
+If any are missing, check the importer’s tagging permissions and restore them on the event. Keep the scope and hold tags when you export a training copy. They tell the next analyst how to handle it. They cannot enforce access or recall a copy.
+
+### Check the sync filters
+
+Keep production peers disconnected. On any route out of the exercise, add `sewf:scope="exercise-only"` to **Push rules → Tags → Blockedlist** on the sender and **Pull rules → Tags → Blockedlist** on the receiver. Test with an isolated stand-in for an external peer. Even an approved exercise event should be excluded. Restrict exports and API access separately.
+
+If a facilitator wants to demonstrate exchange, use two isolated exercise instances and a fresh sharing group limited to the participating organisations and servers. Keep the book events on hold. Use separate synthetic test events so the counts in the lab stay reproducible.
+
+1. On the receiver’s server entry for the source, enable **Events → Pull** only. Under **Pull rules**, put only `sewf:handover="approved"` on the tag allowedlist and `sewf:handover="hold"` on the tag blockedlist. Allow the producer’s creator organisation UUID (**Orgc**).
+2. Keep handover tags at event level. Any allowed tag can qualify a record, so adding the scenario or scope to the allowedlist could admit an unapproved event. On MISP 3.0 a visible attribute can also match an allowed tag.
+3. Give three test events the same creator, group and exercise-only scope. Have the reviewer replace hold with approved on one, leave one held and omit the handover tag on the third. Publish those three with notifications off.
+4. Run **Test Pull Rules**, then **Pull all** and compare the received UUIDs. Only the approved event should arrive. Stop if either control arrives. Direct **Fetch** and **Update** pulls bypass the saved selection rules. [MISP Book on synchronisation](https://www.circl.lu/doc/misp/first-synchronization/)
+
 ## Set up the three captures
 
 ::: {.content-visible when-format="html"}
@@ -29,6 +57,8 @@ Start with an empty training instance running **MISP 3.0 or later** and an accou
 | Capture C · Cairn Radio | `cairn-radio.example` | 1 November 2026, 08:00–08:10 |
 
 Each event contains a domain and its observed IP in a `domain-ip` object, plus four attributes for the URL, favicon hash, DOM hash and cookie name. All three events use organization-only distribution and all 18 attributes have **IDS** off. The domains and addresses are reserved examples. Everything you need is in the saved records. You can also work through the questions using the screenshots alone.
+
+Open capture A. The book’s newsroom case has its own story, so it uses `sewf:scenario="custom"`. The capture supplies evidence (`sewf:role="inject"`) about a named site (`sewf:depth="entities"`). Delta Port comes from `sewf:extension="transport"`. For Delta Dispatch and Cairn Radio, look for `sewf:extension="media"`. These tags describe where the names came from. They tell you nothing about who built the sites.
 
 ## Start with an address
 
@@ -85,6 +115,8 @@ Import this second file as before, leaving the events unpublished. Each event co
 | D | 6 Nov 17:30 | `delta-port.example` | `198.51.100.27` |
 | E | 7 Nov 08:07 | `delta-dispatch.example` | `198.51.100.27` |
 | F | 7 Nov 08:04 | `delta-port.example` | `192.0.2.40` |
+
+The synthetic DNS answers use the same custom scenario and site tags as the captures. D and F use transport and E uses media. The book supplies the answers locally, so the events do not claim a source in Nacre’s DNS extension.
 
 ### Start with the pair in capture A
 
@@ -146,6 +178,8 @@ The [route map and original bulletins](ail-lab.qmd) place both piers at the Delt
 
 Choose **More actions → Import Event → MISP Export File**. Leave **Publish imported events** cleared and choose **Import MISP file**. Expect one bulletin trail and four separate events for notices 21–24. All five are fictional and restricted to your organisation. IDS is off throughout. The CVE numbers and distribution fields are training text. Leave them offline.
 
+Filter the five events by `sewf:scenario="custom"` and check their titles. Both transport and media provide context. The trail is the background map (`sewf:role="background"`, `sewf:depth="relationships"`). Each notice is an inject about named entities. A common tag cannot establish that two notices are independent.
+
 ### Read the bulletin trail
 
 Open **Nacre · Delta Port bulletin trail → Pivot Explorer**. Choose **Structure**, turn on **Cards** and use **Fit and center**. Find the three organisations around the outside of the graph. Follow the `part-of` arrows into Delta Port. Four source names lead there. Which two belong to desks that wrote shift logs? Which two reprint notices for passengers?
@@ -201,6 +235,8 @@ Once you have compared the four notices, [bring the original AIL items into Pivo
 
 Use a separate training instance to preserve the counts above. Import the file unpublished and open **Nacre · Who targets NovaCore? → Pivot Explorer → Structure**. Turn on **Cards** and fit the 60 objects and 80 references. Search for `NovaCore Systems` and follow the two `targets` arrows backwards. In **Objects**, filter for `Obsidian Jackal`. TA-700 and TA-710 share a name, three targets and a country. Compare the source UUIDs in the comments before deciding whether to combine the records.
 
+Filter this four-event set by `sewf:scenario="nacre-03"`. Expect three matches. The NovaCore investigation carries `sewf:role="assessment"` and the two partner reports carry `sewf:role="background"`. All three use `sewf:depth="setting"`. Clear the filter to recover the custom company graph. It uses relationships between base-world records, so it needs no extension tag.
+
 Open **NovaCore invoice investigation → Correlation**. NovaNimbus shares the file MD5 and NovaMatrix shares only an IP address. Compare the files first. The evidence leaves the identity of the sender open, just as a departures board alone leaves the sailing question open.
 
 ::: {.content-visible when-format="typst"}
@@ -239,7 +275,7 @@ In dispatch 21, open **Pivot Explorer → Structure**. Turn on **Cards**, select
 [Download the twenty timetable exports](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-delta-exports.json).
 :::
 
-In **More actions → Import Event → MISP Export File**, import once with publication off. Look up `delta-port.txt` again. Filter **Occurrences** for `timetable`. Read the comment on a new row.
+In **More actions → Import Event → MISP Export File**, import once with publication off. Look up `delta-port.txt` again. Filter **Occurrences** for `timetable`. Read the comment on a new row. All twenty exports are custom transport injects about the same named port. A shared classification tells you why they are in the lab, even when you cannot compare the files.
 
 ![The filter finds twenty exports. The totals above it still include the four earlier copies.](img/misp-3/corr-filter.png){width=91% fig-alt="Value Intelligence shows 24 occurrences across 23 events. Filtering for timetable shows 20 rows. The export tool reuses the name."}
 
@@ -273,7 +309,7 @@ Open `192.0.2.40` and check **Occurrences**. You can do this search without adva
 [Download the sensor coverage event](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-delta-range.json) and import it unpublished.
 :::
 
-Open **Nacre · Delta Port · Sensor coverage**. Check **Correlation** for three events. The only attribute in the new event is an `ip-dst` containing the block. None of the three other events contains that literal string. MISP matched their address because it falls inside the range.
+Open **Nacre · Delta Port · Sensor coverage**. It uses `sewf:role="background"` and `sewf:depth="setting"` in the custom scenario. The exercise supplies the range locally. Check **Correlation** for three events. The only attribute in the new event is an `ip-dst` containing the block. None of the three other events contains that literal string. MISP matched their address because it falls inside the range.
 
 1. Open **Pivot Explorer → Structure**. The standalone attribute starts off the canvas. Choose **Browse event elements → Fetch & ingest** to add the single attribute.
 2. With **Pivot** active, select the range and **Fetch** its **Correlations**. Pair the six rows by **EVENT_ID**. If you see only A, C and F and their three `domain-ip` objects, choose **Ingest all 6**.
@@ -314,6 +350,8 @@ A warning list can flag the filename while preserving a useful link. If you also
 :::
 
 ## Try it with the attachment reports
+
+For the attachment reports and the QR notices below, apply `sewf:scope="exercise-only"` and `sewf:handover="hold"` to each event as you create it. Keep all six unpublished with sync off. These standalone examples have no Nacre setting, so omit the Nacre model and setting tags.
 
 Return to the [three attachment reports](data-sources.qmd#did-the-same-attachment-appear-twice). Create three separate organization-only training events titled *Report 17*, *Report 23* and *Report 31*. In each, add the supplied filename as a `filename` attribute and the corresponding digest as a separate `sha256` attribute. Leave IDS off. Use the following practice digests for the A and B labels in the original exercise. They represent two harmless sample byte strings.
 

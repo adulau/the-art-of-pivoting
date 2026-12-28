@@ -8,6 +8,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -30,6 +42,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -52,6 +76,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -74,6 +110,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -96,6 +144,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -118,6 +178,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -140,6 +212,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -162,6 +246,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -184,6 +280,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -206,6 +314,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -228,6 +348,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -250,6 +382,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -272,6 +416,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -294,6 +450,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -316,6 +484,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -338,6 +518,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -360,6 +552,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -382,6 +586,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -404,6 +620,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
@@ -426,6 +654,18 @@
         "distribution": "0",
         "analysis": "0",
         "threat_level_id": "4",
+        "Tag": [
+          {"name": "exercise:synthetic-model=\"nacre\"", "exportable": true},
+          {"name": "sewf:scope=\"exercise-only\"", "exportable": true},
+          {"name": "sewf:handover=\"hold\"", "exportable": true},
+          {"name": "sewf:setting=\"nacre\"", "exportable": true},
+          {"name": "sewf:mode=\"hands-on\"", "exportable": true},
+          {"name": "sewf:level=\"technical\"", "exportable": true},
+          {"name": "sewf:scenario=\"custom\"", "exportable": true},
+          {"name": "sewf:depth=\"entities\"", "exportable": true},
+          {"name": "sewf:role=\"inject\"", "exportable": true},
+          {"name": "sewf:extension=\"transport\"", "exportable": true}
+        ],
         "published": false,
         "Attribute": [
           {
