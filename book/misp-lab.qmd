@@ -203,6 +203,116 @@ Use a separate training instance to preserve the counts above. Import the file u
 
 Open **NovaCore invoice investigation → Correlation**. NovaNimbus shares the file MD5 and NovaMatrix shares only an IP address. Compare the files first. The evidence leaves the identity of the sender open, just as a departures board alone leaves the sailing question open.
 
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## When a useful pivot becomes too common {#misp-correlation-lab}
+
+The timetable desk is about to export every update as `delta-port.txt`. Will the filename still lead from dispatch 21 to dispatch 23? Will you still be able to find the kiosk reprint?
+
+Use a disposable training instance with the three captures, three [passive DNS observations](#passive-dns-explorer) and five [Delta Port events](#nacre-explorer). Try this before adding the AIL event. The extra records change the results of the earlier exercises. We used MISP 3.0.2 with the **Default** correlation engine, a limit of **20** and access to all eleven events.
+
+### Count the copies before following a link
+
+In **Data points → Value Intelligence → Look up**, enter `delta-port.txt`. Compare the event IDs and chain symbols in **Overview → Occurrences**. How many pairs can MISP connect?
+
+![Four occurrences in three events produce one pair. Both rows from the bulletin trail have correlation disabled.](img/misp-3/corr-count.png){width=93% fig-alt="The two rows for event 7 have broken chain icons. Events 8 and 10 each have one enabled chain. All four have IDS off."}
+
+The map holds two copies for reference. Only dispatches 21 and 23 have the chain enabled for this name. Both have **IDS** off. That flag governs detection use. Correlation has its own switch.
+
+In dispatch 21, open **Pivot Explorer → Structure**. Turn on **Cards**, select the `delta-port.txt` card and choose **Pivot**. Under **Correlations**, tick only **sha256** and choose **Fetch**. Expand the file in **Review**. What did the kiosk call it?
+
+![Narrow the two matches to one before fetching. The digest takes you to the renamed card.](img/misp-3/corr-select.png){width=78% fig-alt="The file card shows two correlations. In the Pivot panel the filename is clear and the SHA-256 beginning 5e123d60 is selected. The estimate falls to one."}
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Make the filename cross the limit
+
+::: {.content-visible when-format="html"}
+[Download the twenty timetable exports](examples/misp-delta-exports.json).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the twenty timetable exports](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-delta-exports.json).
+:::
+
+In **More actions → Import Event → MISP Export File**, import once with publication off. Look up `delta-port.txt` again. Filter **Occurrences** for `timetable`. Read the comment on a new row.
+
+![The filter finds twenty exports. The totals above it still include the four earlier copies.](img/misp-3/corr-filter.png){width=91% fig-alt="Value Intelligence shows 24 occurrences across 23 events. Filtering for timetable shows 20 rows. The export tool reuses the name."}
+
+Clear the filter. Subtract the two map copies from 24 to get **22 eligible attributes**. The last export had **21** possible partners in other events, exceeding the limit of **20**. MISP blocked the value. The records remain searchable.
+
+Ask an administrator to open **Administration → Correlations → Over-correlating values**. A zero beside **Not counted** means the count is pending. Choose **Regenerate occurrence counts**, wait for the job and reload.
+
+![The administrator sees 22 eligible occurrences. The limit applies to matches for a value.](img/misp-3/corr-over.png){width=91% fig-alt="Over-correlating values lists delta-port.txt with 22 occurrences and status Over the limit. The configured limit is 20."}
+
+In dispatch 21’s **Correlation** tab, expand the remaining event. Fetch correlations for the whole file in **Pivot Explorer**. Why does one match give you two rows in **Review**?
+
+![The SHA-256 still reaches kiosk 22. Its event and its file share an event ID.](img/misp-3/corr-review.png){fig-alt="The review contains kiosk 22 and its file object, both with event ID 9. The file expands to azure-ro-pax.txt and the North Pier SHA-256."}
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Try a range when the exact address is unknown
+
+A colleague wants to check records within the sensor’s coverage, `192.0.2.32/28`. The block runs from `192.0.2.32` to `192.0.2.47`. In **Data points → Value Intelligence**, select **Search** and enter the block. Read the label beside the result before opening it. A larger network that contains the query would answer a different question.
+
+![The search finds one distinct address inside the block. Open it to see the individual occurrences.](img/misp-3/corr-cidr.png){fig-alt="CIDR block search for 192.0.2.32/28 lists 192.0.2.40 marked inside."}
+
+Open `192.0.2.40` and check **Occurrences**. You can do this search without advanced correlations. To try the automatic pivot as well, use a **Default** training instance where an administrator has enabled `MISP.enable_advanced_correlations` **before** the next import.
+
+::: {.content-visible when-format="html"}
+[Download the sensor coverage event](examples/misp-delta-range.json) and import it unpublished.
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the sensor coverage event](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-delta-range.json) and import it unpublished.
+:::
+
+Open **Nacre · Delta Port · Sensor coverage**. Check **Correlation** for three events. The only attribute in the new event is an `ip-dst` containing the block. None of the three other events contains that literal string. MISP matched their address because it falls inside the range.
+
+1. Open **Pivot Explorer → Structure**. The standalone attribute starts off the canvas. Choose **Browse event elements → Fetch & ingest** to add the single attribute.
+2. With **Pivot** active, select the range and **Fetch** its **Correlations**. Pair the six rows by **EVENT_ID**. If you see only A, C and F and their three `domain-ip` objects, choose **Ingest all 6**.
+3. Switch on **Cards** and expand the three objects. Which one documents a DNS answer?
+
+![The dashed lines connect the block to three objects. Follow the solid lines to the records that supplied the address.](img/misp-3/corr-graph.png){width=94% fig-alt="The block points to delta-port.example in capture A and passive DNS F, and to cairn-radio.example in capture C. Each object contains 192.0.2.40."}
+
+F records a DNS answer. A and C are web captures six days apart. The block tells you which records to inspect. To test simultaneous use, compare the [observation windows](#passive-dns-explorer).
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Why can two analysts see different counts?
+
+Ask an administrator which engine the instance uses. In **Administration → Correlations → Top correlations**, choose **Regenerate the ranking** on the training instance and reload after the job finishes. Read the column heading before comparing numbers. We tested the same records with two engines. You can compare the screenshots without changing your server.
+
+![Default counts stored correlations. A blocked value can still head the ranking.](img/misp-3/corr-default.png){fig-alt="Under Default, delta-port.txt ranks first with 210 in the Correlations column and status Blocked."}
+
+With **Default**, the first 21 eligible attributes each came from a different event. Each could match the other 20. Counting each pair once gives **21 × 20 ÷ 2 = 210**. The 22nd attribute triggered the block. In this import the earlier pairs remained in the ranking while dispatch 21 stopped offering the filename as a pivot. A rebuild or a different import history can change that stored count.
+
+![On Demand ranks the same filename by the number of attributes carrying it.](img/misp-3/corr-demand.png){fig-alt="Under On Demand the column is labelled Attributes. The first row shows delta-port.txt with 22 and status Blocked."}
+
+**On Demand** computes matches when you ask for them. On our MariaDB instance it also returned kiosk 22 for the card digest. The sensor coverage event showed zero correlations with this engine in 3.0.2. The CIDR search still found `192.0.2.40`. If a colleague sees a different graph, compare the engine, import history, visibility and correlation settings before revising the finding.
+
+### Decide what to keep
+
+- **For the reprint**, keep the SHA-256 pivot. Compare the full value on both files. The filename alone led to a different fault even when it matched only once.
+- **For the export convention**, keep the filename. Use the filtered occurrences to find the desk’s records. Pick one early and one late export and ask for the original files before claiming the contents changed.
+- **For missing links**, check the event and attribute settings, applicable correlation rules, explicit exclusions and the over-correlating list. A correlation rule can restrict matches between groups of events. An explicit exclusion can suppress a value across investigations. Narrow your own pivot first.
+
+A warning list can flag the filename while preserving a useful link. If you also record an [analyst relationship](definitions.qmd#manual-and-human-driven-correlation) between dispatch 21 and kiosk 22, cite the matching digest. That judgement adds no new witness. Leave an organisation-only note on dispatch 21.
+
+> Kiosk 22 saved the North Pier card as `azure-ro-pax.txt`. Its SHA-256 matches dispatch 21. The timetable tool also uses `delta-port.txt` for twenty exports. We have only their filenames. I used the digest to identify the reprint and kept the filename for the desk’s naming review.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
 ## Try it with the attachment reports
 
 Return to the [three attachment reports](data-sources.qmd#did-the-same-attachment-appear-twice). Create three separate organization-only training events titled *Report 17*, *Report 23* and *Report 31*. In each, add the supplied filename as a `filename` attribute and the corresponding digest as a separate `sha256` attribute. Leave IDS off. Use the following practice digests for the A and B labels in the original exercise. They represent two harmless sample byte strings.
@@ -253,6 +363,8 @@ Now suppose a feed publishes an advisory the following day. Its rule cites a CVE
 ## Exercise and screenshot credits
 
 The MISP screenshots in this chapter, the definitions and the correlation checks come from an isolated MISP 3.0.2 instance. We imported the three web captures, three passive DNS observations and five Delta Port events as unpublished events. We arranged the cards by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for the controls.
+
+For the [correlation exercise](#misp-correlation-lab) we added twenty synthetic timetable exports and one sensor coverage event. All were unpublished, organisation-only and had IDS off. For implementation details see MISP 3.0.2’s [correlation logic](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/Correlation.php), [over-correlating values](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/OverCorrelatingValue.php) and [On Demand engine](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/Behavior/OnDemandCorrelationBehavior.php).
 
 The web exercise adapts the MISP Project and contributors’ [MISP User Guide pivoting exercise](https://github.com/MISP/misp-book/tree/df3ec9a6a7628ed7adb77b84a57a011620e517e7/pivoting) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Delta Port adaptation changes the sites, URLs, cookies, DOM fingerprints and record identifiers. The training sensor observations and newsroom records were written for this book.
 

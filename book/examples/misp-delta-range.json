@@ -1,0 +1,26 @@
+{
+  "response": [
+    {
+      "Event": {
+        "uuid": "bbffafad-a924-5ec6-b17f-ce9359f1ec90",
+        "info": "Nacre · Delta Port · Sensor coverage",
+        "date": "2026-11-08",
+        "distribution": "0",
+        "analysis": "0",
+        "threat_level_id": "4",
+        "published": false,
+        "Attribute": [
+          {
+            "uuid": "ccc96b56-a6c2-520b-95a0-9e80a50b96f7",
+            "category": "Network activity",
+            "type": "ip-dst",
+            "value": "192.0.2.32/28",
+            "to_ids": false,
+            "distribution": "5",
+            "comment": "Synthetic coverage boundary for the address exercise. Membership alone does not establish an observation or ownership."
+          }
+        ]
+      }
+    }
+  ]
+}
