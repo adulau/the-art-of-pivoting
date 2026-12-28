@@ -42,7 +42,7 @@ With MISP’s **Default** engine, **Top correlations** ranks values by stored pa
 
 ![Top correlations after importing the six web and DNS events and five Delta Port events.](./img/top-correlation.png){fig-alt="Four values have three correlations each. Seven have one each, including two filenames and the hashes of both notice cards."}
 
-MISP **warning lists**[^warning-list] can flag potentially misleading values for review while preserving their correlations. In the [MISP lab](misp-lab.qmd#misp-correlation-lab), add twenty timetable exports and see which pivots survive when MISP blocks the filename.
+MISP **warning lists**[^warning-list] can flag potentially misleading values for review while preserving their correlations. Try the [timetable exports](misp-lab.qmd#misp-correlation-lab) to see when MISP blocks the filename. Then [compare a warning list, a rule and an exclusion](misp-lab.qmd#misp-correlation-controls) on the same address.
 
 #### Creating Analyst Warnings and Guardrails
 

@@ -303,11 +303,89 @@ With **Default**, the first 21 eligible attributes each came from a different ev
 
 - **For the reprint**, keep the SHA-256 pivot. Compare the full value on both files. The filename alone led to a different fault even when it matched only once.
 - **For the export convention**, keep the filename. Use the filtered occurrences to find the desk’s records. Pick one early and one late export and ask for the original files before claiming the contents changed.
-- **For missing links**, check the event and attribute settings, applicable correlation rules, explicit exclusions and the over-correlating list. A correlation rule can restrict matches between groups of events. An explicit exclusion can suppress a value across investigations. Narrow your own pivot first.
+- **For missing links**, check the event and attribute settings, applicable correlation rules, explicit exclusions and the over-correlating list. The [newsroom exercise](#misp-correlation-controls) shows how a rule and an exclusion change the same pivot. Narrow your own pivot first.
 
 A warning list can flag the filename while preserving a useful link. If you also record an [analyst relationship](definitions.qmd#manual-and-human-driven-correlation) between dispatch 21 and kiosk 22, cite the matching digest. That judgement adds no new witness. Leave an organisation-only note on dispatch 21.
 
 > Kiosk 22 saved the North Pier card as `azure-ro-pax.txt`. Its SHA-256 matches dispatch 21. The timetable tool also uses `delta-port.txt` for twenty exports. We have only their filenames. I used the digest to identify the reprint and kept the filename for the desk’s naming review.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+## Which links should the newsroom keep? {#misp-correlation-controls}
+
+The editor wants to compare DNS answers with web captures. Two answers from one sensor could look like independent witnesses. Which links should you keep from **Passive DNS E**?
+
+Use the [three captures](#set-up-the-three-captures) and [three DNS events](#passive-dns-explorer) on an isolated MISP 3.0.2 instance with the **Default** engine. These settings affect other users. Work as a site administrator or follow the screenshots. Find the local event IDs for **B**, **D** and **E**. Ours were **2**, **4** and **5**.
+
+### Flag the address with a warning list
+
+In E’s **Correlation** tab, expand **Correlated events**. B shares a domain and an IP with E. D shares just the IP. Use this as your starting point.
+
+Under **Data models → Filters & Lists → Warninglists**, search for `RFC 5735`. Record the current state of **List of RFC 5735 CIDR blocks**. If disabled, open the row’s **Actions** menu and choose **Enable**.
+
+![Enable just the special-use IPv4 list. Its CIDR entries include the documentation range `198.51.100.0/24`.](img/misp-3/nacre-enable.png){width=78% fig-alt="The warninglist search returns one disabled RFC 5735 list. Its row menu offers View, Delete and Enable."}
+
+In **Data points → Value Intelligence → Look up**, enter `198.51.100.27`. Which records remain?
+
+![The address now carries a warning. The sensor reports and the web capture are still available.](img/misp-3/nacre-warning-hit.png){width=80% fig-alt="Warninglist hit appears beside the IP. The three domain-ip occurrences belong to D, E and B."}
+
+Return to E’s **Correlation** tab. Expand B and D and compare the matches with your starting point.
+
+![The warning leaves both routes open. There are two other events and three matching fields.](img/misp-3/nacre-before.png){width=82% fig-alt="From E, capture B matches delta-dispatch.example and 198.51.100.27. D matches only 198.51.100.27."}
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Stop matches between two events with a correlation rule
+
+Keep the warning enabled. Try suppressing matches between D and E while retaining each link to B.
+
+1. Choose **Administration → Correlations → Correlation rules → Add Correlation Rule**.
+2. Name the rule `Nacre · Skip matches between D and E`. Set **Selector type** to **Event ID**. In **Selectors**, enter a JSON array with your IDs for D and E, such as `[4, 5]`. Leave B out.
+3. Explain the decision in **Comment** and choose **Add Rule**. The rule applies to **every matching value** between the selected events. What else would disappear if D and E shared a domain?
+
+![Both IDs belong in one rule. A match with B stays eligible because B is outside this selection.](img/misp-3/nacre-rule.png){width=67% fig-alt="The Add Correlation Rule form shows Event ID, selectors 4 and 5, and a comment explaining that both reports come from one training sensor."}
+
+Saving affects future matches. For existing links, open the rule’s **Actions → Execute rule on instance**. Check the name and the two-event count before choosing **Execute**.
+
+![Execution removes existing correlations between the two selected events.](img/misp-3/nacre-execute-confirm.png){width=69% fig-alt="The confirmation identifies the Nacre rule and warns that it will delete the correlations between the two events."}
+
+Reload E and expand B in **Correlation**. Open D separately to check that it too can still reach B by IP.
+
+![E has lost the link to D. Both of B’s matching fields survive.](img/misp-3/nacre-rule-result.png){width=79% fig-alt="E now has one correlated event, capture B, through the domain and the IP."}
+
+**Restore the links.** Delete your rule in **Correlation rules**. To rebuild the missing pair, go to E’s **General** tab, type `recorr` in **All actions**, choose **Recorrelate Event** and confirm. Wait for the job, reload E and check that D has returned.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Exclude one value across events
+
+Open **Data models → Filters & Lists → Correlation Exclusions → Add correlation exclusion entry**. Enter `198.51.100.27`. Check for **Exact match**, add a comment and choose **Add Exclusion**.
+
+![Use the single address. A trailing percent sign would also match other values beginning with the same text.](img/misp-3/nacre-exclude.png){width=61% fig-alt="The Add Exclusion form shows 198.51.100.27, Exact match and a comment limiting the intent to the Nacre exercise."}
+
+E’s **Correlation** tab hid the IP matches immediately. Skip **Clean up correlations**, which removes stored pairs for excluded values. Check that **Value Intelligence** still shows three occurrences.
+
+![B still appears. Expand it to see which of its two fields took you there.](img/misp-3/nacre-exclusion-result.png){width=84% fig-alt="The only correlated event is capture B. Its only matching attribute is delta-dispatch.example."}
+
+In E’s **Pivot Explorer → Structure**, use **Browse event elements → Fetch & ingest** on an empty canvas. Select the `domain-ip` object. Choose **Pivot → Correlations → Fetch**. Expand B’s object in **Review**. Why is the excluded IP visible?
+
+![The domain led to B. The returned object includes its IP as well. A field in the result need not have triggered the match.](img/misp-3/nacre-review.png){fig-alt="Review shows capture B and its domain-ip object with event ID 2. Its two children are delta-dispatch.example and 198.51.100.27."}
+
+| Control in this test | From E to D | From E to B |
+|:---|:---|:---|
+| Warning list alone | IP | Domain and IP |
+| Warning list and D–E rule | No link | Domain and IP |
+| Warning list and exact IP exclusion | No link | Domain only |
+
+Remove the exercise exclusion from its row menu, wait for the job and check E against the first row. Return the warning list to its original state.
+
+For the editor, keep the warning and note the common sensor. D and E still help you compare dates. Use the rule only if the desk wants to suppress every direct match between those reports.
 
 ::: {.content-visible when-format="typst"}
 {{< pagebreak >}}
