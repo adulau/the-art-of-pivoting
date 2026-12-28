@@ -38,11 +38,11 @@ Pivoting from these high-cardinality values allows analysts to **characterize no
 - Added to warning or exclusion mechanisms (e.g., warning lists)
 - Flagged as contextual-only data points rather than investigative leads
 
-In MISP’s **Top correlations**, the counts depend on the events loaded on the instance. Here the [passive DNS exercise](misp-lab.qmd#passive-dns-explorer) puts `198.51.100.27` in B, D and E. That produces three pairs (B–D, B–E and D–E). The filename `delta-port.txt` occurs in two events and produces one pair. Neither count tells you how many independent sources observed an incident.
+With MISP’s **Default** engine, **Top correlations** ranks values by stored pairs. Here the [passive DNS exercise](misp-lab.qmd#passive-dns-explorer) puts `198.51.100.27` in B, D and E. That produces three pairs (B–D, B–E and D–E). Two dispatches have correlation enabled for `delta-port.txt`, producing one pair. Two copies in the bulletin trail have correlation disabled. Neither count tells you how many independent sources observed an incident.
 
 ![Top correlations after importing the six web and DNS events and five Delta Port events.](./img/top-correlation.png){fig-alt="Four values have three correlations each. Seven have one each, including two filenames and the hashes of both notice cards."}
 
-MISP **warning lists**[^warning-list] can flag potentially misleading values for review while preserving their correlations. Revisit these decisions as the dataset and collection methods change.
+MISP **warning lists**[^warning-list] can flag potentially misleading values for review while preserving their correlations. In the [MISP lab](misp-lab.qmd#misp-correlation-lab), add twenty timetable exports and see which pivots survive when MISP blocks the filename.
 
 #### Creating Analyst Warnings and Guardrails
 
