@@ -476,9 +476,103 @@ Now suppose a feed publishes an advisory the following day. Its rule cites a CVE
 {{< pagebreak >}}
 :::
 
+## What did the match actually identify? {#nacre-records}
+
+The [Delta Port newsroom](#nacre-explorer) has three leads. Did the ferry leave? Which notice did the port correct? Does the kiosk run the same software as the departures board? Each question calls for a different comparison.
+
+::: {.content-visible when-format="html"}
+[Download the nine Nacre records for MISP](examples/misp-nacre-records.json).
+:::
+
+::: {.content-hidden when-format="html"}
+[Download the nine Nacre records for MISP](https://raw.githubusercontent.com/adulau/the-art-of-pivoting/main/book/examples/misp-nacre-records.json).
+:::
+
+Use the [isolated exercise setup](#sewf-lab). No earlier events are required. In **More actions → Import Event → MISP Export File**, import the file once with publication off. Check the exercise tags and look for R1–R3, C1–C3 and S1–S3 in the event titles. The screenshots use MISP 3.0.2 with the Default engine. Your numeric event IDs will differ.
+
+### Which radio heard the same identity? {#nacre-radio}
+
+A passenger thinks the ferry sailed because two receivers recorded the same identity. The logs contain extracts from the Automatic Identification System (AIS). A Maritime Mobile Service Identity (MMSI) identifies the transmitting station in the message. The receiving system adds its own identifier. Here the nine-digit strings are invented placeholders for classroom use.
+
+| Log | First seen on 7 November (UTC) | MMSI | Receiver | Declared destination |
+|:---|:---|:---|:---|:---|
+| R1 | 08:09 | `000000017` | `DP-RX-04` | SOUND HARBOR |
+| R2 | 08:14 | `000000017` | `DP-RX-09` | SOUND HARBOR |
+| R3 | 08:15 | `000000020` | `DP-RX-04` | SOUND HARBOR |
+
+In R1, open **Correlation** and expand both rows. MISP labels both values `text`. To find out what they mean, open **Objects**, expand `ais-observation` and read the relation beside each value. Which record follows the reported identity to a second receiver? Which tells you what else the first receiver collected?
+
+![R1 reaches two records for different reasons. Open the source object before treating a shared value as a second observation of the same vessel.](img/misp-3/nacre-radio.png){fig-alt="R2 matches R1 on 000000017. R3 matches R1 on DP-RX-04. Each event has one matching text attribute."}
+
+R2 carries the same reported identity at a different receiver. R3 gives you another report from R1’s receiver.
+
+Try a third pivot. Look up `SOUND HARBOR` in **Data points → Value Intelligence**. All three logs name that destination, even though it produced no link. None supplies a position, a recorded departure or a link from that station to the S02 sailing. Ask for the vessel assignment and the dated departure register before reporting that the ferry left.
+
+The [`ais-observation` template, version 2](https://github.com/MISP/misp-objects/blob/a2fa057c69bcf422663a65024fbf4997ec28e570/objects/ais-observation/definition.json) keeps `MMSI` and `receiver-id` eligible for correlation and disables it for `destination` and `first-seen`. [ITU-R M.1371-6, Annex 7 §3.3, Table 50](https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1371-6-202602-I!!PDF-E.pdf) describes the source ID and destination fields of AIS message 5.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Which notice did the correction replace? {#nacre-alert}
+
+Two desks issued notice 17 at the same instant. One concerned the display at North Pier, the other the printer at South Pier. At 09:20 UTC a correction announced that staff would call departures over the loudspeaker. Which notice should the editor mark as superseded?
+
+Open **C3 · Port correction → Objects** and expand `cap-alert`. The Common Alerting Protocol (CAP) calls this message an `Update`. Its own identifier is `18`. Read the `references` field as three comma-separated parts.
+
+```text
+port.example,17,2026-11-07T09:00:00-00:00
+```
+
+![C3 was sent at 09:20. The time in its reference belongs to the earlier notice.](img/misp-3/nacre-alert.png){fig-alt="The expanded cap-alert object shows an Update from port.example with identifier 18. Its references field points to message 17 at 09:00 UTC. The chain icons are crossed out."}
+
+1. Look up `17` in **Data points → Value Intelligence**. Keep the two occurrences whose object is `cap-alert` and whose relation is `identifier`. The same number in a shift log has a different meaning.
+2. Follow the event links to C1 and C2. Compare each object’s `sender`, `identifier` and `sent` with C3’s reference. Compare the times in UTC. CAP writes UTC as `-00:00` and MISP can display it as `+0000`.
+3. Check each notice’s `note` before updating the story. Would a match on the number and time alone have selected one desk?
+
+![Both notices have the same identifier. The crossed chains explain why you can find both occurrences without an automatic link between them.](img/misp-3/nacre-identifiers.png){fig-alt="Value Intelligence lists two text occurrences of 17 in the identifier field of cap-alert objects in events 36 and 37."}
+
+C1 came from `port.example`. C2 came from `terminal.example`. Only **C1** matches the full reference. Keep C2 open. The update says how staff will announce departures. It leaves the printer’s condition and the sailing unresolved.
+
+[OASIS CAP 1.2 §§3.2.1 and 3.3.2](https://docs.oasis-open.org/emergency/cap/v1.2/CAP-v1.2-os.html) define the update, reference and time formats. The [`cap-alert` template, version 1](https://github.com/MISP/misp-objects/blob/a2fa057c69bcf422663a65024fbf4997ec28e570/objects/cap-alert/definition.json) disables correlation on the reference and its three parts. We also disabled it on the shared status `Exercise`. The simulated CAP scope `Public` does not change the organisation-only distribution of these MISP events.
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
+### Does the kiosk run the display build? {#nacre-package}
+
+The display team supplies two extracts from software bills of materials. Each describes a component and one dependency. The kiosk inventory lists two installed packages. Start with **S2 · Library manifest**. Can you follow a path from the display build to the kiosk without finding the same version of the display library there?
+
+A Package URL (PURL) identifies a package. In `pkg:generic/nacre-signs@2.4.0`, the type is `generic`, the name is `nacre-signs` and the version is `2.4.0`. Keep the full string when comparing these records.
+
+| Record | Component | Depends on |
+|:---|:---|:---|
+| S1 · Display build | `nacre-board@3.1.0` | `nacre-signs@2.4.0` |
+| S2 · Library | `nacre-signs@2.4.0` | `nacre-font@1.2.0` |
+| S3 · Kiosk inventory | `nacre-signs@2.4.1` and `nacre-font@1.2.0` | No dependency information |
+
+In S2, expand **Objects → software-component**. Read the object as a sentence. The package in `purl` **Depends On** the package in `related-component`. Now expand both rows in **Correlation**. Which end of the sentence produced each match?
+
+![S1 names the library described by S2. S3 shares the font that S2 depends on.](img/misp-3/nacre-component.png){fig-alt="From S2 the match to S1 is nacre-signs version 2.4.0, typed uri. The match to S3 is nacre-font version 1.2.0, typed purl."}
+
+Look up `pkg:generic/nacre-font@1.2.0` in **Value Intelligence**. Compare **Context** with **Type**. Searching only the standalone `purl` type would miss S2’s dependency, which the object stores as `uri`.
+
+![One Package URL appears under two MISP types. The object relation tells you why the library manifest mentions the font.](img/misp-3/nacre-font.png){fig-alt="The font occurs in S2 as a related-component of type uri and in S3 as a standalone attribute of type purl."}
+
+Open **S3 → Attributes**. The kiosk lists **2.4.1** of the library. S1 declares **2.4.0**. The common font explains the path. To decide [which build ran](rethinking-pivoting.qmd#which-build-ran), ask for the kiosk’s deployment record and the digest of the installed build.
+
+See [ECMA-427 on Package URLs](https://ecma-international.org/publications-and-standards/standards/ecma-427/), the [`software-component` template, version 1](https://github.com/MISP/misp-objects/blob/a2fa057c69bcf422663a65024fbf4997ec28e570/objects/software-component/definition.json) and the [MISP 3.0.2 attribute definitions](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/MispAttribute.php#L4843-L4876).
+
+::: {.content-visible when-format="typst"}
+{{< pagebreak >}}
+:::
+
 ## Exercise and screenshot credits
 
 The MISP screenshots in this chapter, the definitions and the correlation checks come from an isolated MISP 3.0.2 instance. We imported the three web captures, three passive DNS observations and five Delta Port events as unpublished events. We arranged the cards by hand. See the [MISP User Guide on Pivot Explorer](https://github.com/MISP/misp-book/blob/68912f4a671b5d8cde9c9e768668b08ed94ed64b/using-the-system/index.qmd#pivot-explorer) for the controls.
+
+The [radio logs, alerts and software records](#nacre-records) are fictional continuations written for this book. We imported all nine events and checked the four automatic matches. The screenshots use object templates from the [MISP object catalogue](https://github.com/MISP/misp-objects/tree/a2fa057c69bcf422663a65024fbf4997ec28e570).
 
 For the [correlation exercise](#misp-correlation-lab) we added twenty synthetic timetable exports and one sensor coverage event. All were unpublished, organisation-only and had IDS off. For implementation details see MISP 3.0.2’s [correlation logic](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/Correlation.php), [over-correlating values](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/OverCorrelatingValue.php) and [On Demand engine](https://github.com/MISP/MISP/blob/316ebb14cc6af5c1dff134f94196f765f4d83c21/app/Model/Behavior/OnDemandCorrelationBehavior.php).
 
