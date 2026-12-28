@@ -214,7 +214,7 @@ Use the last exporter tab. Check that each source appears once. Set **Level** to
 
 ### Make a training copy
 
-Set **Event info** to `Nacre · Delta Port from AIL`. Use **7 November 2026** for the exercise date and **Your organisation only** for distribution. Leave the tags blank. Choose **JSON file → Download JSON** and save the download as `ail.json`.
+Set **Event info** to `Nacre · Delta Port from AIL`. Use **7 November 2026** for the exercise date and **Your organisation only** for distribution. Leave the event tags blank for this export. The next step adds the exercise tags to the training copy. Choose **JSON file → Download JSON** and save the download as `ail.json`.
 
 ![The event date describes the exercise. AIL retains the submission dates on the objects.](img/ail-lab/export-download.png){width=87% fig-alt="The event is named Nacre · Delta Port from AIL. Your organisation only and JSON file are selected above Download JSON."}
 
@@ -232,6 +232,23 @@ print(len(objects), "objects,", links, "references")
 if (len(objects), links) != (14, 15) or str(event["distribution"]) != "0":
     raise ValueError("Check the eight sources, levels and distribution in AIL")
 
+if event.get("Tag"):
+    raise ValueError("Check the original event tags before making the lab copy")
+
+names = [
+    'exercise:synthetic-model="nacre"',
+    'sewf:scope="exercise-only"',
+    'sewf:handover="hold"',
+    'sewf:setting="nacre"',
+    'sewf:mode="hands-on"',
+    'sewf:level="technical"',
+    'sewf:scenario="custom"',
+    'sewf:depth="relationships"',
+    'sewf:role="inject"',
+    'sewf:extension="transport"',
+    'sewf:extension="media"',
+]
+event["Tag"] = [{"name": name, "exportable": True} for name in names]
 event["published"] = False
 for obj in objects:
     for attr in obj["Attribute"]:
@@ -245,6 +262,8 @@ Look for **14 objects, 15 references**. Each submitted item becomes an `ail-leak
 ::: {.content-visible when-format="typst"}
 {{< pagebreak >}}
 :::
+
+The copy is an inject for the book’s custom newsroom case. It links transport and media records through the bulletin trail. The new event tags leave AIL’s detection tags on individual attributes intact.
 
 ### Import the event once
 
@@ -262,7 +281,7 @@ Choose one copy to avoid duplicate matches. In **More actions → Import Event �
 
 ![Import the training copy with publication turned off.](img/ail-lab/misp-import.png){width=72% fig-alt="The MISP Export File form shows delta-port-ail.json selected and Publish imported events unchecked."}
 
-Open **Nacre · Delta Port from AIL**. Check that it is unpublished and restricted to your organisation. Expect **14 objects** and **0** on the **Attributes** tab. Expand the objects to see the 32 attributes inside them.
+Open **Nacre · Delta Port from AIL**. Check that it is unpublished and restricted to your organisation. Verify the [global exercise tags and sync filters](misp-lab.qmd#sewf-lab) before continuing. Leave Push and Pull off and keep `sewf:handover="hold"` on the event. Expect **14 objects** and **0** on the **Attributes** tab. Expand the objects to see the 32 attributes inside them.
 
 ### Find the North Pier file
 
